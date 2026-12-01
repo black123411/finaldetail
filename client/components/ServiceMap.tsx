@@ -1,4 +1,4 @@
-import React from 'react';
+import { BUSINESS } from '@/shared/data/seo';
 import { MapPin, Navigation, Phone, Mail, Clock } from 'lucide-react';
 
 export default function ServiceMap() {
@@ -34,7 +34,7 @@ export default function ServiceMap() {
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-zinc-300 mb-1">Operating Hours</p>
-                <p className="text-sm font-medium">Daily: 7:00 AM - 7:00 PM</p>
+                <p className="text-sm font-medium">{BUSINESS.hours.label}</p>
               </div>
             </div>
             <div className="flex items-start gap-4">

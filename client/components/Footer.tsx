@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
 export default function Footer() {
@@ -64,6 +64,10 @@ export default function Footer() {
         <div className="space-y-4 min-w-0">
           <h4 className="text-zinc-100 font-medium tracking-wide uppercase text-sm">Contact</h4>
           <ul className="space-y-3 text-sm">
+            <li className="flex items-start gap-3">
+              <Clock className="h-4 w-4 mt-0.5 shrink-0" />
+              <span>Appointments daily, 7:00 AM – 7:00 PM</span>
+            </li>
             <li className="flex items-start gap-3">
               <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
               <span>1907 Arlington Cir, Bellevue, NE 68123</span>

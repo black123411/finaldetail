@@ -168,8 +168,8 @@ function SEO() {
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '07:00',
-      closes: '19:00',
+      opens: BUSINESS.hours.opens,
+      closes: BUSINESS.hours.closes,
     },
   };
 

@@ -29,6 +29,11 @@ export const BUSINESS = {
     'Council Bluffs, IA',
     'Offutt AFB, NE',
   ],
+  hours: {
+    label: 'Daily, 7:00 AM – 7:00 PM',
+    opens: '07:00',
+    closes: '19:00',
+  },
 } as const;
 
 export type SeoRoute = {
