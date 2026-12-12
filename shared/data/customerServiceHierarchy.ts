@@ -199,13 +199,13 @@ export const SPECIALTY_SERVICE_OPTIONS: readonly SpecialtyServiceOption[] = [
   {
     id: 'rv-boat',
     title: 'RV / boat wash and wax',
-    description: '$22 per foot, $250 minimum. A 25-foot camper is about $550. A normal wash is often half a day. A long RV can take a full day or more. Water on site is required.',
+    description: '$22 per foot, $250 minimum. A 25-foot camper is about $550. A normal wash is often half a day. A long RV can take a full day or more. The service location needs access to a standard electrical outlet and an outdoor water spigot or hose.',
     serviceId: 'rv-boat-wash-wax',
   },
   {
     id: 'tractor-equipment',
     title: 'Tractor / equipment',
-    description: '$250 for the first two hours, then $150 per hour. Photos required. You need a safe work area with water on site.',
+    description: '$250 for the first two hours, then $150 per hour. Photos required. You need a safe work area with access to a standard electrical outlet and an outdoor water spigot or hose.',
     serviceId: 'tractor-detailing-service',
   },
   {

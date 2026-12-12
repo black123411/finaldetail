@@ -1104,7 +1104,7 @@ export default function Booking() {
                               onChange={e => setCustomerInfo({...customerInfo, address: e.target.value})}
                               className="w-full bg-zinc-50 border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-zinc-900"
                             />
-                            <p className="text-[10px] text-zinc-500 mt-1">Omaha and Bellevue metro only. For a car, SUV, or truck, I bring water and power. You need a legal parking spot with room to work. RVs, boats, and tractors need water on site.</p>
+                            <p className="text-[10px] text-zinc-500 mt-1">Omaha and Bellevue metro only. Mobile appointments need access to a standard electrical outlet and an outdoor water spigot or hose, plus a legal parking spot with room to work. No water or power on site? Choose Bellevue drop-off.</p>
                           </div>
                         )}
                         {customerInfo.locationType === 'drop-off' && (

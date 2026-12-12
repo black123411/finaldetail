@@ -13,7 +13,7 @@ const bookingHref = getSquareBookingLink();
 const faqs = [
   {
     question: 'How does mobile detailing work?',
-    answer: 'You book an appointment and I come to your home or workplace in the Omaha area. For a car, SUV, or truck, I bring water and power. You need a legal parking spot with enough room to work. You do not have to stay while I work.',
+    answer: 'You book an appointment and I come to your home or workplace in the Omaha area. Every mobile appointment needs access to a standard electrical outlet and an outdoor water spigot or hose at the service location, plus a legal parking spot with enough room to work. You do not have to stay while I work. If water and power are not available, such as at an apartment complex or office parking lot, you can use the Bellevue drop-off location at 1907 Arlington Cir.',
   },
   {
     question: 'What areas do you serve for mobile detailing?',
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     question: 'Which services can be done mobile?',
-    answer: 'Interior detailing, exterior detailing, full details, and maintenance visits can be done mobile at 40°F and above, with a safe place to work. Paint correction and ceramic coating are Bellevue drop-off appointments year-round. RVs, boats, and tractors need water on site.',
+    answer: 'Interior detailing, exterior detailing, full details, and maintenance visits can be done mobile at 40°F and above, with a safe place to work. Paint correction and ceramic coating are Bellevue drop-off appointments year-round. All mobile appointments, including RVs, boats, and tractors, need access to a standard electrical outlet and an outdoor water spigot or hose at the service location.',
   },
 ];
 
@@ -76,7 +76,7 @@ export default function MobileDetailing() {
           <div className="max-w-3xl">
             <p className="font-black text-blue-700">Owner-operated mobile service</p>
             <h1 className="mt-4 text-5xl font-black leading-[.98] tracking-tight sm:text-6xl">Mobile Car Detailing in Omaha &amp; Bellevue</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">I come to your home or workplace in the Omaha area. For a car, SUV, or truck, I bring water and power. You need a legal parking spot with enough room to work. You do not have to stay while I work.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">I come to your home or workplace in the Omaha area. Every mobile appointment needs access to a standard electrical outlet and an outdoor water spigot or hose at the service location, plus a legal parking spot with enough room to work. You do not have to stay while I work. If water and power are not available, such as at an apartment complex or office parking lot, you can use the Bellevue drop-off location at 1907 Arlington Cir.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={bookingHref} onClick={(event) => trackBookingHandoff(event, { location: 'mobile_hero' })} className="inline-flex min-h-14 items-center justify-center gap-2 bg-blue-600 px-7 font-black text-white hover:bg-blue-700">Book Your Appointment <ArrowRight className="h-5 w-5" /></a>
               <a href={textHref} onClick={() => trackEvent('click_text_quote', { location: 'mobile_hero' })} className="inline-flex min-h-14 items-center justify-center gap-2 border border-slate-300 px-7 font-black text-slate-900 hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-5 w-5" /> Text for a Quote</a>
@@ -89,7 +89,7 @@ export default function MobileDetailing() {
 
       <section className="border-b border-slate-200 bg-slate-950 text-white">
         <div className="container mx-auto grid px-4 md:grid-cols-4">
-          {['I come to your home or work', 'I bring water and power for cars and trucks', 'You do not have to stay during the work', 'Below 40°F, Bellevue drop-off'].map((item) => (
+          {['I come to your home or work', 'Outlet and outdoor water spigot needed', 'You do not have to stay during the work', 'Below 40°F, Bellevue drop-off'].map((item) => (
             <div key={item} className="flex min-h-20 items-center gap-3 border-b border-slate-800 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 first:pl-0 last:border-r-0">
               <Check className="h-5 w-5 shrink-0 text-blue-400" />
               <span className="text-sm font-black">{item}</span>

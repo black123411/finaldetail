@@ -15,7 +15,7 @@ export const FAQS: FAQ[] = [
   {
     id: '2',
     question: 'Do you need access to water and power?',
-    answer: 'For a car, SUV, or truck, I bring my own water and power. You need a legal parking spot with enough room to work. RVs, boats, and tractors need water on site, and I confirm power before those jobs are booked.',
+    answer: 'Yes. Every mobile appointment, including cars, SUVs, trucks, RVs, boats, and tractors, needs access to a standard electrical outlet and an outdoor water spigot or hose at the service location. If water and power are not available at your home or workplace, such as an apartment complex or office parking lot, you can use the Bellevue drop-off location at 1907 Arlington Cir, Bellevue, NE 68123.',
     order: 2
   },
   {
