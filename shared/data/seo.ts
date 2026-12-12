@@ -75,6 +75,10 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
     title: 'Ceramic Coating Bellevue & Omaha | System X Certified',
     description: 'Certified System X ceramic coating in Bellevue for Omaha-area vehicles. Compare coating packages, paint preparation, correction, protection and aftercare.',
   },
+  '/mobile-detailing': {
+    title: 'Mobile Car Detailing Omaha & Bellevue | We Come to You',
+    description: 'Mobile car detailing in Omaha and Bellevue. Interior, exterior, and full details at your home or workplace, with Bellevue drop-off in cold weather.',
+  },
   '/membership': {
     title: 'Car Care Membership | Bellevue & Omaha, NE',
     description: 'Keep a professionally detailed vehicle looking its best with scheduled maintenance detailing in Bellevue and Omaha, including safe washing and interior upkeep.',

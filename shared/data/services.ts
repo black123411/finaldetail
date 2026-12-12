@@ -126,7 +126,7 @@ export const CATEGORIES: Category[] = [
     slug: 'tractor-farm-equipment',
     name: 'Tractor & Farm Equipment',
     description: 'Tractor and farm equipment cleaning for mud, grease, dust, cab interiors, glass, and exterior buildup. Mobile heavy equipment detailing available by quote.',
-    image: '',
+    image: '/gallery/takeout/20230513_100433.webp',
     seo: {
       title: 'Farm Equipment Cleaning Services | Omaha Metro',
       description: 'Mobile tractor and equipment cleaning around Bellevue and Omaha for mud, grease, dust, cab interiors, glass, and exterior buildup.'
@@ -147,10 +147,10 @@ export const SPECIALTY_SIZES = [
 ];
 
 export const ADD_ONS: AddOn[] = [
-  { id: 'pet-hair', name: 'Pet Hair Removal', price: 45, duration: '30 mins', description: 'Starts at $45 for light to moderate pet hair. Embedded hair, large cargo areas, or heavily covered interiors are quoted after I see photos.' },
+  { id: 'pet-hair', name: 'Pet Hair Removal', price: 75, duration: '30 mins', description: '$75 for light to moderate pet hair. Embedded hair, large cargo areas, or heavily covered interiors are quoted after I see photos.' },
   { id: 'smoke-odor', name: 'Odor Treatment', price: 75, duration: '1-3.5 hours', description: 'Starts at $75. Bellevue drop-off only. I clean the odor source first, then use the treatment that fits the problem. Smoke, urine, mildew, and severe odors can require more time.' },
-  { id: 'engine-bay', name: 'Engine Bay Detail', price: 60, duration: '45 mins', description: 'Low-pressure cleaning and degreasing with careful attention around sensitive components, followed by dressing where appropriate.' },
-  { id: 'headlight', name: 'Headlight Restoration', price: 90, duration: '60-90 mins', description: 'Starts at $90 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure.' },
+  { id: 'engine-bay', name: 'Engine Bay Detail', price: 50, duration: '45 mins', description: '$50. Low-pressure cleaning and degreasing with careful attention around sensitive components, followed by dressing where appropriate.' },
+  { id: 'headlight', name: 'Headlight Restoration', price: 100, duration: '60-90 mins', description: '$100 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure.' },
   { id: 'targeted-extraction', name: 'Targeted Stain / Extraction', price: 35, duration: '30 mins', description: 'Starts at $35 for a small carpet or upholstery problem area. Larger spills, multiple seats, or heavily soiled fabric may need Interior Restoration instead.' },
   { id: 'clay-decon', name: 'Clay & Decontamination Upgrade', price: 75, duration: '45-75 mins', description: 'Starts at $75. Adds iron removal and clay treatment when paint feels rough or has bonded contamination that a normal wash will not remove.' },
   {
@@ -635,7 +635,7 @@ export const SERVICES: Service[] = [
     isSpecialty: true,
     bestFor: 'Tractors, farm equipment, and work vehicles with mud, grease, dust, dirty glass, or cab buildup.',
     badge: 'Equipment Cleaning',
-    image: ''
+    image: '/gallery/takeout/20230513_100433.webp'
   },
 
   // --- NEW SERVICES ---
@@ -688,7 +688,7 @@ export const SERVICES: Service[] = [
       'Full exterior dress & tire shine'
     ],
     duration: '6-8 hours',
-    bestFor: 'Vehicles being prepared for private sale, trade-in, or listing photos where presentation matters.'
+    bestFor: 'Vehicles being prepared for private sale, trade-in, or listing photos where presentation matters.',
     badge: 'Boost Resale Value',
     image: '/gallery/takeout/20250823_084022.webp'
   },

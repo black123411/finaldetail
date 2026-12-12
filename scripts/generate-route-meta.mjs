@@ -99,6 +99,7 @@ function staticHeading(path, title) {
     '/book': 'Book Your Auto Detail',
     '/gallery': 'Auto Detailing Before & After Gallery',
     '/ceramic-coating': 'System X Ceramic Coating in Bellevue & Omaha',
+    '/mobile-detailing': 'Mobile Car Detailing in Omaha & Bellevue',
     '/membership': 'Car Care Membership Plans',
     '/gift-cards': 'Auto Detailing Gift Cards',
     '/faq': 'Auto Detailing Frequently Asked Questions',
@@ -292,7 +293,7 @@ function buildStaticRoutes(blogRoutes = []) {
     routes.set(path, {
       path,
       canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : path,
-      title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
+      title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
       description: category.seo?.description || category.description,
       imagePath: category.image || DEFAULT_IMAGE,
       fallback: fallbackMarkup({
@@ -463,7 +464,7 @@ function routeSchema(route) {
     provider: {
       '@type': ['LocalBusiness', 'AutomotiveBusiness'],
       '@id': `${SITE_ORIGIN}/#business`,
-      name: "Bryan's Showroom Quality Mobile Detailing",
+      name: "Bryan's Showroom Quality Detailing",
     },
     areaServed: {
       '@type': 'City',
@@ -543,7 +544,7 @@ function renderNotFoundHtml(template) {
     ],
   });
   let html = template
-    .replace(/<title>[^<]*<\/title>/i, `<title>Page Not Found | Bryan's Showroom Quality Mobile Detailing</title>`)
+    .replace(/<title>[^<]*<\/title>/i, `<title>Page Not Found | Bryan's Showroom Quality Detailing</title>`)
     .replace(/<meta(?=[^>]*data-rh="true")(?=[^>]*name="description")[^>]*>/i, '<meta data-rh="true" name="description" content="The requested page could not be found." />')
     .replace(/<link(?=[^>]*data-rh="true")(?=[^>]*rel="canonical")[^>]*>\s*/i, '')
     .replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);

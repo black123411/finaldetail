@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 const ORIGIN = process.env.HOSTING_ORIGIN || 'http://localhost:5000';
 
 const cases = [
-  { path: '/', status: 200, canonical: 'https://bryansdetailingomaha.com/', h1: 'Mobile Car Detailing in Omaha &amp; Bellevue, NE.' },
+  { path: '/', status: 200, canonical: 'https://bryansdetailingomaha.com/', h1: 'Car Detailing in Bellevue &amp; Omaha, NE' },
   { path: '/book', status: 200, canonical: 'https://bryansdetailingomaha.com/book', h1: 'Book Your Auto Detail' },
-  { path: '/about', status: 200, canonical: 'https://bryansdetailingomaha.com/about', h1: 'Meet Bryan, Your Local Auto Detailer' },
+  { path: '/about', status: 200, canonical: 'https://bryansdetailingomaha.com/about', h1: 'Meet Bryan' },
   { path: '/areas/omaha-ne', status: 200, canonical: 'https://bryansdetailingomaha.com/areas/omaha-ne', h1: 'Mobile Car Detailing in Omaha, NE' },
   { path: '/services/interior-detail', status: 200, canonical: 'https://bryansdetailingomaha.com/services/interior-detail', h1: 'Signature Interior Detail' },
   { path: '/blog/how-to-protect-new-car-paint', status: 301, location: '/services/new-car-detail' },

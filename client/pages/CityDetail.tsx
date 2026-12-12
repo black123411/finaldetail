@@ -48,7 +48,7 @@ export default function CityDetail() {
     provider: {
       '@type': ['LocalBusiness', 'AutomotiveBusiness'],
       '@id': 'https://bryansdetailingomaha.com/#business',
-      name: "Bryan's Showroom Quality Mobile Detailing",
+      name: "Bryan's Showroom Quality Detailing",
     },
     areaServed: {
       '@type': 'City',

@@ -21,11 +21,9 @@ export default function Quote() {
     data.append('name', form.name);
     data.append('phone', form.phone);
     data.append('email', form.email);
-    data.append('vehicleYear', form.vehicle);
-    data.append('vehicleSize', form.vehicle);
+    data.append('vehicle', form.vehicle);
     data.append('services', form.work);
     data.append('condition', form.notes);
-    data.append('expectation', form.work);
     data.append('addons', '[]');
     data.append('redFlags', '{}');
     data.append('estimatedRange', 'Needs review');

@@ -43,6 +43,7 @@ const CategoryDetail = lazy(() => import('./pages/CategoryDetail'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const CityDetail = lazy(() => import('./pages/CityDetail'));
 const CeramicCoating = lazy(() => import('./pages/CeramicCoating'));
+const MobileDetailing = lazy(() => import('./pages/MobileDetailing'));
 const ReviewPage = lazy(() => import('./pages/ReviewPage'));
 const About = lazy(() => import('./pages/About'));
 
@@ -87,7 +88,7 @@ function SEO() {
     const category = CATEGORIES.find(c => c.slug === slug);
     if (category) {
       pageSeo = {
-        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
+        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
         description: category.seo?.description || category.description,
         canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : `/services/category/${category.slug}`,
         imagePath: category.image,
@@ -227,6 +228,7 @@ export default function App() {
                 <Route path="/gift-cards" element={<GiftCards />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/ceramic-coating" element={<CeramicCoating />} />
+                <Route path="/mobile-detailing" element={<MobileDetailing />} />
                 <Route path="/quote" element={<Quote />} />
                 <Route path="/faq" element={<FAQ />} />
                 <Route path="/book" element={<Booking />} />

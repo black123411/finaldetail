@@ -685,17 +685,65 @@ function formString(form: FormData, name: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function formStringList(form: FormData, name: string): string[] {
+function formStringList(form: FormData, name: string, maxLength = 4000): string[] {
   const value = formString(form, name);
   if (!value) return [];
   try {
     const parsed = JSON.parse(value);
     return Array.isArray(parsed)
-      ? parsed.filter((entry): entry is string => typeof entry === "string").slice(0, 20)
+      ? parsed.filter((entry): entry is string => typeof entry === "string").map((entry) => entry.slice(0, maxLength)).slice(0, 20)
       : [];
   } catch {
-    return [value.slice(0, 200)];
+    return [value.slice(0, maxLength)];
   }
+}
+
+function uniqueParts(parts: string[]): string {
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const part of parts) {
+    const trimmed = part.trim();
+    const key = trimmed.toLowerCase();
+    if (!trimmed || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(trimmed);
+  }
+  return unique.join(" ");
+}
+
+const rateBuckets = new Map<string, number[]>();
+
+function clientAddress(request: Request): string {
+  return request.headers.get("CF-Connecting-IP")
+    || request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim()
+    || "unknown";
+}
+
+function rateLimited(request: Request, scope: string, maxAttempts: number, windowMs: number): boolean {
+  const now = Date.now();
+  const key = `${scope}:${clientAddress(request)}`;
+  const hits = (rateBuckets.get(key) || []).filter((timestamp) => now - timestamp < windowMs);
+  if (hits.length >= maxAttempts) {
+    rateBuckets.set(key, hits);
+    return true;
+  }
+  hits.push(now);
+  rateBuckets.set(key, hits);
+  if (rateBuckets.size > 5000) {
+    for (const [bucketKey, timestamps] of rateBuckets) {
+      if (timestamps.every((timestamp) => now - timestamp >= windowMs)) rateBuckets.delete(bucketKey);
+    }
+  }
+  return false;
+}
+
+function quoteFieldError(name: string, phone: string | null, email: string): string | null {
+  if (name.length < 2 || name.length > 100) return "Please enter your name.";
+  if (!phone) return "Please enter a valid phone number.";
+  if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    return "Please enter a valid email address, or leave email blank.";
+  }
+  return null;
 }
 
 function squarePhone(value: string): string | null {
@@ -706,26 +754,24 @@ function squarePhone(value: string): string | null {
 }
 
 async function submitQuote(request: Request, env: Env): Promise<Response> {
+  if (rateLimited(request, "quote", 5, 60 * 60 * 1000)) {
+    return json(request, env, { error: "Too many requests. Please wait and try again, or text Bryan directly." }, 429);
+  }
+
   const form = await request.formData();
   const name = formString(form, "name");
   const phone = squarePhone(formString(form, "phone"));
   const email = formString(form, "email");
-
-  if (
-    name.length < 2 ||
-    name.length > 100 ||
-    !phone ||
-    (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
-  ) {
-    return json(request, env, { error: "Please provide a valid name, phone number, and email address." }, 400);
-  }
+  const fieldError = quoteFieldError(name, phone, email);
+  if (fieldError) return json(request, env, { error: fieldError }, 400);
 
   const services = formStringList(form, "services");
   const addons = formStringList(form, "addons");
   const redFlags = formString(form, "redFlags");
-  const vehicle = [formString(form, "vehicleYear"), formString(form, "vehicleSize")]
-    .filter(Boolean)
-    .join(" ");
+  const vehicle = formString(form, "vehicle") || uniqueParts([
+    formString(form, "vehicleYear"),
+    formString(form, "vehicleSize"),
+  ]);
   const submittedAt = new Date().toISOString();
   const quoteNote = [
     "Website quote request",
@@ -798,6 +844,8 @@ async function submitQuote(request: Request, env: Env): Promise<Response> {
   });
 }
 
+// Customers book on Square's hosted page. This helper is intentionally unused
+// by POST /api/bookings, which now refuses unauthenticated booking creation.
 async function createBooking(request: Request, env: Env): Promise<Response> {
   const body = (await request.json()) as any;
   const { startAt, serviceVariationIds, appointmentSegments, customer, serviceName, addons } = body;
@@ -1168,7 +1216,12 @@ export default {
         return await getAvailability(request, env);
       }
       if (request.method === "POST" && url.pathname === "/api/bookings") {
-        return await createBooking(request, env);
+        if (rateLimited(request, "bookings", 10, 15 * 60 * 1000)) {
+          return json(request, env, { error: "Too many requests. Please wait and try again." }, 429);
+        }
+        return json(request, env, {
+          error: "Appointments are booked on Square. Choose a service on the website and continue to the Square booking page.",
+        }, 410);
       }
       if (request.method === "POST" && url.pathname === "/api/quote") {
         return await submitQuote(request, env);

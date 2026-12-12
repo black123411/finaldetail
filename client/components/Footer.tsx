@@ -20,6 +20,7 @@ export default function Footer() {
             <li><Link to="/services/category/exterior-detailing" className="block py-1 hover:text-zinc-100 transition-colors">Exterior Detailing</Link></li>
             <li><Link to="/services/category/paint-correction" className="block py-1 hover:text-zinc-100 transition-colors">Paint Correction</Link></li>
             <li><Link to="/ceramic-coating" className="block py-1 hover:text-zinc-100 transition-colors">Ceramic Coating</Link></li>
+            <li><Link to="/mobile-detailing" className="block py-1 hover:text-zinc-100 transition-colors">Mobile Detailing</Link></li>
             <li><Link to="/services/category/full-detailing" className="block py-1 hover:text-zinc-100 transition-colors">Full Detailing Packages</Link></li>
             <li><Link to="/services/category/rv-boat-detailing" className="block py-1 hover:text-zinc-100 transition-colors">RV, Boat & Equipment Detailing</Link></li>
           </ul>
@@ -32,7 +33,11 @@ export default function Footer() {
             <li><Link to="/areas/bellevue-ne" className="block py-1 hover:text-zinc-100 transition-colors">Bellevue, NE</Link></li>
             <li><Link to="/areas/papillion-ne" className="block py-1 hover:text-zinc-100 transition-colors">Papillion, NE</Link></li>
             <li><Link to="/areas/la-vista-ne" className="block py-1 hover:text-zinc-100 transition-colors">La Vista, NE</Link></li>
+            <li><Link to="/areas/ralston-ne" className="block py-1 hover:text-zinc-100 transition-colors">Ralston, NE</Link></li>
+            <li><Link to="/areas/gretna-ne" className="block py-1 hover:text-zinc-100 transition-colors">Gretna, NE</Link></li>
+            <li><Link to="/areas/elkhorn-ne" className="block py-1 hover:text-zinc-100 transition-colors">Elkhorn, NE</Link></li>
             <li><Link to="/areas/council-bluffs-ia" className="block py-1 hover:text-zinc-100 transition-colors">Council Bluffs, IA</Link></li>
+            <li><Link to="/areas/offutt-afb-ne" className="block py-1 hover:text-zinc-100 transition-colors">Offutt AFB, NE</Link></li>
           </ul>
         </div>
 

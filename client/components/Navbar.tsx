@@ -10,6 +10,7 @@ const serviceLinks = [
   ['Full Details', '/services/category/full-detailing'],
   ['Paint Correction', '/services/category/paint-correction'],
   ['Ceramic Coating', '/ceramic-coating'],
+  ['Mobile Detailing', '/mobile-detailing'],
   ['Specialty Vehicles', '/services/category/rv-boat-detailing'],
 ] as const;
 

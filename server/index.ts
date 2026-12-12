@@ -78,7 +78,7 @@ const normalizePagePath = (pathName: string) => {
 const businessSchema = () => ({
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "AutomotiveBusiness"],
-  "name": "Bryan's Showroom Quality Mobile Detailing",
+  "name": "Bryan's Showroom Quality Detailing",
   "image": SOCIAL_IMAGE,
   "@id": `${APP_URL}/#business`,
   "url": `${APP_URL}/`,
@@ -186,7 +186,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
     const category = CATEGORIES.find(item => item.slug === categoryMatch[1]);
     if (category) {
       return {
-        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
+        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
         description: category.seo?.description || category.description,
         canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : `/services/category/${category.slug}`,
         schema: businessSchema()
@@ -228,7 +228,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
             },
             "publisher": {
               "@type": "Organization",
-              "name": "Bryan's Showroom Quality Mobile Detailing",
+              "name": "Bryan's Showroom Quality Detailing",
               "url": APP_URL
             },
             "mainEntityOfPage": `${APP_URL}/blog/${post.slug}`
@@ -250,7 +250,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
   }
 
   return {
-    title: "Page Not Found | Bryan's Showroom Quality Mobile Detailing",
+    title: "Page Not Found | Bryan's Showroom Quality Detailing",
     description: "The requested page could not be found. Browse Bryan's auto detailing services or return to the homepage.",
     canonicalPath: pathName,
     schema: businessSchema(),
@@ -1053,162 +1053,12 @@ ${allUrls.map(path => {
     }
   });
 
-  app.post("/api/bookings", limitPublicAction(10, 15 * 60 * 1000), async (req, res) => {
-    try {
-      const { startAt, locationId, serviceVariationIds, appointmentSegments, customer, serviceName, addons } = req.body;
-      
-      const client = getClientFromReq(req) as any;
-      const resolvedLocationId = getLocFromReq(req);
-
-      if (!startAt || !resolvedLocationId || !customer?.email || !customer?.firstName || !customer?.phone) {
-        return res.status(400).json({ error: "Missing required booking details." });
-      }
-
-      if (!Array.isArray(serviceVariationIds) || serviceVariationIds.length === 0) {
-        return res.status(400).json({ error: "A Square service variation is required to create a booking." });
-      }
-
-      if (serviceVariationIds.some((id: string) => !id || id.startsWith("local-") || id.includes("-var-"))) {
-        return res.status(400).json({ error: "This service is not connected to a real Square service variation. Sync Square services before accepting online bookings." });
-      }
-
-      if (!Array.isArray(appointmentSegments) || appointmentSegments.length === 0) {
-        return res.status(400).json({ error: "Please choose an available Square time slot before confirming your booking." });
-      }
-
-      const bookingSegments = appointmentSegments.map((segment: any) => ({
-        durationMinutes: segment.durationMinutes,
-        serviceVariationId: segment.serviceVariationId,
-        serviceVariationVersion: segment.serviceVariationVersion ? BigInt(segment.serviceVariationVersion) : undefined,
-        teamMemberId: segment.teamMemberId,
-        anyTeamMember: segment.anyTeamMember,
-        intermissionMinutes: segment.intermissionMinutes,
-        resourceIds: segment.resourceIds,
-      })).map((segment: any) => {
-        Object.keys(segment).forEach(key => segment[key] === undefined && delete segment[key]);
-        return segment;
-      });
-
-      if (bookingSegments.some((segment: any) => !segment.serviceVariationId || !segment.teamMemberId)) {
-        return res.status(400).json({ error: "Square did not return a bookable team member for this slot. Please choose another time." });
-      }
-
-      // 1. Create or Find Customer
-      let customerId;
-      try {
-        const searchResult = await client.customersApi.searchCustomers({
-          query: {
-            filter: {
-              emailAddress: {
-                exact: customer.email
-              }
-            }
-          }
-        });
-
-        const customers = searchResult.result?.customers || searchResult.customers;
-        if (customers && customers.length > 0) {
-          customerId = customers[0].id;
-        } else {
-          const createResult = await client.customersApi.createCustomer({
-            idempotencyKey: randomUUID(),
-            givenName: customer.firstName,
-            familyName: customer.lastName,
-            emailAddress: customer.email,
-            phoneNumber: customer.phone,
-          });
-          customerId = createResult.result?.customer?.id || createResult.customer?.id;
-        }
-      } catch (e: any) {
-        console.error("Customer Error:", e);
-        throw new Error(e.message || "Square customer creation failed");
-      }
-
-      // 2. Create Booking
-      const customerNote = [
-        customer.notes,
-        customer.locationType ? `Service location: ${customer.locationType}` : "",
-        customer.address ? `Address: ${customer.address}` : "",
-        serviceName ? `Services: ${serviceName}` : "",
-        Array.isArray(addons) && addons.length > 0 ? `Add-ons: ${addons.join(", ")}` : "",
-      ].filter(Boolean).join("\n");
-
-      const requiresDropOff =
-        /odor elimination/i.test(String(serviceName || "")) ||
-        (Array.isArray(addons) && addons.some((addon: unknown) => /ozone.*odor|odor.*ozone/i.test(String(addon))));
-      if (requiresDropOff && customer.locationType !== "drop-off") {
-        return res.status(400).json({ error: "Odor and ozone treatments must be booked as a Bellevue drop-off appointment." });
-      }
-
-      const bookingResult = await client.bookingsApi.createBooking({
-        idempotencyKey: randomUUID(),
-        booking: {
-          startAt,
-          locationId: resolvedLocationId,
-          customerId,
-          customerNote,
-          appointmentSegments: bookingSegments,
-        }
-      });
-      const booking = bookingResult.result?.booking || bookingResult.booking;
-
-      if (!booking?.id) {
-        throw new Error("Square did not return a booking ID.");
-      }
-
-      // 3. Send Confirmation Emails
-      if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-        try {
-          const transporter = nodemailer.createTransport({
-            service: process.env.EMAIL_SERVICE || 'gmail',
-            auth: {
-              user: process.env.EMAIL_USER,
-              pass: process.env.EMAIL_PASS,
-            },
-          });
-
-          const formattedDate = new Date(startAt).toLocaleString('en-US', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          });
-
-          await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: customer.email,
-            bcc: process.env.ADMIN_EMAIL || process.env.EMAIL_USER,
-            subject: "Booking Confirmed - Bryan's Showroom Quality Mobile Detailing",
-            html: `
-              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #eee; padding: 20px; border-radius: 10px;">
-                <h2 style="color: #111;">Booking Confirmed!</h2>
-                <p>Hi ${customer.firstName},</p>
-                <p>I've received your booking for <strong>${formattedDate}</strong>.</p>
-                <p>Payment will be collected upon completion of the service.</p>
-                <p><strong>Appointment Details:</strong></p>
-                <ul>
-                  <li>Location: Bellevue / Omaha Metro</li>
-                  <li>Time: ${formattedDate}</li>
-                </ul>
-                <p>If you have any questions, feel free to call us at (712) 305-6313.</p>
-                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
-                <p style="font-size: 12px; color: #777;">Bryan's Showroom Quality Mobile Detailing</p>
-              </div>
-            `
-          });
-        } catch (emailErr) {
-          console.error("Email Notification Error:", emailErr);
-        }
-      }
-
-      res.json(booking);
-    } catch (error: any) {
-      logSquareApiError("Square Booking Error:", error);
-      res.status(error.statusCode || 500).json({ error: getSquareErrorMessage(error, "Failed to create booking") });
-    }
+  app.post("/api/bookings", limitPublicAction(10, 15 * 60 * 1000), async (_req, res) => {
+    return res.status(410).json({
+      error: "Appointments are booked on Square. Choose a service on the website and continue to the Square booking page.",
+    });
   });
+
 
   // ─── Review Request Email ──────────────────────────────────────────────────
   // Called after a booking is completed to ask the customer for a Google review
@@ -1228,12 +1078,12 @@ ${allUrls.map(path => {
       await transporter.sendMail({
         from: `Bryan's Detailing <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: `How did I do? — Bryan's Showroom Quality Mobile Detailing`,
+        subject: `How did I do? — Bryan's Showroom Quality Detailing`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; background: #0a0a0a; color: #fff; border-radius: 16px; overflow: hidden;">
             <div style="background: #18c972; padding: 32px 40px;">
               <h1 style="margin: 0; font-size: 28px; font-weight: 900; color: #000; letter-spacing: -0.04em;">How did I do?</h1>
-              <p style="margin: 8px 0 0; color: #000; opacity: 0.7; font-weight: 600;">Bryan's Showroom Quality Mobile Detailing</p>
+              <p style="margin: 8px 0 0; color: #000; opacity: 0.7; font-weight: 600;">Bryan's Showroom Quality Detailing</p>
             </div>
             <div style="padding: 40px;">
               <p style="font-size: 16px; color: #e4e4e7; margin: 0 0 16px; line-height: 1.6;">
@@ -1251,7 +1101,7 @@ ${allUrls.map(path => {
               </p>
               <hr style="border: none; border-top: 1px solid #27272a; margin: 32px 0;" />
               <p style="font-size: 11px; color: #52525b; margin: 0;">
-                Bryan's Showroom Quality Mobile Detailing · 1907 Arlington Cir, Bellevue NE 68123 · (712) 305-6313
+                Bryan's Showroom Quality Detailing · 1907 Arlington Cir, Bellevue NE 68123 · (712) 305-6313
               </p>
             </div>
           </div>
@@ -1280,7 +1130,7 @@ ${allUrls.map(path => {
       await transporter.sendMail({
         from: `Bryan's Detailing <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: `Still thinking about your detail? — Bryan's Showroom Quality Mobile Detailing`,
+        subject: `Still thinking about your detail? — Bryan's Showroom Quality Detailing`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; background: #0a0a0a; color: #fff; border-radius: 16px; overflow: hidden;">
             <div style="background: #111; padding: 32px 40px; border-bottom: 1px solid #1a1a1a;">
@@ -1303,7 +1153,7 @@ ${allUrls.map(path => {
               </p>
               <hr style="border: none; border-top: 1px solid #27272a; margin: 32px 0;" />
               <p style="font-size: 11px; color: #52525b; margin: 0;">
-                Bryan's Showroom Quality Mobile Detailing · Bellevue, NE · <a href="https://bryansdetailingomaha.com/unsubscribe" style="color: #52525b;">Unsubscribe</a>
+                Bryan's Showroom Quality Detailing · Bellevue, NE · <a href="https://bryansdetailingomaha.com/unsubscribe" style="color: #52525b;">Unsubscribe</a>
               </p>
             </div>
           </div>
@@ -1648,23 +1498,27 @@ ${allUrls.map(path => {
   // Instant Quote Endpoint
   app.post("/api/quote", limitPublicAction(5, 60 * 60 * 1000), upload.array("photos", 5), async (req, res) => {
     try {
-      const { name, email, phone, vehicleYear, vehicleSize, year, make, model, type, condition, services, addons, expectation, estimatedRange } = req.body;
+      const { name, email, phone, vehicle, vehicleYear, vehicleSize, year, make, model, type, condition, services, addons, expectation, estimatedRange } = req.body;
       const files = req.files as Express.Multer.File[];
 
-      if (typeof name !== 'string' || name.trim().length < 2 || name.length > 100 ||
-          typeof phone !== 'string' || phone.trim().length < 7 || phone.length > 30 ||
-          (email && (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))) {
-        return res.status(400).json({ error: 'Please provide a valid name, phone number, and email address.' });
+      if (typeof name !== 'string' || name.trim().length < 2 || name.length > 100) {
+        return res.status(400).json({ error: 'Please enter your name.' });
+      }
+      if (typeof phone !== 'string' || phone.trim().length < 7 || phone.length > 30) {
+        return res.status(400).json({ error: 'Please enter a valid phone number.' });
+      }
+      if (email && (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+        return res.status(400).json({ error: 'Please enter a valid email address, or leave email blank.' });
       }
 
       const parseSelection = (value: unknown): string[] => {
-        if (Array.isArray(value)) return value.filter(item => typeof item === 'string').slice(0, 20);
+        if (Array.isArray(value)) return value.filter(item => typeof item === 'string').map(item => item.slice(0, 4000)).slice(0, 20);
         if (typeof value !== 'string') return [];
         try {
           const parsed = JSON.parse(value);
-          return Array.isArray(parsed) ? parsed.filter(item => typeof item === 'string').slice(0, 20) : [];
+          return Array.isArray(parsed) ? parsed.filter(item => typeof item === 'string').map(item => item.slice(0, 4000)).slice(0, 20) : [];
         } catch {
-          return [value.slice(0, 200)];
+          return [value.slice(0, 4000)];
         }
       };
       const selectedServices = parseSelection(services);
@@ -1672,9 +1526,19 @@ ${allUrls.map(path => {
       const safeName = escapeHtml(name.trim());
       const safeEmail = escapeHtml(typeof email === 'string' ? email.trim() : 'Not provided');
       const safePhone = escapeHtml(phone.trim());
-      const safeVehicle = escapeHtml([vehicleYear || year, make, model, vehicleSize || type].filter(Boolean).join(' ') || 'Not specified');
-      const safeCondition = escapeHtml(typeof condition === 'string' ? condition.slice(0, 100) : 'Not specified');
-      const safeExpectation = escapeHtml(typeof expectation === 'string' ? expectation.slice(0, 100) : 'Not specified');
+      const vehicleParts = (typeof vehicle === 'string' && vehicle.trim())
+        ? [vehicle.trim()]
+        : [vehicleYear || year, make, model, vehicleSize || type].filter((part): part is string => typeof part === 'string' && part.trim().length > 0);
+      const seenVehicles = new Set<string>();
+      const uniqueVehicle = vehicleParts.filter((part) => {
+        const key = part.trim().toLowerCase();
+        if (seenVehicles.has(key)) return false;
+        seenVehicles.add(key);
+        return true;
+      }).join(' ');
+      const safeVehicle = escapeHtml(uniqueVehicle || 'Not specified');
+      const safeCondition = escapeHtml(typeof condition === 'string' ? condition.slice(0, 4000) : 'Not specified');
+      const safeExpectation = escapeHtml(typeof expectation === 'string' ? expectation.slice(0, 4000) : 'Not specified');
       const safeRange = escapeHtml(typeof estimatedRange === 'string' ? estimatedRange.slice(0, 50) : 'Not calculated');
 
       console.log(`New quote request received from ${safeName}`);
@@ -1749,7 +1613,7 @@ ${allUrls.map(path => {
       if (placeId) {
          placeId = placeId.trim();
       } else {
-         placeId = 'ChIJVVU5ibSJk4cRCK2ex-dRYIg'; // Fallback to Bryan's Showroom Quality Mobile Detailing
+         placeId = 'ChIJVVU5ibSJk4cRCK2ex-dRYIg'; // Fallback to Bryan's Showroom Quality Detailing
       }
 
       if (!apiKey || !placeId || placeId === 'undefined' || apiKey === 'undefined' || placeId === 'null' || apiKey === 'null') {
