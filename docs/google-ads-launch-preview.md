@@ -1,4 +1,4 @@
-# Google Ads launch preview — Bryan's Showroom Quality Detailing
+# Google Ads launch preview — Bryan's Showroom Quality Mobile Detailing
 
 Status: **PREVIEW ONLY — do not activate without Bryan's approval**
 

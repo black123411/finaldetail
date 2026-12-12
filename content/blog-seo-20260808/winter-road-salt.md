@@ -122,4 +122,4 @@ Installation depends on controlled preparation, application, and curing conditio
 
 Detailing can clean the area but cannot replace missing paint or repair corrosion. A body-repair professional should evaluate active rust or damage.
 
-Bryan’s Showroom Quality Detailing offers mobile and Bellevue drop-off service for the Omaha metro. If winter buildup has moved beyond a routine wash, [request a condition-based quote](/quote) with photos of the lower panels, wheels, interior mats, and any areas that concern you.
+Bryan’s Showroom Quality Mobile Detailing offers mobile and Bellevue drop-off service for the Omaha metro. If winter buildup has moved beyond a routine wash, [request a condition-based quote](/quote) with photos of the lower panels, wheels, interior mats, and any areas that concern you.

@@ -93,7 +93,7 @@ You do not need to pre-vacuum. Accurate condition information is more useful tha
 
 Mobile service is convenient for suitable jobs and locations. Drop-off service can be the better choice when an interior needs extensive extraction, controlled drying time, or multi-stage restoration. Weather and available workspace also matter.
 
-Bryan’s Showroom Quality Detailing offers mobile and Bellevue drop-off options for customers across the Omaha metro. Read the full [mobile versus drop-off guide](/blog/mobile-vs-drop-off-car-detailing-omaha-bellevue) if you are deciding which setup fits the vehicle.
+Bryan’s Showroom Quality Mobile Detailing offers mobile and Bellevue drop-off options for customers across the Omaha metro. Read the full [mobile versus drop-off guide](/blog/mobile-vs-drop-off-car-detailing-omaha-bellevue) if you are deciding which setup fits the vehicle.
 
 ## How often should an interior be detailed?
 

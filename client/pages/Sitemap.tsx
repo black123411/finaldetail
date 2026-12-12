@@ -23,6 +23,7 @@ const STATIC_SECTIONS = [
       { name: 'Membership', path: '/membership' },
       { name: 'Gift Cards', path: '/gift-cards' },
       { name: 'Ceramic Coating', path: '/ceramic-coating' },
+      { name: 'Mobile Detailing', path: '/mobile-detailing' },
       { name: 'Book Online', path: '/book' },
       { name: 'Get a Quote', path: '/quote' },
       { name: 'Leave a Review', path: '/review' },

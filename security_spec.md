@@ -1,4 +1,4 @@
-# Security Specification for Bryan's Showroom Quality Detailing
+# Security Specification for Bryan's Showroom Quality Mobile Detailing
 
 ## Data Invariants
 1. A user can only access their own profile.

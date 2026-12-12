@@ -99,6 +99,7 @@ function staticHeading(path, title) {
     '/book': 'Book Your Auto Detail',
     '/gallery': 'Auto Detailing Before & After Gallery',
     '/ceramic-coating': 'System X Ceramic Coating in Bellevue & Omaha',
+    '/mobile-detailing': 'Mobile Car Detailing in Omaha & Bellevue',
     '/membership': 'Car Care Membership Plans',
     '/gift-cards': 'Auto Detailing Gift Cards',
     '/faq': 'Auto Detailing Frequently Asked Questions',
@@ -229,7 +230,7 @@ function buildStaticRoutes(blogRoutes = []) {
     } else if (path === '/about') {
       details = [
         '<h2>Owner-operated since 2017</h2>',
-        '<p>I’m Bryan, the owner and detailer behind Bryan’s Showroom Quality Detailing. Before starting the business, I worked in a collision center doing detailing, vehicle preparation, and paint prep. That experience taught me how differently paint, trim, fabric, and other surfaces need to be handled.</p>',
+        '<p>I’m Bryan, the owner and detailer behind Bryan’s Showroom Quality Mobile Detailing. Before starting the business, I worked in a collision center doing detailing, vehicle preparation, and paint prep. That experience taught me how differently paint, trim, fabric, and other surfaces need to be handled.</p>',
         '<h2>Why I started the business</h2>',
         '<p>After my mother passed away, I took guardianship of my two younger siblings. I needed a way to support my family, so in 2017 I turned the detailing work I already knew and cared about into my own business.</p>',
         '<h2>How I approach the work</h2>',

@@ -15,7 +15,7 @@ export default function About() {
     worksFor: {
       '@type': 'LocalBusiness',
       '@id': 'https://bryansdetailingomaha.com/#business',
-      name: "Bryan's Showroom Quality Detailing",
+      name: "Bryan's Showroom Quality Mobile Detailing",
     },
     knowsAbout: [
       'Interior car detailing',
@@ -33,7 +33,7 @@ export default function About() {
         <div className="container mx-auto grid gap-10 px-4 py-14 lg:grid-cols-[1fr_.82fr] lg:items-center lg:py-20">
           <div className="max-w-3xl">
             <h1 className="text-5xl font-black leading-[.98] tracking-tight sm:text-6xl">About Bryan</h1>
-            <p className="mt-6 text-xl font-semibold leading-8 text-slate-900">I'm Bryan, the owner and detailer behind Bryan's Showroom Quality Detailing in Bellevue, Nebraska.</p>
+            <p className="mt-6 text-xl font-semibold leading-8 text-slate-900">I'm Bryan, the owner and detailer behind Bryan's Showroom Quality Mobile Detailing in Bellevue, Nebraska.</p>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">I started the business in 2017 and have been doing the work myself ever since. I care about doing the job correctly, being clear about what can and cannot be fixed, and giving people a result that matches what they paid for.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/services" className="inline-flex min-h-14 items-center justify-center bg-blue-600 px-7 font-black text-white hover:bg-blue-700">View Services &amp; Pricing</Link>
@@ -41,7 +41,7 @@ export default function About() {
             </div>
           </div>
           <figure>
-            <img src="/bryan-professional-headshot.webp" alt="Bryan, owner of Bryan's Showroom Quality Detailing in Bellevue Nebraska" className="aspect-[4/5] w-full object-cover object-top" />
+            <img src="/bryan-professional-headshot.webp" alt="Bryan, owner of Bryan's Showroom Quality Mobile Detailing in Bellevue Nebraska" className="aspect-[4/5] w-full object-cover object-top" />
             <figcaption className="border-x border-b border-slate-200 bg-slate-50 p-4 text-sm font-bold text-slate-600">The person you contact is the person working on your vehicle.</figcaption>
           </figure>
         </div>

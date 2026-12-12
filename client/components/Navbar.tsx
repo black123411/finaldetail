@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { trackEvent } from '../lib/analytics';
+import { BUSINESS } from '@/shared/data/seo';
 
 const serviceLinks = [
   ['Interior Detailing', '/services/category/interior-detailing'],
   ['Full Details', '/services/category/full-detailing'],
   ['Paint Correction', '/services/category/paint-correction'],
   ['Ceramic Coating', '/ceramic-coating'],
+  ['Mobile Detailing', '/mobile-detailing'],
   ['Specialty Vehicles', '/services/category/rv-boat-detailing'],
 ] as const;
 
@@ -40,12 +42,16 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
-      <div className="container mx-auto flex h-18 items-center justify-between gap-6 px-4">
-        <Link to="/" className="max-w-[13rem] text-base font-black leading-tight tracking-tight text-slate-950 sm:max-w-none sm:text-lg lg:text-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
-          Bryan's Showroom Quality Detailing
+      <div className="container mx-auto flex min-h-18 items-center justify-between gap-3 px-4 py-2 lg:gap-5">
+        <Link to="/" aria-label={BUSINESS.name} className="max-w-[10.75rem] text-[0.95rem] font-black leading-[1.05] tracking-tight text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:max-w-[15rem] sm:text-lg lg:max-w-[12.25rem] lg:text-[0.95rem] xl:max-w-[17.5rem] xl:text-lg">
+          <span className="xl:hidden">
+            <span className="block">Bryan's Showroom Quality</span>
+            <span className="block">Mobile Detailing</span>
+          </span>
+          <span className="hidden xl:inline">{BUSINESS.name}</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-stretch gap-7 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-stretch gap-4 lg:flex xl:gap-6">
           <div ref={menuRef} className="relative flex items-stretch" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
             <button
               type="button"

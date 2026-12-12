@@ -140,7 +140,7 @@ export default function BlogPostDetail() {
   const seoDescription = getBlogSeoDescription(post.slug, post.excerpt);
 
   return (
-    <div className="min-h-screen bg-zinc-50 pt-32 pb-24">
+    <div className="min-h-screen bg-zinc-50 py-16">
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />

@@ -3,7 +3,7 @@ import { Button } from '../components/ui/button';
 import RelatedGuides from '../components/RelatedGuides';
 
 const membershipTextLink = (plan: string) =>
-  `sms:+17123056313?body=${encodeURIComponent(`Hi Bryan, I'm interested in the ${plan} maintenance plan. Can you confirm availability, eligibility, and billing details?`)}`;
+  `sms:+17123056313?body=${encodeURIComponent(`Hi Bryan, I'm interested in the ${plan} maintenance visit. Can you confirm availability, the price, and whether it should repeat?`)}`;
 
 export default function Membership() {
   return (
@@ -12,7 +12,7 @@ export default function Membership() {
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900">Maintenance Detailing</h1>
           <p className="text-lg text-zinc-600">
-            These plans are for vehicles I have already detailed or vehicles that are still in good condition. They start at $119 and are meant to keep the vehicle from getting back to square one between appointments.
+            These visits are for vehicles I have already detailed, or vehicles that are still in good condition. A maintenance visit starts at $119. I confirm the price and whether you want it repeated before anything is scheduled again.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export default function Membership() {
                 <span className="text-3xl font-black text-zinc-900">$119</span>
                 <span className="text-zinc-500 text-sm font-medium">starting price</span>
               </div>
-              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Billed Monthly</p>
+              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Per visit, not a subscription</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
@@ -79,7 +79,7 @@ export default function Membership() {
               <div className="flex items-baseline gap-1">
                 <span className="text-3xl font-black text-white">Custom plan</span>
               </div>
-              <p className="text-[10px] text-zinc-500 mt-1 uppercase font-bold tracking-tighter">Bi-weekly service</p>
+              <p className="text-[10px] text-zinc-500 mt-1 uppercase font-bold tracking-tighter">Quoted before it repeats</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
@@ -120,7 +120,7 @@ export default function Membership() {
               <div className="flex items-baseline gap-1">
                 <span className="text-3xl font-black text-zinc-900">Custom plan</span>
               </div>
-              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Billed Quarterly</p>
+              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Quoted before it repeats</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
@@ -153,7 +153,7 @@ export default function Membership() {
             Maintenance only works when the vehicle starts clean. If it needs a full detail first, I will tell you before putting it on a plan.
           </p>
           <p className="text-zinc-600">
-            Before anything is recurring, I will go over the price, schedule, what is included, and how cancellation works.
+            Nothing here is billed automatically. Before a visit repeats, I go over the price, the schedule, what is included, and how to stop.
           </p>
         </div>
         {/* SEO Content Block */}

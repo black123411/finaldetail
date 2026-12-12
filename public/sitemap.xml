@@ -5,6 +5,7 @@
   <url><loc>https://bryansdetailingomaha.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bryansdetailingomaha.com/gallery</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bryansdetailingomaha.com/ceramic-coating</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bryansdetailingomaha.com/mobile-detailing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bryansdetailingomaha.com/membership</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bryansdetailingomaha.com/gift-cards</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bryansdetailingomaha.com/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -19,6 +20,7 @@
   <url><loc>https://bryansdetailingomaha.com/services/category/rv-boat-detailing</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bryansdetailingomaha.com/services/category/tractor-farm-equipment</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
+  <url><loc>https://bryansdetailingomaha.com/services/maintenance-interior</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bryansdetailingomaha.com/services/interior-detail</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bryansdetailingomaha.com/services/interior-reset</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bryansdetailingomaha.com/services/exterior-enhancement</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

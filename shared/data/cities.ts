@@ -188,7 +188,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-correction-l1', 'system-x-crystal-plus', 'new-car-detail', 'maintenance-detail'],
       title: 'Car Detailing in Bellevue, NE',
-      intro: 'Bryan\'s Showroom Quality Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Bellevue customers can choose mobile service for qualifying appointments or appointment-only drop-off for longer, weather-sensitive and paint-protection services.',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Bellevue customers can choose mobile service for qualifying appointments or appointment-only drop-off for longer, weather-sensitive and paint-protection services.',
       servicesLabel: 'Car Detailing Services in Bellevue',
       whyLabel: 'Why Bellevue drivers choose Bryan',
       whyPoints: [
@@ -363,7 +363,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'pre-sale-detail', 'new-car-detail'],
       title: 'Car Detailing Near Offutt AFB, NE',
-      intro: 'Bryan\'s Showroom Quality Detailing is based in Bellevue near Offutt AFB. I provide mobile and appointment-based detailing for vehicles in the surrounding Bellevue and Offutt area, including interior detailing, full details, pre-sale work, new-car protection and paint-care services.',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue near Offutt AFB. I provide mobile and appointment-based detailing for vehicles in the surrounding Bellevue and Offutt area, including interior detailing, full details, pre-sale work, new-car protection and paint-care services.',
       servicesLabel: 'Detailing Services Near Offutt AFB',
       whyLabel: 'Why Offutt-area customers choose Bryan',
       whyPoints: [

@@ -56,7 +56,7 @@ export default function CeramicCoating() {
     provider: {
       '@type': 'AutomotiveBusiness',
       '@id': 'https://bryansdetailingomaha.com/#business',
-      name: "Bryan's Showroom Quality Detailing",
+      name: "Bryan's Showroom Quality Mobile Detailing",
     },
     areaServed: ['Bellevue, NE', 'Omaha, NE', 'Papillion, NE', 'La Vista, NE'],
     offers: packages.map((service) => ({

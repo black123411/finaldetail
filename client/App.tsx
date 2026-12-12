@@ -43,6 +43,7 @@ const CategoryDetail = lazy(() => import('./pages/CategoryDetail'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const CityDetail = lazy(() => import('./pages/CityDetail'));
 const CeramicCoating = lazy(() => import('./pages/CeramicCoating'));
+const MobileDetailing = lazy(() => import('./pages/MobileDetailing'));
 const ReviewPage = lazy(() => import('./pages/ReviewPage'));
 const About = lazy(() => import('./pages/About'));
 
@@ -227,6 +228,7 @@ export default function App() {
                 <Route path="/gift-cards" element={<GiftCards />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/ceramic-coating" element={<CeramicCoating />} />
+                <Route path="/mobile-detailing" element={<MobileDetailing />} />
                 <Route path="/quote" element={<Quote />} />
                 <Route path="/faq" element={<FAQ />} />
                 <Route path="/book" element={<Booking />} />
