@@ -8,11 +8,13 @@ import { BUSINESS } from '@/shared/data/seo';
 
 const serviceLinks = [
   ['Interior Detailing', '/services/category/interior-detailing'],
+  ['Exterior Detailing', '/services/category/exterior-detailing'],
   ['Full Details', '/services/category/full-detailing'],
   ['Paint Correction', '/services/category/paint-correction'],
   ['Ceramic Coating', '/ceramic-coating'],
+  ['Maintenance Visits', '/membership'],
   ['Mobile Detailing', '/mobile-detailing'],
-  ['Specialty Vehicles', '/services/category/rv-boat-detailing'],
+  ['RV, Boat & Tractor', '/services#specialty'],
 ] as const;
 
 export default function Navbar() {

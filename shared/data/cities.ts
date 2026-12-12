@@ -188,7 +188,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-correction-l1', 'system-x-crystal-plus', 'new-car-detail', 'maintenance-detail'],
       title: 'Car Detailing in Bellevue, NE',
-      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Bellevue customers can choose mobile service for qualifying appointments or appointment-only drop-off for longer, weather-sensitive and paint-protection services.',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. Drop-off is at 1907 Arlington Cir. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Bellevue customers can choose mobile service for qualifying appointments or appointment-only drop-off for longer, weather-sensitive and paint-protection services.',
       servicesLabel: 'Car Detailing Services in Bellevue',
       whyLabel: 'Why Bellevue drivers choose Bryan',
       whyPoints: [
@@ -213,7 +213,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'new-car-detail', 'maintenance-detail'],
       title: 'Car Detailing in Papillion, NE',
-      intro: 'I provide mobile car detailing in Papillion for drivers who want professional interior cleaning, complete detailing and paint care without making an unnecessary trip across the metro. Many interior and full-detail appointments can be completed at your home or workplace when there is a suitable work area. Bellevue drop-off is available for longer services, paint correction and ceramic coating.',
+      intro: 'Papillion is a short mobile trip from Bellevue. I provide interior cleaning, complete detailing, and paint care at a qualifying home or workplace. Paint correction and ceramic coating are usually Bellevue drop-off appointments.',
       servicesLabel: 'Detailing Services for Papillion Vehicles',
       whyLabel: 'What Papillion customers can expect',
       whyPoints: [
@@ -238,7 +238,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'maintenance-detail', 'odor-elimination'],
       title: 'Car Detailing in La Vista, NE',
-      intro: 'I provide mobile car detailing throughout La Vista for vehicles that need professional interior cleaning, complete detailing or exterior paint care. La Vista is close enough to Bellevue that appointment-only drop-off is also practical for longer services, odor work and weather-sensitive jobs.',
+      intro: 'La Vista is a short mobile trip from Bellevue. I provide interior cleaning, complete detailing, and exterior paint care at a qualifying location. Odor treatment, paint correction, and ceramic coating are usually Bellevue drop-off appointments.',
       servicesLabel: 'Interior, Full and Exterior Detailing in La Vista',
       whyLabel: 'Why La Vista customers choose Bryan',
       whyPoints: [
@@ -263,7 +263,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'interior-reset', 'full-detail-package', 'paint-correction-l1'],
       title: 'Car Detailing in Ralston, NE',
-      intro: 'I provide mobile detailing for Ralston customers who need interior cleaning, complete detailing and exterior paint care. Interior services range from routine upkeep to heavier restoration, while paint services are selected after looking at the finish and the defects that can be improved safely.',
+      intro: 'Ralston is a short mobile trip from Bellevue. Interior services range from a maintenance wipe-down to restoration, and paint work is chosen after I look at the finish. Paint correction and ceramic coating are usually Bellevue drop-off appointments.',
       servicesLabel: 'Car Detailing Services for Ralston Drivers',
       whyLabel: 'What Ralston customers get',
       whyPoints: [
@@ -288,7 +288,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'new-car-detail', 'system-x-crystal-plus'],
       title: 'Car Detailing in Gretna, NE',
-      intro: 'I serve Gretna and western Sarpy County with mobile interior detailing, full details and paint-care services. Mobile appointments work well for many normal detailing jobs, while new-car protection, paint correction and ceramic coating may be better suited to appointment-only Bellevue drop-off.',
+      intro: 'Gretna is a short mobile trip from Bellevue for interior detailing and full details. New-car protection, paint correction, and ceramic coating are usually Bellevue drop-off appointments.',
       servicesLabel: 'Detailing Services for Gretna and Sarpy County',
       whyLabel: 'Why Gretna customers choose Bryan',
       whyPoints: [
@@ -313,7 +313,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['new-car-detail', 'paint-correction-l2', 'system-x-pro-plus', 'interior-detail'],
       title: 'Car Detailing in Elkhorn, NE',
-      intro: 'I provide detailing for Elkhorn and West Omaha vehicles, including mobile interior detailing, new-car paint preparation, paint correction and certified System X ceramic coating. For paint work, I inspect the finish and determine the preparation needed before confirming the final correction or coating plan.',
+      intro: 'I provide mobile interior detailing in Elkhorn and West Omaha. Paint correction and ceramic coating for Elkhorn vehicles are usually Bellevue drop-off appointments, after I inspect the finish.',
       servicesLabel: 'Paint Care, Protection and Detailing in Elkhorn',
       whyLabel: 'Why Elkhorn customers choose Bryan',
       whyPoints: [
@@ -338,7 +338,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'exterior-enhancement', 'paint-correction-l1'],
       title: 'Car Detailing in Council Bluffs, IA',
-      intro: 'I provide mobile detailing in Council Bluffs for customers who need interior cleaning, complete detailing and exterior paint care. Year-round driving in the metro can leave road film, bonded contamination, dirty wheels and winter residue behind, so exterior decontamination and paint protection are common needs in addition to interior work.',
+      intro: 'I provide mobile interior and exterior detailing in Council Bluffs. Paint correction and ceramic coating for Council Bluffs vehicles are usually Bellevue drop-off appointments.',
       servicesLabel: 'Car Detailing Services in Council Bluffs',
       whyLabel: 'What Council Bluffs customers can expect',
       whyPoints: [
@@ -363,7 +363,7 @@ export const CITIES: CityPage[] = [
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'pre-sale-detail', 'new-car-detail'],
       title: 'Car Detailing Near Offutt AFB, NE',
-      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue near Offutt AFB. I provide mobile and appointment-based detailing for vehicles in the surrounding Bellevue and Offutt area, including interior detailing, full details, pre-sale work, new-car protection and paint-care services.',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue near Offutt AFB. Mobile work near Offutt happens only where base rules allow a safe work area. Interior details, full details, pre-sale work, and new-car protection are available, and longer paint jobs are Bellevue drop-off.',
       servicesLabel: 'Detailing Services Near Offutt AFB',
       whyLabel: 'Why Offutt-area customers choose Bryan',
       whyPoints: [

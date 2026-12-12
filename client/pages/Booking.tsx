@@ -530,7 +530,7 @@ export default function Booking() {
       <div className="min-h-screen flex items-center justify-center bg-zinc-50">
         <div className="text-center">
           <Loader2 className="h-10 w-10 text-zinc-900 animate-spin mx-auto mb-4" />
-          <p className="text-zinc-600 font-medium">Initializing Booking System...</p>
+          <p className="text-zinc-600 font-medium">Loading open appointments...</p>
         </div>
       </div>
     );
@@ -779,6 +779,7 @@ export default function Booking() {
                       >
                         <span className="text-3xl mb-3 block">{v.icon}</span>
                         <h3 className="font-bold text-zinc-900 text-sm">{v.name}</h3>
+                        {'examples' in v && typeof v.examples === 'string' ? <p className="mt-1 text-xs text-zinc-500">{v.examples}</p> : null}
                       </button>
                     ))}
                   </div>
@@ -1073,7 +1074,7 @@ export default function Booking() {
                                 : 'bg-white border-zinc-200 text-zinc-600 hover:border-zinc-300'
                             }`}
                           >
-                            Vehicle Drop-off
+                            Drop off in Bellevue
                           </button>
                           <button
                             type="button"
@@ -1087,7 +1088,7 @@ export default function Booking() {
                                 : 'bg-white border-zinc-200 text-zinc-600 hover:border-zinc-300'
                             }`}
                           >
-                            Mobile Details
+                            I come to you
                           </button>
                         </div>
                         )}
@@ -1103,7 +1104,7 @@ export default function Booking() {
                               onChange={e => setCustomerInfo({...customerInfo, address: e.target.value})}
                               className="w-full bg-zinc-50 border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-zinc-900"
                             />
-                            <p className="text-[10px] text-zinc-500 mt-1">Must be within Omaha/Bellevue metro area. Ensure access to power and water.</p>
+                            <p className="text-[10px] text-zinc-500 mt-1">Omaha and Bellevue metro only. For a car, SUV, or truck, I bring water and power. You need a legal parking spot with room to work. RVs, boats, and tractors need water on site.</p>
                           </div>
                         )}
                         {customerInfo.locationType === 'drop-off' && (

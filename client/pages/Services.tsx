@@ -23,10 +23,12 @@ const photoTextLink = 'sms:+17123056313?body=Hi%20Bryan%2C%20I%20need%20help%20c
 const needs = [
   { need: 'Normal interior dirt and everyday buildup', answer: 'Signature Interior Detail', href: '/services/interior-detail' },
   { need: 'Heavy stains, spills or embedded pet hair', answer: 'Interior Restoration', href: '/services/interior-reset' },
+  { need: 'Rough paint, road film, or dirty wheels', answer: 'Premium Wash & Wax', href: '#exterior' },
   { need: 'Inside and outside cleaned together', answer: 'Full Detailing Packages', href: '#full-detail' },
-  { need: 'Dull paint, haze or visible swirls', answer: 'Paint Enhancement / Correction', href: '#paint' },
-  { need: 'Long-term paint protection', answer: 'System X Ceramic Coating', href: '/ceramic-coating' },
-  { need: 'Odor, mold, contamination or unusual condition', answer: 'Photo Review / Quote', href: '#specialty' },
+  { need: 'Dull paint, haze, or swirl marks', answer: 'Paint Enhancement, Level 1, or Level 2', href: '#paint' },
+  { need: 'Ceramic coating', answer: 'System X packages from $699', href: '/ceramic-coating' },
+  { need: 'A vehicle I have already detailed', answer: 'Maintenance visit from $119', href: '#maintenance' },
+  { need: 'RV, boat, tractor, odor, or an unusual condition', answer: 'Photo review, with published starting prices', href: '#specialty' },
 ] as const;
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -73,7 +75,7 @@ export default function Services() {
         <div className="container mx-auto grid gap-10 px-4 py-14 lg:grid-cols-[1fr_.82fr] lg:items-center lg:py-20">
           <div className="max-w-3xl">
             <h1 className="text-5xl font-black leading-[.98] tracking-tight sm:text-6xl">Car Detailing Services &amp; Pricing</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Compare interior detailing, full details, exterior paint care, paint correction and System X ceramic coating. Start with the condition of your vehicle and the result you want, then check current Square availability for the exact service.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Compare interior detailing, exterior wash and wax, full details, paint correction, maintenance visits, and System X ceramic coating. Start with the condition of your vehicle, then open the booking page for times and the price for your vehicle size.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#what-do-you-need" onClick={() => trackEvent('view_service_chooser', { location: 'services_hero' })} className="inline-flex min-h-14 items-center justify-center bg-blue-600 px-7 font-black text-white hover:bg-blue-700">Find the Right Service</a>
               <a href={photoTextLink} onClick={() => trackEvent('click_text_quote', { location: 'services_hero' })} className="inline-flex min-h-14 items-center justify-center gap-2 border border-slate-300 px-7 font-black text-slate-900 hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-5 w-5" /> Text Vehicle Photos</a>
@@ -84,7 +86,7 @@ export default function Services() {
             <h2 className="text-2xl font-black">Before you book</h2>
             <div className="mt-5 space-y-4 text-slate-700">
               {[
-                'Square shows current appointment availability and vehicle-size options.',
+                'The booking page shows open times and the price for your vehicle size.',
                 'Standard detailing appointments do not require a deposit.',
                 'Ceramic coating appointments require a deposit.',
                 'If the vehicle needs work beyond the selected package, I discuss it before adding it.',
@@ -175,7 +177,7 @@ export default function Services() {
                 <article key={option.id} className="grid gap-5 py-6 md:grid-cols-[.8fr_1.25fr_auto] md:items-center">
                   <div><p className="text-xs font-black uppercase tracking-[.14em] text-blue-700">Photo review first</p><h3 className="mt-2 text-xl font-black tracking-tight">{option.title}</h3></div>
                   <p className="text-sm leading-6 text-slate-600">{option.description}</p>
-                  <div className="flex flex-wrap gap-2 md:justify-end"><a href={photoTextLink} onClick={() => trackEvent('click_text_quote', { location: 'services_specialty', specialty_id: option.id })} className="inline-flex min-h-11 items-center gap-2 border border-slate-300 px-4 font-bold hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-4 w-4" /> Text Photos</a><Link to="/quote" onClick={() => trackEvent('begin_quote', { location: 'services_specialty', specialty_id: option.id })} className="inline-flex min-h-11 items-center bg-blue-600 px-4 font-black text-white hover:bg-blue-700">Request Quote</Link></div>
+                  <div className="flex flex-wrap gap-2 md:justify-end">{option.serviceId && <Link to={`/services/${option.serviceId}`} className="inline-flex min-h-11 items-center border border-slate-300 px-4 font-bold hover:border-blue-600 hover:text-blue-700">View Details</Link>}<a href={photoTextLink} onClick={() => trackEvent('click_text_quote', { location: 'services_specialty', specialty_id: option.id })} className="inline-flex min-h-11 items-center gap-2 border border-slate-300 px-4 font-bold hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-4 w-4" /> Text Photos</a><Link to="/quote" onClick={() => trackEvent('begin_quote', { location: 'services_specialty', specialty_id: option.id })} className="inline-flex min-h-11 items-center bg-blue-600 px-4 font-black text-white hover:bg-blue-700">Request Quote</Link></div>
                 </article>
               ))}
             </div>

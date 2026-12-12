@@ -79,7 +79,7 @@ export default function CategoryDetail() {
         <div className="container mx-auto px-4">
           <div className="grid gap-7 border-b-2 border-slate-950 pb-7 lg:grid-cols-[.75fr_1.25fr]">
             <h2 className="text-4xl font-black tracking-tight">Compare {category.name}</h2>
-            <p className="max-w-2xl text-lg leading-8 text-slate-600">Choose the service that matches the condition of the vehicle and the result you want. Open the full service page for details, or check current Square availability when you already know what fits.</p>
+            <p className="max-w-2xl text-lg leading-8 text-slate-600">Choose the service that matches the condition of the vehicle and the result you want. Open the full service page for details, or see open appointment times when you already know what fits.</p>
           </div>
 
           <div className="divide-y divide-slate-200 border-b border-slate-200">

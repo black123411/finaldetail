@@ -15,7 +15,7 @@ export const FAQS: FAQ[] = [
   {
     id: '2',
     question: 'Do you need access to water and power?',
-    answer: 'For most mobile appointments, I bring the equipment and water needed for the service. The vehicle must be parked in a safe, accessible location with enough room to work. Bellevue drop-off and pickup are available for longer or weather-sensitive services.',
+    answer: 'For a car, SUV, or truck, I bring my own water and power. You need a legal parking spot with enough room to work. RVs, boats, and tractors need water on site, and I confirm power before those jobs are booked.',
     order: 2
   },
   {
@@ -27,7 +27,7 @@ export const FAQS: FAQ[] = [
   {
     id: '4',
     question: 'Do I need to be present while you detail my car?',
-    answer: 'You do not need to stay for the appointment. Please provide access to the vehicle when needed and leave it in an accessible location. I will text you when the service is complete.',
+    answer: 'You do not have to stay while I work. If you are there at the end, we look the vehicle over together. If you are not, I text you when it is done.',
     order: 4
   }
 ];

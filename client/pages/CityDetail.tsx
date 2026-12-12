@@ -98,7 +98,7 @@ export default function CityDetail() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <h2 className="text-4xl font-black tracking-tight">{city.content.servicesLabel}</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">These are the services most commonly requested from {city.name}. Open a service to compare what is included, or check current Square availability when you already know what you want.</p>
+            <p className="mt-4 text-lg leading-8 text-slate-600">These are the services most commonly requested from {city.name}. Open a service to compare what is included, or see open appointment times when you already know what you want.</p>
           </div>
 
           <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
@@ -226,7 +226,7 @@ export default function CityDetail() {
           <div className="divide-y divide-slate-200 border-y border-slate-200">
             {[
               ['1', 'Choose the service', 'Compare the service description, starting price and the condition it is designed for.'],
-              ['2', 'Check availability', 'Use the service-specific Square link to choose the appropriate vehicle option and an available time.'],
+              ['2', 'Check availability', 'Open the booking page, choose the vehicle size, and pick an open time. Payment is handled on Square.'],
               ['3', 'Confirm mobile or drop-off', 'The service, work area and weather determine whether mobile service or Bellevue drop-off is the better fit.'],
               ['4', 'Review condition-related work', 'If the vehicle needs work beyond the selected package, I discuss it with you before adding it.'],
             ].map(([number, title, body]) => (

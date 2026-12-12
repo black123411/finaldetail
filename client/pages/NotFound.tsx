@@ -29,7 +29,7 @@ export default function NotFound() {
 
         <div className="space-y-4">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white italic">
-            We couldn't find that page
+            That page is not here
           </h1>
           <p className="text-zinc-400 max-w-md mx-auto text-base sm:text-lg">
             The page you requested may have moved or the address may be incorrect. Use one of the options below to continue.

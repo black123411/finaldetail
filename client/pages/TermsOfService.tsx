@@ -39,7 +39,7 @@ export default function TermsOfService() {
                 2. Weather Policy
               </h2>
               <p className="text-zinc-600 font-medium">
-                If weather makes it unsafe to work at your location, I may need to reschedule. Drop-off appointments in Bellevue are less likely to be affected by weather.
+                Mobile detailing is available at 40°F and above. Below 40°F, appointments move indoors to drop-off at 1907 Arlington Cir, Bellevue, NE 68123. If weather or access means a mobile appointment cannot be done safely, I will contact you to move it to that drop-off or to another time.
               </p>
             </section>
 
@@ -59,7 +59,27 @@ export default function TermsOfService() {
                 4. Final Walkthrough
               </h2>
               <p className="text-zinc-600 font-medium">
-                I review the completed work with you at pickup or before leaving the mobile appointment. Please raise any concerns during that walkthrough so I can address reasonable discrepancies before the appointment is closed.
+                You do not have to stay while I work. If you are there at the end, we look the vehicle over together. If you are not, I text you when it is done. Please raise any concerns then so I can address them before the appointment is closed.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-black italic tracking-tight flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                5. Deposits
+              </h2>
+              <p className="text-zinc-600 font-medium">
+                Ceramic coating appointments require a deposit. Other detailing appointments do not. The booking page shows the payment requirement before you confirm.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-black italic tracking-tight flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                6. Water, Power, and Work Area
+              </h2>
+              <p className="text-zinc-600 font-medium">
+                For a car, SUV, or truck, I bring water and power. You need a legal parking spot with enough room to work. RVs, boats, and tractors need water on site, and I confirm power before those jobs are booked.
               </p>
             </section>
 

@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { AlertTriangle, ArrowLeft, ArrowRight, Calendar, Check, ChevronDown, Clock, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
 import { trackBookingHandoff, trackEvent } from '../lib/analytics';
 import { getSquareBookingLink, isInquiryOnlyService } from '../lib/constants';
-import { SERVICES, CATEGORIES, VEHICLE_SIZES, SPECIALTY_SIZES, type Service } from '@/shared/data/services';
+import { SERVICES, CATEGORIES, VEHICLE_SIZES, SPECIALTY_SIZES, formatVehicleSizeName, type Service } from '@/shared/data/services';
 import { SERVICE_PAGE_CONTENT } from '@/shared/data/servicePageContent';
 import { BEFORE_AFTERS } from '@/shared/data/photos';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
@@ -149,7 +149,7 @@ export default function ServiceDetail() {
               )}
               <a href={`sms:+17123056313?body=${textMessage}`} onClick={() => trackEvent('click_text_quote', { location: 'service_detail', service_id: service.id })} className="inline-flex min-h-14 items-center justify-center gap-2 border border-slate-300 px-7 font-black text-slate-900 hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-5 w-5" /> Text Vehicle Photos</a>
             </div>
-            <p className="mt-4 text-sm leading-6 text-slate-500">{isInquiryOnly ? 'Send clear photos and job details so I can review the condition before confirming the service and price.' : 'Square shows the current vehicle options and appointment availability for this service.'}</p>
+            <p className="mt-4 text-sm leading-6 text-slate-500">{isInquiryOnly ? 'Send clear photos and job details so I can review the condition before confirming the service and price.' : 'The booking page shows open times and the price for your vehicle size. Payment is handled on Square.'}</p>
           </div>
 
           {service.image ? <img src={service.image} alt={`${service.name} in Bellevue and Omaha`} className="aspect-[4/3] w-full object-cover" /> : <div className="flex aspect-[4/3] items-end bg-slate-950 p-8 text-3xl font-black text-white">{service.name}</div>}
@@ -159,7 +159,7 @@ export default function ServiceDetail() {
       <section className="border-b border-slate-200 bg-slate-950 text-white">
         <div className="container mx-auto grid px-4 md:grid-cols-3">
           <div className="flex gap-3 border-b border-slate-800 py-5 md:border-b-0 md:border-r md:px-6 first:pl-0"><ShieldCheck className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Owner-operated</p><p className="mt-1 text-sm text-slate-400">I handle the recommendation, work and final check.</p></div></div>
-          <div className="flex gap-3 border-b border-slate-800 py-5 md:border-b-0 md:border-r md:px-6"><Check className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Clear service fit</p><p className="mt-1 text-sm text-slate-400">The page explains what the service is designed to handle.</p></div></div>
+          <div className="flex gap-3 border-b border-slate-800 py-5 md:border-b-0 md:border-r md:px-6"><Check className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Extra work is discussed first</p><p className="mt-1 text-sm text-slate-400">If the vehicle needs more than the service you booked, I contact you before adding it.</p></div></div>
           <div className="flex gap-3 py-5 md:px-6"><MapPin className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Bellevue &amp; Omaha metro</p><p className="mt-1 text-sm text-slate-400">Mobile options plus Bellevue drop-off.</p></div></div>
         </div>
       </section>
@@ -196,8 +196,9 @@ export default function ServiceDetail() {
         <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-black tracking-tight">Pricing by vehicle size</h2>
-            <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 bg-white">{priceRows.map(({ size, price }) => <div key={size.id} className="flex items-center justify-between gap-6 px-5 py-4"><span className="font-bold text-slate-700">{size.name}</span><span className="text-lg font-black">{price ? formatCurrency(price) + (service.pricingType === 'variable' ? '/ft' : '') : 'Custom quote'}</span></div>)}</div>
-            <p className="mt-4 text-sm leading-6 text-slate-500">Vehicle size and condition can change the amount of work required. If something outside the selected service is needed, I discuss it before adding it.</p>
+            <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200 bg-white">{priceRows.map(({ size, price }) => <div key={size.id} className="flex items-center justify-between gap-6 px-5 py-4"><span className="font-bold text-slate-700">{formatVehicleSizeName(size)}</span><span className="text-lg font-black">{price ? formatCurrency(price) + (service.pricingType === 'variable' ? '/ft' : '') : 'Custom quote'}</span></div>)}</div>
+            {service.priceNote ? <p className="mt-4 text-sm leading-6 text-slate-600">{service.priceNote}</p> : null}
+            <p className="mt-4 text-sm leading-6 text-slate-500">If you are between two sizes, text a photo and I will pick the size before you pay. If something outside the selected service is needed, I discuss it before adding it.</p>
           </div>
           <div>
             <h2 className="text-3xl font-black tracking-tight">{guide?.processTitle || 'How the service is completed'}</h2>
@@ -218,7 +219,7 @@ export default function ServiceDetail() {
 
       <section className="bg-blue-600 py-14 text-white">
         <div className="container mx-auto flex flex-col justify-between gap-7 px-4 md:flex-row md:items-center">
-          <div><h2 className="text-3xl font-black tracking-tight">{isInquiryOnly ? `Need a quote for ${service.name}?` : `Ready to schedule ${service.name}?`}</h2><p className="mt-3 max-w-2xl leading-7 text-blue-50">{isInquiryOnly ? 'Send the vehicle or job details so I can review the condition before confirming the service.' : 'Choose your vehicle option and see current appointment availability in Square.'}</p></div>
+          <div><h2 className="text-3xl font-black tracking-tight">{isInquiryOnly ? `Need a quote for ${service.name}?` : `Ready to schedule ${service.name}?`}</h2><p className="mt-3 max-w-2xl leading-7 text-blue-50">{isInquiryOnly ? 'Send the vehicle or job details so I can review the condition before confirming the service.' : 'Choose your vehicle size and see open appointment times. Payment is handled on Square.'}</p></div>
           {isInquiryOnly ? <Link to="/quote" onClick={() => trackEvent('begin_quote', { location: 'service_detail_footer', service_id: service.id })} className="inline-flex min-h-14 shrink-0 items-center justify-center bg-slate-950 px-7 font-black text-white hover:bg-slate-900">Request Quote</Link> : <a href={bookingTarget} onClick={(event) => trackBookingHandoff(event, { location: 'service_detail_footer', service_id: service.id })} className="inline-flex min-h-14 shrink-0 items-center justify-center bg-slate-950 px-7 font-black text-white hover:bg-slate-900">Check Availability</a>}
         </div>
       </section>
