@@ -152,14 +152,14 @@ function categoryDetailsMarkup(category, categoryServices) {
   const process = [
     'Compare the options below and pick the one matching the vehicle condition and the result you want.',
     'Book an available appointment online, or send photos if you are unsure which level fits.',
-    'Choose mobile service at your location, or a drop-off appointment in Bellevue.',
+    'Drop off in Bellevue at 1907 Arlington Cir, or choose mobile service at 40°F and above using your water and power.',
     'Review the finished work together along with maintenance recommendations.',
   ];
 
   const faqQuestions = [
     `How much ${isPlural ? 'do' : 'does'} ${categoryName} cost in Omaha and Bellevue?`,
     `Which ${choiceLabel} should I choose?`,
-    `${isPlural ? 'Are' : 'Is'} ${categoryName} available for mobile service or Bellevue drop-off?`,
+    `${isPlural ? 'Are' : 'Is'} ${categoryName} available as Bellevue drop-off or mobile service?`,
     `How long ${isPlural ? 'do' : 'does'} ${categoryName} take?`,
     'Does vehicle size change the price?',
   ];
@@ -187,7 +187,7 @@ function buildStaticRoutes(blogRoutes = []) {
 
     if (path === '/') {
       const featuredServices = SERVICES
-        .filter((service) => ['maintenance-interior', 'interior-detail', 'interior-reset', 'full-detail-package', 'showroom-package', 'system-x-pro-plus'].includes(service.id))
+        .filter((service) => ['interior-detail', 'interior-reset', 'full-detail-package', 'showroom-package', 'system-x-pro-plus'].includes(service.id))
         .map((service) => ({
           href: `/services/${service.id}`,
           label: `${service.name} — ${service.pricingType === 'custom' ? 'quote' : `from ${formatPrice(Math.min(...Object.values(service.price).filter((price) => Number.isFinite(price) && price > 0)))}`}`,

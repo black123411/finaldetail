@@ -35,25 +35,25 @@ const BOOKING_PATHS: Array<{
   {
     id: 'interior',
     label: 'Interior',
-    description: 'Maintenance cleaning, deeper interior detailing, stains, pet hair, spills, or odors.',
+    description: 'Interior Detail, Deep Interior for stains and pet hair, or odor removal.',
     categoryIds: ['interior-detailing'],
   },
   {
     id: 'full-detail',
     label: 'Full Detail',
-    description: 'Inside-and-out packages, new-car preparation, pre-sale work, or ongoing maintenance.',
+    description: 'Full Detail, Showroom Detail for dirty or for-sale vehicles, or Returning Client Maintenance.',
     categoryIds: ['full-detailing', 'maintenance'],
   },
   {
     id: 'exterior-paint',
     label: 'Exterior / Paint',
-    description: 'Wash and wax, paint enhancement, swirl reduction, or multi-stage paint correction.',
+    description: 'Exterior Detail, One-Step Paint Polish (also new-car prep), or Two-Step Paint Correction.',
     categoryIds: ['exterior-detailing', 'paint-correction'],
   },
   {
     id: 'ceramic',
     label: 'Ceramic Coating',
-    description: 'System X coating packages and paint-protection consultations.',
+    description: 'System X ceramic coating packages. Paint protection film is quote-only.',
     categoryIds: ['protection'],
   },
   {
@@ -84,6 +84,10 @@ const normalizeName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/
 const LEGACY_SERVICE_IDS: Record<string, string> = {
   'ceramic-3yr': 'system-x-crystal-plus',
   'protection-package': 'system-x-pro-plus',
+  'maintenance-interior': 'interior-detail',
+  'paint-correction-l1': 'paint-enhancement-polish',
+  'new-car-detail': 'paint-enhancement-polish',
+  'pre-sale-detail': 'showroom-package',
 };
 const isRealSquareVariationId = (id?: string) => !!id && !id.startsWith('local-') && !id.startsWith('addon-var-') && !id.includes('-var-');
 
@@ -310,7 +314,7 @@ export default function Booking() {
       }));
 
       const localFormattedAddons = ADD_ONS.map((addon) => {
-        const squareMatch = findSquareService(addon.name);
+        const squareMatch = findSquareService(addon.squareName || addon.name);
         const variations = addon.priceBySize
           ? VEHICLE_SIZES
               .filter((size) => addon.priceBySize?.[size.id as keyof typeof addon.priceBySize] !== undefined)
@@ -550,7 +554,7 @@ export default function Booking() {
           <div className="mb-4 flex items-center justify-center gap-2 border border-blue-100 bg-blue-50 px-4 py-3 text-center text-sm font-bold text-blue-800 animate-in fade-in duration-500">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
-              Owner-operated since 2017 • Mobile and Bellevue drop-off options
+              Owner-operated since 2017 • Bellevue drop-off at 1907 Arlington Cir • Mobile available at 40°F+
             </div>
           </div>
           <div className="grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
@@ -1074,7 +1078,7 @@ export default function Booking() {
                                 : 'bg-white border-zinc-200 text-zinc-600 hover:border-zinc-300'
                             }`}
                           >
-                            Drop off in Bellevue
+                            Bellevue drop-off (recommended)
                           </button>
                           <button
                             type="button"
@@ -1088,7 +1092,7 @@ export default function Booking() {
                                 : 'bg-white border-zinc-200 text-zinc-600 hover:border-zinc-300'
                             }`}
                           >
-                            I come to you
+                            Mobile (40°F and above)
                           </button>
                         </div>
                         )}
@@ -1104,7 +1108,7 @@ export default function Booking() {
                               onChange={e => setCustomerInfo({...customerInfo, address: e.target.value})}
                               className="w-full bg-zinc-50 border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-zinc-900"
                             />
-                            <p className="text-[10px] text-zinc-500 mt-1">Omaha and Bellevue metro only. Mobile appointments need access to a standard electrical outlet and an outdoor water spigot or hose, plus a legal parking spot with room to work. No water or power on site? Choose Bellevue drop-off.</p>
+                            <p className="text-[10px] text-zinc-500 mt-1">Omaha and Bellevue metro only. Mobile is available at 40°F and above and uses your water and power: an outdoor water spigot or hose and a standard electrical outlet, plus a legal parking spot with room to work. No water or power on site, or below 40°F? Choose Bellevue drop-off.</p>
                           </div>
                         )}
                         {customerInfo.locationType === 'drop-off' && (

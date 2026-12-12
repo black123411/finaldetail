@@ -130,17 +130,37 @@
       },
       {
         "source": "/blog/pre-sale-detail-omaha",
-        "destination": "/services/pre-sale-detail",
+        "destination": "/services/showroom-package",
         "type": 301
       },
       {
         "source": "/blog/how-to-protect-new-car-paint",
-        "destination": "/services/new-car-detail",
+        "destination": "/services/paint-enhancement-polish",
         "type": 301
       },
       {
         "source": "/services/category/ceramic-coating",
         "destination": "/ceramic-coating",
+        "type": 301
+      },
+      {
+        "source": "/services/maintenance-interior",
+        "destination": "/services/interior-detail",
+        "type": 301
+      },
+      {
+        "source": "/services/paint-correction-l1",
+        "destination": "/services/paint-enhancement-polish",
+        "type": 301
+      },
+      {
+        "source": "/services/pre-sale-detail",
+        "destination": "/services/showroom-package",
+        "type": 301
+      },
+      {
+        "source": "/services/new-car-detail",
+        "destination": "/services/paint-enhancement-polish",
         "type": 301
       }
     ],

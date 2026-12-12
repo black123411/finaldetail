@@ -10,7 +10,7 @@ export default function Membership() {
     <div className="min-h-screen bg-zinc-50 py-16">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900">Maintenance Visits</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900">Returning Client Maintenance</h1>
           <p className="text-lg text-zinc-600">
             These visits are for vehicles I have already detailed. Nothing is billed automatically. Sedans start at $119, small SUVs at $139, trucks at $159, and XL vehicles at $179. Book the next visit when you want it.
           </p>
@@ -89,7 +89,7 @@ export default function Membership() {
                 "Same prices as a single visit",
                 "Dates confirmed before each visit",
                 "No club fee and nothing billed automatically",
-                "Mobile at 40°F and above, or Bellevue drop-off"
+                "Bellevue drop-off, or mobile at 40°F and above"
               ].map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-zinc-300">
                   <CheckCircle2 className="h-4 w-4 text-blue-600" />
@@ -115,7 +115,7 @@ export default function Membership() {
               </div>
             </div>
             
-            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">About four times a year. This is a full detail, not the $119 maintenance visit. Signature Full Detail starts at $279.</p>
+            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">About four times a year. This is a full detail, not the $119 maintenance visit. Full Detail starts at $279.</p>
             
             <div className="mb-8 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <div className="flex items-baseline gap-1">
@@ -128,7 +128,7 @@ export default function Membership() {
             <div className="space-y-4 mb-8 flex-grow">
               {[
                 "About four full details a year",
-                "Signature Full Detail starts at $279",
+                "Full Detail starts at $279",
                 "Not the $119 maintenance visit",
                 "I quote the vehicle before the first visit"
               ].map((feature, i) => (

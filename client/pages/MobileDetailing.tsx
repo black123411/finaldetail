@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     question: 'Which services can be done mobile?',
-    answer: 'Interior detailing, exterior detailing, full details, and maintenance visits can be done mobile at 40°F and above, with a safe place to work. Paint correction and ceramic coating are Bellevue drop-off appointments year-round. All mobile appointments, including RVs, boats, and tractors, need access to a standard electrical outlet and an outdoor water spigot or hose at the service location.',
+    answer: 'Interior detailing, exterior detailing, full details, and Returning Client Maintenance can be done mobile at 40°F and above, with a safe place to work. Paint correction and ceramic coating are Bellevue drop-off appointments year-round. All mobile appointments, including RVs, boats, and tractors, need access to a standard electrical outlet and an outdoor water spigot or hose at the service location.',
   },
 ];
 

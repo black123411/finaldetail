@@ -38,6 +38,8 @@ export interface Category {
 export interface AddOn {
   id: string;
   name: string;
+  /** Exact Square catalog item name when it differs from the website label. */
+  squareName?: string;
   price: number;
   priceBySize?: Partial<Record<VehicleSize, number>>;
   duration: string;
@@ -49,11 +51,11 @@ export const CATEGORIES: Category[] = [
     id: 'interior-detailing', 
     slug: 'interior-detailing',
     name: 'Interior Detailing', 
-    description: 'I offer three levels of interior detailing, from routine upkeep to deep restoration. The work can include vacuuming, compressed-air cleaning, steam, upholstery shampoo, hot-water extraction, glass cleaning, stain treatment, pet hair removal, and odor-source cleaning.',
+    description: 'I offer two interior levels: Interior Detail for normal daily mess and Deep Interior for stains, spills, and heavy pet hair. The work can include vacuuming, compressed-air cleaning, steam, upholstery shampoo, hot-water extraction, glass cleaning, stain treatment, pet hair removal, and odor-source cleaning.',
     image: '/gallery/takeout/20210629_204424.webp',
     seo: {
-      title: 'Interior Car Detailing Bellevue & Omaha | Prices From $139',
-      description: 'Interior car detailing in Bellevue and Omaha from $139, with maintenance cleaning, vacuuming, shampoo, extraction, stain treatment, and pet-hair options.'
+      title: 'Interior Detailing Bellevue & Omaha | 2 Clear Options',
+      description: 'Interior detailing in Bellevue and Omaha from $179: Interior Detail for daily mess or Deep Interior with shampoo, extraction, stain, and pet-hair work.'
     }
   },
   { 
@@ -71,7 +73,7 @@ export const CATEGORIES: Category[] = [
     id: 'full-detailing', 
     slug: 'full-detailing',
     name: 'Full Detailing Packages', 
-    description: 'Complete inside-and-out detailing in one appointment. Choose a full detail, a deeper showroom package, new-car protection, pre-sale work, or regular maintenance.',
+    description: 'Complete inside-and-out detailing in one appointment. Full Detail for most vehicles, or Showroom Detail for a dirty, dull vehicle or one you are selling.',
     image: '/gallery/takeout/20230507_162319.webp',
     seo: {
       title: 'Full Car Detailing Bellevue & Omaha | Inside and Out',
@@ -82,7 +84,7 @@ export const CATEGORIES: Category[] = [
     id: 'paint-correction', 
     slug: 'paint-correction',
     name: 'Paint Correction', 
-    description: 'Machine polishing for swirl marks, oxidation, wash haze, and light scratches. I inspect the paint and perform a test spot so I can improve clarity and gloss without removing more clear coat than is safe.',
+    description: 'Two choices: One-Step Paint Polish for dull paint, light to moderate swirls, and new-car prep, or Two-Step Paint Correction for heavy swirls and neglected paint. I inspect the paint and do a test spot first.',
     image: '/gallery/takeout/20260502_192636.webp',
     seo: {
       title: 'Paint Correction Omaha & Bellevue | Swirl Mark Removal',
@@ -103,7 +105,7 @@ export const CATEGORIES: Category[] = [
   { 
     id: 'maintenance', 
     slug: 'maintenance-plans',
-    name: 'Maintenance Detailing', 
+    name: 'Returning Client Maintenance', 
     description: 'Routine upkeep for vehicles I have already detailed or vehicles that were recently cleaned, corrected, or ceramic coated. Includes a safe hand wash, quick interior cleanup, glass, tires, and a protection refresh.',
     image: '/gallery/takeout/20230420_162911.webp',
     seo: {
@@ -152,12 +154,12 @@ export const SPECIALTY_SIZES = [
 ];
 
 export const ADD_ONS: AddOn[] = [
-  { id: 'pet-hair', name: 'Pet Hair Removal', price: 75, duration: '30 mins', description: '$75 for light to moderate pet hair on Maintenance Interior or Signature Interior. Typical heavy pet hair is included in Interior Restoration. Embedded hair is quoted after photos.' },
-  { id: 'smoke-odor', name: 'Ozone Odor Elimination', price: 125, duration: '1-2 hours', description: '$125. Bellevue drop-off. Ozone only, after the odor source has already been cleaned. This does not include the interior detail. Smoke, pet, mildew, or food odors that still need the cabin cleaned are Odor Elimination, from $299, which includes that clean and the ozone treatment.' },
+  { id: 'pet-hair', name: 'Pet Hair Removal', price: 75, duration: '30 mins', description: '$75 for light to moderate pet hair on Interior Detail or Returning Client Maintenance. Typical heavy pet hair is included in Deep Interior. Embedded hair is quoted after photos.' },
+  { id: 'smoke-odor', name: 'Ozone Only', squareName: 'Ozone Odor Elimination', price: 125, duration: '1-2 hours', description: '$125. Bellevue drop-off. Ozone only, for a cabin that has already been cleaned. This does not include the interior detail. Smoke, pet, mildew, or food odors that still need the cabin cleaned are Odor Removal (Clean + Ozone), from $299, which includes the clean and the ozone treatment.' },
   { id: 'engine-bay', name: 'Engine Bay Detail', price: 50, duration: '45 mins', description: '$50. Low-pressure cleaning and degreasing with careful attention around sensitive components, followed by dressing where appropriate.' },
-  { id: 'headlight', name: 'Headlight Restoration', price: 100, duration: '60-90 mins', description: '$100 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure. This is not included in the Pre-Sale Detail.' },
-  { id: 'targeted-extraction', name: 'Shampoo & Hot Water Extraction', price: 60, duration: '45 mins', description: '$60 for a small carpet or upholstery area on a visit that does not already include extraction. Multiple seats, large spills, or a heavily soiled cabin need Interior Restoration instead.' },
-  { id: 'clay-decon', name: 'Clay & Decontamination Upgrade', price: 75, duration: '45-75 mins', description: '$75. Add this only to a visit that does not already include clay and iron removal, such as a maintenance wash. Premium Wash & Wax, Signature Full Detail, polish, correction, and ceramic packages already include it.' },
+  { id: 'headlight', name: 'Headlight Restoration', price: 100, duration: '60-90 mins', description: '$100 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure. It is not included in the Showroom Detail.' },
+  { id: 'targeted-extraction', name: 'Shampoo & Hot Water Extraction', price: 60, duration: '45 mins', description: '$60 for a small carpet or upholstery area on a visit that does not already include extraction. Multiple seats, large spills, or a heavily soiled cabin need Deep Interior instead.' },
+  { id: 'clay-decon', name: 'Clay & Decontamination Upgrade', price: 75, duration: '45-75 mins', description: '$75. Add this only to a visit that does not already include clay and iron removal, such as Returning Client Maintenance. Exterior Detail, Full Detail, Showroom Detail, paint polish and correction, and ceramic packages already include it.' },
   {
     id: 'system-x-glass-plus',
     name: 'System X Glass+ Windshield Protection',
@@ -194,43 +196,17 @@ export const ADD_ONS: AddOn[] = [
 export const SERVICES: Service[] = [
   // --- INTERIOR ---
   {
-    id: 'maintenance-interior',
-    categoryId: 'interior-detailing',
-    name: 'Maintenance Interior',
-    shortDescription: 'For a cabin that is already in good shape: vacuum, wipe-down, glass, and light spots. No shampoo and no extraction.',
-    longDescription: 'Maintenance Interior is for a cabin that is already in good shape. I vacuum, blow out tight areas, wipe the dash, console, doors, plastics, and mats, clean the glass, and treat light spots. There is no shampoo and no extraction. Normal daily mess belongs in Signature Interior. Stains, spills, embedded dirt, and heavy pet hair belong in Interior Restoration.',
-    price: { car: 139, suv: 159, truck: 179, largeSuv: 199 },
-    pricingType: 'fixed',
-    squareName: 'Maintenance Interior',
-    seo: {
-      title: 'Maintenance Interior Cleaning | Bellevue & Omaha From $139',
-      description: 'Maintenance interior cleaning in Bellevue and Omaha from $139 for regularly maintained vehicles needing vacuuming, mats, glass, and light spot cleaning.'
-    },
-    features: [
-      'Thorough interior and trunk vacuum',
-      'Compressed-air blowout for cracks and crevices',
-      'Dash, console, door, and plastic cleaning',
-      'Floor mat cleaning',
-      'Interior glass cleaning',
-      'Light spot cleaning'
-    ],
-    duration: '2-2.5 hours',
-    bestFor: 'Regularly maintained vehicles without heavy stains, major pet hair, spills, strong odors, or neglected interiors.',
-    badge: 'From $139',
-    image: '/gallery/takeout/20210629_204424.webp'
-  },
-  {
     id: 'interior-detail',
     categoryId: 'interior-detailing',
-    name: 'Signature Interior Detail',
-    shortDescription: 'For normal daily mess. More time on cupholders, doors, mats, and light stains. Still no full carpet extraction.',
-    longDescription: 'Signature Interior is the interior service I recommend for most daily drivers. It covers normal dust, crumbs, dirty mats, cupholders, door panels, and light stains, with more time than a maintenance wipe-down. It does not include full carpet extraction. If the cabin is already clean, Maintenance Interior is enough. Stains, spills, embedded dirt, and heavy pet hair need Interior Restoration.',
+    name: 'Interior Detail',
+    shortDescription: 'For normal daily mess: vacuum, air blowout, wipe-down, cupholders, doors, mats, glass, and light stain spots. No full carpet extraction.',
+    longDescription: 'Interior Detail is the interior service I recommend for most daily drivers. It covers dust, crumbs, dirty mats, cupholders, door panels, glass, and light stains. It does not include full carpet extraction. Stains, spills, embedded dirt, and heavy pet hair need Deep Interior. If I have detailed the vehicle recently, Returning Client Maintenance is the lighter upkeep visit.',
     price: { car: 179, suv: 199, truck: 209, largeSuv: 229 },
     pricingType: 'fixed',
     squareName: 'Signature Interior Detail',
     seo: {
-      title: 'Interior Car Detailing Bellevue & Omaha | Prices From $179',
-      description: 'Professional interior car detailing in Bellevue and Omaha. Vacuuming, compressed-air cleaning, light stain treatment, and pet-hair options.'
+      title: 'Interior Car Detailing Bellevue & Omaha | From $179',
+      description: 'Interior car detailing in Bellevue and Omaha from $179. Bellevue drop-off or mobile: vacuuming, air blowout, mats, glass, light stains, and pet-hair options.'
     },
     features: [
       'Interior and trunk vacuum',
@@ -246,24 +222,24 @@ export const SERVICES: Service[] = [
     ],
     duration: '2-3.5 hours',
     bestFor: 'Daily drivers with normal dust, crumbs, dirty mats, light stains, and interior buildup.',
-    badge: 'Popular',
+    badge: 'Most Popular',
     image: '/gallery/takeout/20210629_204424.webp'
   },
   {
     id: 'interior-reset',
     categoryId: 'interior-detailing',
-    name: 'Interior Restoration',
-    shortDescription: 'Deep interior cleaning with hot water extraction for heavy dirt, fabric stains, pet hair, spills, and odor sources.',
-    longDescription: 'Interior Restoration is for stains, spills, embedded dirt, and heavy pet hair. It includes the Signature Interior cleaning, plus shampoo and hot-water extraction. Typical heavy pet hair is included. The $75 pet-hair add-on is only for Maintenance or Signature when the hair is light to moderate. I clean a mild odor source. Heavy smoke, urine, and mildew need Odor Elimination, which includes the interior clean.',
+    name: 'Deep Interior',
+    shortDescription: 'Shampoo and hot-water extraction for stains, spills, embedded dirt, heavy pet hair, and odor sources.',
+    longDescription: 'Deep Interior is for stains, spills, embedded dirt, and heavy pet hair. It includes everything in Interior Detail, plus shampoo and hot-water extraction. Typical heavy pet hair is included, so the $75 pet-hair add-on is not needed. I clean a mild odor source. Heavy smoke, urine, and mildew need Odor Removal (Clean + Ozone), which includes the interior clean.',
     price: { car: 249, suv: 279, truck: 289, largeSuv: 309 },
     pricingType: 'fixed',
     squareName: 'Deep Interior Restoration',
     seo: {
-      title: 'Interior Restoration Bellevue & Omaha | From $249',
-      description: 'Interior restoration in Bellevue and Omaha with shampooing, hot-water extraction, heavy stain treatment, pet-hair removal, and odor-source cleaning.'
+      title: 'Deep Interior Cleaning Bellevue & Omaha | From $249',
+      description: 'Deep interior cleaning in Bellevue and Omaha with shampooing, hot-water extraction, heavy stain treatment, pet-hair removal, and odor-source cleaning.'
     },
     features: [
-      'Everything in Signature Interior Detail',
+      'Everything in Interior Detail',
       'Hot water extraction for fabric and carpet',
       'Steam cleaning where safe for the material',
       'Upholstery shampoo',
@@ -274,7 +250,7 @@ export const SERVICES: Service[] = [
     ],
     duration: '4-6 hours',
     bestFor: 'Neglected interiors, heavy pet hair, spills, stains, used cars, and family vehicles.',
-    badge: 'Deep Restoration',
+    badge: 'Deep Clean',
     image: '/gallery/takeout/20221116_000144.webp'
   },
 
@@ -282,15 +258,15 @@ export const SERVICES: Service[] = [
   {
     id: 'exterior-enhancement',
     categoryId: 'exterior-detailing',
-    name: 'Premium Wash & Wax',
-    shortDescription: 'Exterior hand wash, wheel cleaning, iron removal, clay bar treatment, and paint sealant for gloss and protection.',
-    longDescription: 'I recommend Premium Wash & Wax when the paint feels rough or still looks dull after a normal wash. I foam and hand wash the vehicle, clean the wheels and tires, remove bugs and bonded contamination, clay the paint, clean the exterior glass, dress the tires and applicable trim, and finish with a durable paint sealant.',
+    name: 'Exterior Detail',
+    shortDescription: 'Foam pre-wash, hand wash, wheels and tires, iron removal, clay bar, and a paint sealant. No machine polishing.',
+    longDescription: 'Exterior Detail is the outside-only service. I foam and hand wash the vehicle, clean the wheels, tires, and wheel wells, remove bugs, iron, and bonded contamination, clay the paint, clean the exterior glass, dress the tires and applicable trim, and finish with a durable paint sealant. It does not remove swirl marks. Dull or swirled paint needs One-Step Paint Polish.',
     price: { car: 149, suv: 169, truck: 189, largeSuv: 209 },
     pricingType: 'fixed',
     squareName: 'Premium Wash & Wax',
     seo: {
-      title: 'Exterior Detailing Bellevue NE | Wash & Wax Omaha',
-      description: 'Exterior detailing with foam pre-wash, hand washing, wheel cleaning, iron removal, clay treatment, and paint sealant in Bellevue and Omaha.'
+      title: 'Exterior Car Detail Bellevue NE | Wash, Clay & Seal',
+      description: 'Exterior detailing in Bellevue and Omaha with foam pre-wash, hand washing, wheel cleaning, iron removal, clay treatment, and paint sealant.'
     },
     features: [
       'Foam pre-wash and contact hand wash',
@@ -304,73 +280,56 @@ export const SERVICES: Service[] = [
     ],
     duration: '2-3 hours',
     bestFor: 'Vehicles with rough paint, road film, bug residue, dirty wheels, and light exterior contamination.',
-    badge: 'Best-Seller',
-    highlight: true,
+    badge: 'Outside Only',
     image: '/gallery/takeout/20220520_195826.webp'
   },
   {
     id: 'paint-enhancement-polish',
-    categoryId: 'exterior-detailing',
-    name: 'Paint Enhancement Polish',
-    shortDescription: 'Single-stage machine polishing for dull paint, light swirl marks, wash haze, oxidation, and improved gloss.',
-    longDescription: 'I recommend Paint Enhancement Polish when the paint looks dull, hazy, or lightly swirled from automatic washes or poor washing. I decontaminate the paint, clay it, perform a single-stage machine polish, inspect the finish, and apply paint sealant. The goal is better gloss and clarity, not deep scratch removal.',
+    categoryId: 'paint-correction',
+    name: 'One-Step Paint Polish',
+    shortDescription: 'Decontamination, one machine-polish step, and a paint sealant for dull paint, light to moderate swirls, wash haze, and new-car dealer marks.',
+    longDescription: 'One-Step Paint Polish is my single-stage polishing service. I wash and decontaminate the paint, clay it, inspect it and do a test spot, then machine polish to improve gloss and reduce light to moderate swirls, wash haze, and light oxidation, and finish with a paint sealant. It starts at $349 for a sedan. When the paint needs a longer single-step polish for heavier wash swirls, I quote it after the inspection, up to $499 on a sedan ($549 small SUV, $599 truck, $649 XL). It is also the new-car prep I recommend: dealer prep, transport, and time on the lot often leave light marks and bonded dirt. For long-term protection, a System X ceramic coating from $699 includes its own paint prep. Heavy swirls and neglected paint need Two-Step Paint Correction.',
     price: { car: 349, suv: 399, truck: 449, largeSuv: 499 },
     pricingType: 'fixed',
     squareName: 'Paint Enhancement Polish',
+    priceNote: 'Starts at $349 for a sedan. Heavier single-step swirl work is quoted after inspection, up to $499 on a sedan ($549 small SUV, $599 truck, $649 XL).',
     seo: {
-      title: 'Paint Polishing Bellevue NE | Restore Gloss in Omaha',
-      description: 'Single-stage machine polishing in Bellevue and Omaha to reduce light swirl marks, improve clarity, and restore gloss to dull or hazy paint.'
+      title: 'One-Step Paint Polish Bellevue & Omaha | From $349',
+      description: 'One-step machine polishing in Bellevue and Omaha for dull paint, light to moderate swirls, wash haze, and new-car dealer marks, finished with sealant.'
     },
     features: [
-      'Full decontamination wash included',
-      'One machine-polish step for gloss',
-      'Reduces light swirls and wash haze',
-      'Deep scratches stay',
+      'Wash, iron removal, and clay bar included',
+      'Paint inspection and test spot',
+      'One machine-polish step for gloss and clarity',
+      'Reduces light to moderate swirls and wash haze',
+      'New-car dealer-prep marks polished out',
       'Paint sealant after the polish',
-      'Prep wash, clay bar, and iron removal included'
+      'Deep scratches may improve and still be there'
     ],
-    duration: '4-5 hours',
-    bestFor: 'Vehicles with dull paint, light swirls, wash haze, oxidation, or paint that needs gloss before protection.',
-    badge: 'Paint Gloss',
+    duration: '4-8 hours',
+    bestFor: 'Dull or lightly swirled daily drivers, paint that needs gloss before protection, and new vehicles with dealer-prep marks.',
+    badge: 'Paint & New Car',
+    highlight: true,
     image: '/gallery/takeout/20230513_182328.webp'
   },
 
   // --- PAINT CORRECTION ---
   {
-    id: 'paint-correction-l1',
-    categoryId: 'paint-correction',
-    name: 'Paint Correction (Level 1)',
-    shortDescription: 'A longer single polish step after a paint inspection and test spot, for moderate wash swirls on paint that is still in decent shape.',
-    longDescription: 'Level 1 is one polishing step, with more time than Paint Enhancement. I inspect the paint and do a test spot first, then polish moderate wash swirls, towel marks, and haze that can be improved safely. It is for paint that is still in decent shape, not for heavy neglect. Deep scratches may improve and still be there. Heavy swirls and neglected paint need Level 2.',
-    price: { car: 499, suv: 549, truck: 599, largeSuv: 649 },
-    pricingType: 'custom',
-    squareName: 'Paint Correction (Level 1)',
-    seo: {
-      title: 'Level 1 Paint Correction | Bellevue & Omaha NE',
-      description: 'Level 1 paint correction in Bellevue and Omaha for moderate swirl marks, wash haze, light scratches, improved clarity, and deeper gloss.'
-    },
-    features: ['Single-stage machine polishing', 'Paint decontamination', 'Swirl mark reduction', 'Panel wipe inspection', 'Paint depth check where needed'],
-    duration: '6-8 hours',
-    bestFor: 'Moderate wash swirls on paint that is still in decent shape.',
-    image: '/gallery/takeout/img_20210916_144041.webp'
-  },
-  {
     id: 'paint-correction-l2',
     categoryId: 'paint-correction',
-    name: 'Paint Correction (Level 2)',
-    shortDescription: 'Two polishing steps, cut then refine, for heavy swirls and neglected paint. Most jobs take 1–2 days at Bellevue drop-off.',
-    longDescription: 'Level 2 uses two polishing steps: a cutting step, then a refining step. It is for heavy swirls, oxidation, and neglected paint, and it is done as Bellevue drop-off. On a sedan the price is close to Level 1. The real difference is the second polishing step and the extra day. Scratches through the clear coat may look better and still be there.',
+    name: 'Two-Step Paint Correction',
+    shortDescription: 'Two polishing steps, cut then refine, for heavy swirls, oxidation, and neglected paint. Most jobs take 1–2 days at Bellevue drop-off.',
+    longDescription: 'Two-Step Paint Correction uses a cutting step, then a refining step. It is for heavy swirls, deeper wash scratches, oxidation, and neglected paint, and it is done as a Bellevue drop-off. I inspect the paint first. If One-Step Paint Polish is enough, I will tell you. Scratches through the clear coat may look better and still be there.',
     price: { car: 550, suv: 650, truck: 750, largeSuv: 850 },
     pricingType: 'custom',
     squareName: 'Paint Correction (Level 2)',
     seo: {
-      title: 'Two-Stage Paint Correction | Bellevue & Omaha NE',
-      description: 'Two-stage paint correction in Bellevue and Omaha for heavier swirl marks, wash scratches, oxidation, improved clarity, and gloss restoration.'
+      title: 'Two-Step Paint Correction | Bellevue & Omaha NE',
+      description: 'Two-step paint correction in Bellevue and Omaha for heavy swirl marks, wash scratches, oxidation, improved clarity, and gloss restoration.'
     },
-    features: ['Two-stage compounding and polishing', 'Heavy swirl mark reduction', 'Finishing polish for gloss', 'Ceramic coating prep available', 'Paint inspection under lighting'],
+    features: ['Cutting step plus refining polish', 'Heavy swirl mark reduction', 'Finishing polish for gloss', 'Ceramic coating prep available', 'Paint inspection under lighting'],
     duration: '1-2 Days',
     bestFor: 'Heavy swirls, oxidation, and neglected paint that need a second polishing step.',
-    highlight: true,
     badge: 'Heavy Correction',
     image: '/gallery/takeout/20260502_192636.webp'
   },
@@ -486,9 +445,9 @@ export const SERVICES: Service[] = [
   {
     id: 'full-detail-package',
     categoryId: 'full-detailing',
-    name: 'Signature Full Detail',
-    shortDescription: 'Full car detail package with interior cleaning, exterior hand wash, paint decontamination, and paint sealant.',
-    longDescription: 'I recommend Signature Full Detail when you want the inside and outside handled in one appointment. I combine the Signature Interior Detail with Premium Wash & Wax so the cabin is cleaned while the exterior is hand washed, decontaminated, and protected.',
+    name: 'Full Detail',
+    shortDescription: 'Interior Detail plus Exterior Detail in one appointment: cabin cleaning, hand wash, paint decontamination, and sealant.',
+    longDescription: 'Full Detail is the inside-and-out appointment for most vehicles. I combine Interior Detail with Exterior Detail, so the cabin is cleaned while the exterior is hand washed, decontaminated, clayed, and sealed. A dirty, dull vehicle or one you are selling belongs in Showroom Detail.',
     price: { car: 279, suv: 319, truck: 359, largeSuv: 399 },
     pricingType: 'fixed',
     squareName: 'Signature Full Detail',
@@ -497,41 +456,42 @@ export const SERVICES: Service[] = [
       description: 'Complete inside-and-out car detailing in Bellevue and Omaha with interior cleaning, exterior hand wash, decontamination, wheels, tires, and protection.'
     },
     features: [
-      'Signature Interior Detail',
-      'Premium Wash & Wax',
+      'Interior Detail',
+      'Exterior Detail (wash, clay, and sealant)',
       'Wheel and tire cleaning',
-      'Interior and exterior bundle pricing',
+      'Bundle pricing for inside and out',
       'Complete inside-and-out detail'
     ],
     duration: '4-6 hours',
     bestFor: 'Vehicles that need interior cleaning and exterior detailing in one appointment.',
     badge: 'Best Value',
+    highlight: true,
     image: '/gallery/takeout/20230507_162319.webp'
   },
   {
     id: 'showroom-package',
     categoryId: 'full-detailing',
-    name: 'Showroom Package',
-    shortDescription: 'For a vehicle that is dirty and dull. Deep interior extraction, a one-step exterior polish, and the engine bay. Plan on a full day.',
-    longDescription: 'The Showroom Package is for a vehicle that is actually dirty and dull, including one being sold that needs a real cleanup. I combine Interior Restoration with a one-step paint enhancement polish and clean the engine bay. It is not the lighter pre-sale photo package. Heavy smoke, urine, or mildew still needs Odor Elimination. Deep scratches may need Level 1 or Level 2 instead of the one-step polish. Plan on a full day.',
+    name: 'Showroom Detail',
+    shortDescription: 'For a dirty, dull vehicle or one you are selling. Deep interior extraction, a one-step exterior polish, and the engine bay. Plan on a full day.',
+    longDescription: 'Showroom Detail is the biggest inside-and-out improvement I offer, and it is also my pre-sale package for listing photos, trade-in, or a private showing. I combine Deep Interior with One-Step Paint Polish and clean the engine bay. Headlight restoration is a $100 add-on for the pair. Heavy smoke, urine, or mildew still needs Odor Removal (Clean + Ozone). Deep scratches may need Two-Step Paint Correction instead of the one-step polish. Plan on a full day.',
     price: { car: 499, suv: 549, truck: 599, largeSuv: 649 },
     pricingType: 'fixed',
     squareName: 'Showroom Package',
     seo: {
-      title: 'Showroom Detail Package Bellevue & Omaha | From $499',
-      description: 'A major interior and exterior improvement package in Bellevue and Omaha with interior restoration, decontamination, and machine polishing.'
+      title: 'Showroom & Pre-Sale Detail Bellevue & Omaha | $499+',
+      description: 'Showroom and pre-sale detailing in Bellevue and Omaha with deep interior extraction, one-step machine polishing, and engine-bay cleaning.'
     },
     features: [
-      'Interior Restoration with shampoo and extraction',
-      'One-step paint enhancement polish',
+      'Deep Interior with shampoo and extraction',
+      'One-step machine polish and sealant',
       'Engine bay cleaning included',
-      'Mild odor-source cleaning only',
-      'Headlights are not included',
+      'Photo-ready finish for selling or trade-in',
+      'Headlight restoration is a $100 add-on',
       'Plan on a full day'
     ],
     duration: '1 day',
-    bestFor: 'Neglected interiors and dull paint, including a vehicle being sold that needs a real cleanup.',
-    highlight: true,
+    bestFor: 'Dirty, dull vehicles and vehicles being sold, traded in, or photographed for a listing.',
+    badge: 'Best Transformation',
     image: '/gallery/takeout/20220520_195826.webp'
   },
 
@@ -539,15 +499,15 @@ export const SERVICES: Service[] = [
   {
     id: 'maintenance-detail',
     categoryId: 'maintenance',
-    name: 'Maintenance Plan',
-    shortDescription: 'Routine upkeep for vehicles I have already detailed, corrected, or ceramic coated.',
-    longDescription: 'I offer the Maintenance Plan to existing clients and recently detailed vehicles. I safely hand wash the exterior, vacuum and wipe down the interior, clean the glass, dress the tires, and refresh the spray sealant so the vehicle stays easier to maintain between full details.',
+    name: 'Returning Client Maintenance',
+    shortDescription: 'Inside-and-out upkeep for vehicles I have already detailed, corrected, or ceramic coated. Nothing is billed automatically.',
+    longDescription: 'Returning Client Maintenance keeps a vehicle I have already detailed, corrected, or ceramic coated from sliding backward. I safely hand wash the exterior, vacuum and wipe down the interior, clean the glass, dress the tires, and refresh the spray sealant. Nothing is billed automatically. Book the next visit when you want it. A vehicle that has not been detailed recently starts with Interior Detail or Full Detail.',
     price: { car: 119, suv: 139, truck: 159, largeSuv: 179 },
     pricingType: 'fixed',
     squareName: 'Maintenance Plan',
     seo: {
-      title: 'Maintenance Car Detailing | Bellevue & Omaha NE',
-      description: 'Maintenance detailing for ceramic-coated or recently detailed vehicles with a safe wash, interior upkeep, glass cleaning, and protection refresh.'
+      title: 'Returning Client Maintenance Detail | Bellevue & Omaha',
+      description: 'Maintenance detailing in Bellevue and Omaha for vehicles I have already detailed or coated: safe wash, interior upkeep, glass, and protection refresh.'
     },
     features: [
       'Routine maintenance vacuum',
@@ -558,7 +518,7 @@ export const SERVICES: Service[] = [
       'Tire dressing application'
     ],
     duration: '1.5-2 hours',
-    bestFor: 'Existing clients, ceramic coated vehicles, and recently detailed vehicles.',
+    bestFor: 'Returning clients, ceramic coated vehicles, and vehicles I have recently detailed.',
     image: '/gallery/takeout/20230420_162911.webp'
   },
 
@@ -648,64 +608,11 @@ export const SERVICES: Service[] = [
 
   // --- NEW SERVICES ---
   {
-    id: 'new-car-detail',
-    categoryId: 'full-detailing',
-    name: 'New Car Detail & Protection',
-    shortDescription: 'Decontamination wash, a light polish when the paint needs it, an interior wipe-down, and a paint sealant. Ceramic coating is separate.',
-    longDescription: 'New does not always mean perfect. Dealer prep, transport, and time on the lot can leave light marks and bonded dirt. I wash and decontaminate the paint, polish light dealer-prep marks when needed, wipe down the interior, and apply a paint sealant. Ceramic coating is a separate package and starts at $699. Heavier swirls are quoted as paint correction.',
-    price: { car: 349, suv: 399, truck: 449, largeSuv: 499 },
-    pricingType: 'custom',
-    squareName: 'New Car Detail & Protection',
-    seo: {
-      title: 'New Car Detailing & Protection | Omaha & Bellevue',
-      description: 'New-car detailing in Bellevue and Omaha with paint decontamination, light polishing, and sealant or ceramic-coating protection from day one.'
-    },
-    features: [
-      'Full decontamination wash & clay bar',
-      'Dealer prep swirl & scratch removal',
-      'Paint depth & defect inspection',
-      'Paint sealant. Ceramic coating is a separate package',
-      'Interior wipe-down & glass detail',
-      'Protect the finish and maintain the vehicle\'s appearance'
-    ],
-    duration: '4-6 hours',
-    bestFor: 'Brand-new vehicles from the dealership that need paint prep and protection before daily driving.',
-    badge: 'New Car Special',
-    highlight: true,
-    image: '/gallery/takeout/fb_img_1669760742808.webp'
-  },
-  {
-    id: 'pre-sale-detail',
-    categoryId: 'full-detailing',
-    name: 'Pre-Sale Detail Package',
-    shortDescription: 'For a vehicle that is already fairly clean and needs to photograph well. Shampoo where needed, a one-step polish, engine bay, and tire dress.',
-    longDescription: 'Pre-Sale Detail is for a vehicle that is already fairly clean and needs to look right in listing photos, at trade-in, or at a private showing. I shampoo where the cabin needs it, do a one-step exterior polish, clean the engine bay, and dress the tires. Headlight restoration is a $100 add-on for the pair, not included. A neglected interior and dull paint belong in the Showroom Package. Heavy odors need Odor Elimination. Plan on a full day.',
-    price: { car: 399, suv: 449, truck: 499, largeSuv: 549 },
-    pricingType: 'fixed',
-    squareName: 'Pre-Sale Detail Package',
-    seo: {
-      title: 'Pre-Sale Car Detailing | Omaha & Bellevue NE',
-      description: 'Pre-sale detailing in Bellevue and Omaha with interior shampoo, extraction, exterior machine polishing, engine-bay cleaning, and photo-ready finishing.'
-    },
-    features: [
-      'Interior shampoo where the cabin needs it',
-      'One-step paint enhancement polish',
-      'Engine bay clean',
-      'Tire dress and a photo-ready finish',
-      'Headlight restoration is $100 extra, not included',
-      'Plan on a full day'
-    ],
-    duration: '1 day',
-    bestFor: 'A fairly clean vehicle being prepared for listing photos, trade-in, or a private showing.',
-    badge: 'For selling',
-    image: '/gallery/takeout/20250823_084022.webp'
-  },
-  {
     id: 'odor-elimination',
     categoryId: 'interior-detailing',
-    name: 'Odor Elimination Treatment',
+    name: 'Odor Removal (Clean + Ozone)',
     shortDescription: 'Bellevue drop-off. Includes the interior clean, then ozone. Leave the car for the day. The car stays empty during treatment and airs out before pickup.',
-    longDescription: 'Odor Elimination is Bellevue drop-off only. The price includes the interior clean, enzyme treatment where it helps, and ozone. It is for smoke, pet, mildew, and food odors that a normal detail will not clear. The car stays empty during ozone and airs out before pickup. Plan on leaving it for the day. The $125 Ozone Odor Elimination add-on is ozone only, after the cabin has already been cleaned. Water leaks, mold, or active contamination must be corrected separately or the odor can return.',
+    longDescription: 'Odor Removal is Bellevue drop-off only. The price includes the interior clean, enzyme treatment where it helps, and ozone. It is for smoke, pet, mildew, and food odors that a normal detail will not clear. The car stays empty during ozone and airs out before pickup. Plan on leaving it for the day. The $125 Ozone Only add-on is ozone only, after the cabin has already been cleaned. Water leaks, mold, or active contamination must be corrected separately or the odor can return.',
     price: { car: 299, suv: 329, truck: 359, largeSuv: 389 },
     pricingType: 'fixed',
     squareName: 'Odor Elimination Treatment',

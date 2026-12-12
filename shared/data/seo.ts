@@ -42,7 +42,7 @@ export type SeoRoute = {
 export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
   '/': {
     title: "Car Detailing Bellevue & Omaha, NE | Bryan's Detailing",
-    description: 'Professional car detailing in Bellevue and Omaha, NE. Interior details, full details, paint correction, ceramic coatings, mobile service and Bellevue drop-off.',
+    description: 'Car detailing in Bellevue and Omaha, NE with Bellevue drop-off first and mobile available. Interior, full details, paint correction, and ceramic coatings.',
   },
   '/services': {
     title: 'Car Detailing Services & Prices | Bellevue & Omaha',
@@ -54,12 +54,12 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
   },
   '/book': {
     title: "Book Car Detailing Bellevue & Omaha, NE | Bryan's",
-    description: 'Book car detailing in Bellevue and Omaha. Compare services, choose your vehicle size and select an available appointment for mobile or drop-off detailing.',
+    description: 'Book car detailing in Bellevue and Omaha. Compare services, choose your vehicle size and select a time for Bellevue drop-off or mobile detailing.',
     robots: 'noindex,follow',
   },
   '/booking': {
     title: "Book Car Detailing Bellevue & Omaha, NE | Bryan's",
-    description: 'Book car detailing in Bellevue and Omaha. Compare services, choose your vehicle size and select an available appointment for mobile or drop-off detailing.',
+    description: 'Book car detailing in Bellevue and Omaha. Compare services, choose your vehicle size and select a time for Bellevue drop-off or mobile detailing.',
     canonicalPath: '/book',
     robots: 'noindex,follow',
   },
@@ -80,8 +80,8 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
     description: 'Mobile car detailing in Omaha and Bellevue at 40°F and above. Below 40°F, appointments move indoors to Bellevue drop-off.',
   },
   '/membership': {
-    title: 'Maintenance Visits | Bellevue & Omaha, NE',
-    description: 'Maintenance visits in Bellevue and Omaha for vehicles already detailed. Per-visit pricing from $119. Nothing is billed automatically.',
+    title: 'Returning Client Maintenance | Bellevue & Omaha, NE',
+    description: 'Returning client maintenance in Bellevue and Omaha for vehicles already detailed. Per-visit pricing from $119. Nothing is billed automatically.',
   },
   '/gift-cards': {
     title: 'Car Detailing Gift Cards | Bellevue & Omaha, NE',

@@ -7,8 +7,9 @@ const cases = [
   { path: '/book', status: 200, canonical: 'https://bryansdetailingomaha.com/book', h1: 'Book Your Auto Detail' },
   { path: '/about', status: 200, canonical: 'https://bryansdetailingomaha.com/about', h1: 'Meet Bryan' },
   { path: '/areas/omaha-ne', status: 200, canonical: 'https://bryansdetailingomaha.com/areas/omaha-ne', h1: 'Mobile Car Detailing in Omaha, NE' },
-  { path: '/services/interior-detail', status: 200, canonical: 'https://bryansdetailingomaha.com/services/interior-detail', h1: 'Signature Interior Detail' },
-  { path: '/blog/how-to-protect-new-car-paint', status: 301, location: '/services/new-car-detail' },
+  { path: '/services/interior-detail', status: 200, canonical: 'https://bryansdetailingomaha.com/services/interior-detail', h1: 'Interior Detail' },
+  { path: '/blog/how-to-protect-new-car-paint', status: 301, location: '/services/paint-enhancement-polish' },
+  { path: '/services/pre-sale-detail', status: 301, location: '/services/showroom-package' },
   { path: '/app/cms', status: 404, noindex: true, h1: 'Page Not Found' },
   { path: '/definitely-not-a-real-page', status: 404, noindex: true, h1: 'Page Not Found' },
 ];

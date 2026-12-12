@@ -20,54 +20,9 @@ export type ServicePageContent = {
 };
 
 export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
-  "maintenance-interior": {
-    headline: "Maintenance Interior for vehicles that need upkeep, not restoration",
-    intro: "Maintenance Interior is the lower-cost interior option for Bellevue and Omaha drivers whose vehicle is already in reasonably maintained condition. It provides a proper vacuum, air blowout, surface cleaning, mats, glass, and light spot cleaning without charging for full shampooing or extraction the vehicle does not need.",
-    sections: [
-      {
-        title: "When this service makes sense",
-        body: "Choose it when the cabin is already cared for and needs a proper vacuum and wipe-down. Normal daily mess belongs in Signature Interior Detail."
-      },
-      {
-        title: "What it does not cover",
-        body: "Heavy stains, embedded pet hair, major spills, strong odors, biohazards, and neglected interiors need a deeper service. Text me photos and I will tell you which option fits."
-      },
-      {
-        title: "When to book it",
-        body: "Choose it when the cabin is generally cared for but needs more than a quick vacuum and wipe."
-      }
-    ],
-    processTitle: "Maintenance interior process",
-    process: [
-      "Check the interior to make sure this lighter service is enough.",
-      "Air purge and vacuum the seats, carpet, trunk, cracks, mats, and accessible storage areas.",
-      "Clean the dash, console, doors, plastics, mats, and interior glass.",
-      "Treat light spots and complete a final interior quality check."
-    ],
-    buyerNotes: [
-      "This service is for regularly maintained vehicles.",
-      "Heavy stains, major pet hair, spills, odors, or neglected interiors need a higher-level service.",
-      "Text photos if you are unsure which interior package fits."
-    ],
-    faq: [
-      {
-        question: "How is Maintenance Interior different from Signature Interior Detail?",
-        answer: "Maintenance Interior is for lighter, routine buildup. Signature Interior Detail allows more time for normal dirt, light staining, and a more involved cabin cleanup."
-      },
-      {
-        question: "Does the $139 service include full shampooing or extraction?",
-        answer: "No. Full fabric shampooing, hot-water extraction, severe stain work, and major pet-hair removal require a higher-level interior service."
-      },
-      {
-        question: "Can I send photos before booking?",
-        answer: "Yes. Text me clear interior photos and I will confirm whether the lighter Maintenance Interior service is enough."
-      }
-    ],
-    internalServiceIds: ["interior-detail", "interior-reset", "odor-elimination", "full-detail-package"]
-  },
   "interior-detail": {
-    headline: "Signature Interior Detail for maintained daily drivers",
-    intro: "The Signature Interior Detail is for normal dirt, crumbs, dust, fingerprints, light staining, and everyday interior buildup. I clean the touch points, cracks, plastics, mats, glass, and other areas that need attention without automatically charging for a full restoration.",
+    headline: "Interior Detail for maintained daily drivers",
+    intro: "The Interior Detail is for normal dirt, crumbs, dust, fingerprints, light staining, and everyday interior buildup. I clean the touch points, cracks, plastics, mats, glass, and other areas that need attention without automatically charging for a full restoration.",
     sections: [
       {
         title: "When this service makes sense",
@@ -90,18 +45,18 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       "Treat light stains, apply interior protection where needed, and do a final detail check."
     ],
     buyerNotes: [
-      "Choose Interior Restoration instead if you have heavy pet hair, major spills, or severe stains.",
+      "Choose Deep Interior instead if you have heavy pet hair, major spills, or severe stains.",
       "Remove personal items before the appointment so I can clean storage pockets and compartments.",
       "Light stains are treated, but dyed or permanently damaged fabric may not fully return to new."
     ],
     faq: [
       {
-        question: "Is Signature Interior Detail enough for a family vehicle?",
-        answer: "Yes if the vehicle has normal daily buildup, crumbs, dust, dirty mats, and light stains. If the vehicle has heavy food spills, pet hair, smoke odor, or deep fabric staining, Interior Restoration is the better choice."
+        question: "Is Interior Detail enough for a family vehicle?",
+        answer: "Yes if the vehicle has normal daily buildup, crumbs, dust, dirty mats, and light stains. If the vehicle has heavy food spills, pet hair, smoke odor, or deep fabric staining, Deep Interior is the better choice."
       },
       {
         question: "Does this include shampooing every seat and carpet?",
-        answer: "This service includes spot treatment for high-traffic staining. Full hot-water extraction and intensive shampooing are part of Interior Restoration or can be quoted separately when needed."
+        answer: "This service includes spot treatment for high-traffic staining. Full hot-water extraction and intensive shampooing are part of Deep Interior or can be quoted separately when needed."
       },
       {
         question: "Can you clean leather safely?",
@@ -109,18 +64,18 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Will the interior smell better after this detail?",
-        answer: "Most vehicles smell fresher because dirt, dust, spills, and grime are removed. Strong smoke, mildew, pet, or food odors may need Odor Elimination Treatment."
+        answer: "Most vehicles smell fresher because dirt, dust, spills, and grime are removed. Strong smoke, mildew, pet, or food odors may need Odor Removal (Clean + Ozone)."
       },
       {
         question: "Can this be done mobile?",
         answer: "Many interior details can be done mobile around Bellevue, Omaha, Papillion, La Vista, and nearby areas when weather, space, and vehicle condition allow it and the location has a standard electrical outlet and water access."
       }
     ],
-    internalServiceIds: ["maintenance-interior", "interior-reset", "odor-elimination", "full-detail-package"]
+    internalServiceIds: ["maintenance-detail", "interior-reset", "odor-elimination", "full-detail-package"]
   },
   "interior-reset": {
-    headline: "Interior Restoration for stains, pet hair, spills, and neglected cabins",
-    intro: "Interior Restoration is for interiors that need more than a tidy-up. It is built for family vehicles, used-car purchases, pet vehicles, work vehicles, and cabins with embedded dirt, heavy staining, odor sources, or years of buildup.",
+    headline: "Deep Interior for stains, pet hair, spills, and neglected cabins",
+    intro: "Deep Interior is for interiors that need more than a tidy-up. It is built for family vehicles, used-car purchases, pet vehicles, work vehicles, and cabins with embedded dirt, heavy staining, odor sources, or years of buildup.",
     sections: [
       {
         title: "When this service makes sense",
@@ -154,7 +109,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Does this remove smoke smell?",
-        answer: "It removes a lot of odor-causing soil, but heavy smoke usually needs Odor Elimination Treatment because smoke particles can live in fabric, foam, headliners, and vents."
+        answer: "It removes a lot of odor-causing soil, but heavy smoke usually needs Odor Removal (Clean + Ozone) because smoke particles can live in fabric, foam, headliners, and vents."
       },
       {
         question: "How dry will the seats and carpets be afterward?",
@@ -166,14 +121,14 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Should I book this before selling my car?",
-        answer: "Yes. A clean cabin changes buyer perception immediately. If you also need exterior gloss for listing photos, compare the Pre-Sale Detail Package."
+        answer: "Yes. A clean cabin changes buyer perception immediately. If you also need exterior gloss for listing photos, compare the Showroom Detail."
       }
     ],
-    internalServiceIds: ["odor-elimination", "pre-sale-detail", "showroom-package", "interior-detail", "maintenance-interior"]
+    internalServiceIds: ["odor-elimination", "showroom-package", "interior-detail", "maintenance-detail"]
   },
   "exterior-enhancement": {
-    headline: "Premium Wash and Wax for smooth paint, gloss, and seasonal protection",
-    intro: "Premium Wash and Wax is for vehicles that need more than a drive-through wash. It removes road film, bug residue, bonded contamination, brake dust, and rough paint feel, then adds hydrophobic protection for Nebraska weather.",
+    headline: "Exterior Detail for smooth paint, gloss, and seasonal protection",
+    intro: "Exterior Detail is for vehicles that need more than a drive-through wash. It removes road film, bug residue, bonded contamination, brake dust, and rough paint feel, then adds hydrophobic protection for Nebraska weather.",
     sections: [
       {
         title: "When this service makes sense",
@@ -197,12 +152,12 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     ],
     buyerNotes: [
       "This improves gloss, but it does not remove swirl marks like machine polishing does.",
-      "If paint looks hazy under sun, compare Paint Enhancement Polish.",
+      "If paint looks hazy under sun, compare One-Step Paint Polish.",
       "Best maintenance is safe hand washing after the sealant is applied."
     ],
     faq: [
       {
-        question: "Is Premium Wash and Wax the same as paint correction?",
+        question: "Is Exterior Detail the same as paint correction?",
         answer: "No. This service cleans and protects the exterior. Paint correction uses machine polishing to remove swirls, haze, oxidation, and light scratches."
       },
       {
@@ -219,120 +174,64 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Does it include interior cleaning?",
-        answer: "No. Pair it with Signature Interior Detail or book Signature Full Detail if you want both inside and outside cleaned."
+        answer: "No. Pair it with Interior Detail or book Full Detail if you want both inside and outside cleaned."
       }
     ],
     internalServiceIds: ["paint-enhancement-polish", "full-detail-package", "system-x-crystal-plus", "system-x-pro-plus"]
   },
   "paint-enhancement-polish": {
-    headline: "Paint Enhancement Polish for dull, hazy, lightly swirled paint",
-    intro: "Paint Enhancement Polish is the visual upgrade for paint that looks tired but does not need heavy correction. It is ideal for daily drivers with wash haze, light swirls, oxidation, and a lack of depth.",
-    sections: [
+    "headline": "One-Step Paint Polish for dull paint, swirls, and new-car prep",
+    "intro": "One-Step Paint Polish is my single-stage machine polish. It brings back gloss and clarity on paint with wash haze, light to moderate swirls, and light oxidation, and it is the prep I recommend for a new vehicle with dealer-prep marks. It starts at $349 for a sedan. Heavier single-step swirl work is quoted after an inspection and test spot, up to $499 on a sedan.",
+    "sections": [
       {
-        title: "When this service makes sense",
-        body: "It improves gloss, reflection, and clarity by polishing away light defects that wax cannot fix. It is the bridge between a wash and true correction."
+        "title": "When this service makes sense",
+        "body": "Choose it when the paint looks dull, hazy, or swirled in the sun but is still in decent shape. Heavy swirls, deeper wash scratches, and neglected paint need Two-Step Paint Correction."
       },
       {
-        title: "Why one stage works",
-        body: "A single-stage polish can make a major difference when the defects are light to moderate. I choose the pad and polish that improve the finish without removing more clear coat than necessary."
+        "title": "New vehicles",
+        "body": "Dealer prep, transport, and time on the lot often leave light marks and bonded dirt on a new vehicle. This polish removes what can safely come out and seals the paint. For long-term protection, compare the System X ceramic packages, which include their own paint prep."
       },
       {
-        title: "When to book it",
-        body: "Book it before ceramic coating, before photos, after years of automatic car washes, or when the paint looks flat in sunlight."
+        "title": "How the price is set",
+        "body": "The listed price covers a normal one-step polish. When the inspection shows heavier wash swirls that need more polishing time, I quote it before starting, up to $499 for a sedan, $549 for a small SUV, $599 for a truck, and $649 for an XL vehicle."
       }
     ],
-    processTitle: "Enhancement polish process",
-    process: [
-      "Wash, chemically decontaminate, and clay the paint so polishing is safe.",
-      "Inspect the paint under lighting to identify haze, oxidation, and swirl level.",
-      "Machine polish the paint in one controlled stage to improve clarity and gloss.",
-      "Apply durable sealant protection and perform a final walkaround inspection."
+    "processTitle": "One-step polish process",
+    "process": [
+      "Wash, iron removal, and clay decontamination.",
+      "Paint inspection and a test spot to choose the pad and polish.",
+      "One machine-polish step across the painted panels.",
+      "Wipe-down inspection and paint sealant."
     ],
-    buyerNotes: [
-      "Expect improvement, not a flawless correction on heavily scratched paint.",
-      "Level 1 or Level 2 Paint Correction is better for deeper defects.",
-      "Pairs extremely well with ceramic coating for longer-term protection."
+    "buyerNotes": [
+      "Deep scratches may improve and still be there.",
+      "Usually done as a Bellevue drop-off appointment.",
+      "Ceramic coating is a separate package, from $699."
     ],
-    faq: [
+    "faq": [
       {
-        question: "How much defect removal should I expect?",
-        answer: "Most vehicles see a major gloss improvement and reduction in light swirls or haze. Deep scratches and severe defects need dedicated paint correction."
+        "question": "What happened to Paint Enhancement and Level 1 Paint Correction?",
+        "answer": "They are now one service, One-Step Paint Polish. A normal polish starts at $349 on a sedan. Heavier single-step swirl work is quoted after inspection, up to $499 on a sedan."
       },
       {
-        question: "Will it remove oxidation?",
-        answer: "It can improve light oxidation on automotive paint. Severe oxidation, gel coat oxidation, or failing clear coat may need a different restoration plan."
+        "question": "Is this the right service for a new car?",
+        "answer": "Yes. It replaces the old New Car Detail. It removes light dealer-prep marks and seals the paint. Add a System X ceramic coating if you want years of protection instead of months."
       },
       {
-        question: "Is this good before selling a car?",
-        answer: "Yes. Better paint gloss can make listing photos and first impressions stronger. The Pre-Sale Detail Package includes a broader presentation reset."
-      },
-      {
-        question: "Can you ceramic coat after this?",
-        answer: "Yes, this is often the right prep level for a vehicle that needs gloss improvement before coating."
-      },
-      {
-        question: "Is it safe for clear coat?",
-        answer: "Yes. I inspect the paint and polish it carefully so I can improve the finish without removing more clear coat than necessary."
+        "question": "Will it remove every scratch?",
+        "answer": "No. It improves gloss and reduces swirls. Scratches you can catch with a fingernail may improve and still be visible. Heavy defects need Two-Step Paint Correction."
       }
     ],
-    internalServiceIds: ["paint-correction-l1", "system-x-crystal-plus", "pre-sale-detail", "system-x-pro-plus"]
-  },
-  "paint-correction-l1": {
-    headline: "Level 1 Paint Correction for swirl removal and clearer reflections",
-    intro: "Level 1 Paint Correction is a dedicated single-stage correction for newer or well-maintained vehicles with wash swirls, towel marks, light scratches, and haze. The goal is real defect removal, not glaze or filler.",
-    sections: [
-      {
-        title: "When this service makes sense",
-        body: "It corrects the kind of defects you see in direct sun: circular wash marks, light marring, cloudy reflection, and fine scratches that make paint look older than it is."
-      },
-      {
-        title: "Correction vs. enhancement",
-        body: "Paint Enhancement is a gloss upgrade. Level 1 Correction is more focused on measurable defect reduction with inspection lighting and a correction-minded process."
-      },
-      {
-        title: "When to book it",
-        body: "Book it before ceramic coating, after automatic wash damage, before car shows, or when you want the paint to look genuinely corrected instead of just shiny."
-      }
-    ],
-    processTitle: "Level 1 correction process",
-    process: [
-      "Wash, iron decontaminate, clay, and inspect the paint condition under correction lighting.",
-      "Test polish to choose the safest pad and polish combination for the paint system.",
-      "Machine correct the paint in a controlled single-stage process panel by panel.",
-      "Inspect results, wipe down residue, and apply protection or prepare for coating."
-    ],
-    buyerNotes: [
-      "Deep scratches that catch a fingernail may only improve, not disappear.",
-      "Paint thickness, defect depth, and clear-coat safety determine final correction percentage.",
-      "Ceramic coating is recommended after correction to protect the work."
-    ],
-    faq: [
-      {
-        question: "What defects does Level 1 correction remove?",
-        answer: "It is designed for light to moderate swirls, haze, towel marks, and minor wash scratches. It is not meant for severe defects or deep random scratches."
-      },
-      {
-        question: "How is this different from Paint Enhancement Polish?",
-        answer: "Paint Enhancement is a lighter gloss service. Level 1 Correction uses a more correction-focused process with inspection and a stronger defect-removal goal."
-      },
-      {
-        question: "Will the paint be perfect?",
-        answer: "Not always. The goal is safe, visible correction while preserving clear coat. A flawless result may require Level 2 correction or may not be safe on every vehicle."
-      },
-      {
-        question: "Should I add ceramic coating?",
-        answer: "Yes if you want the corrected paint protected for years instead of months. Correction creates the look; coating helps maintain it."
-      },
-      {
-        question: "Can this be done mobile?",
-        answer: "Some correction work can be mobile, but controlled lighting, weather, and curing conditions often make Bellevue drop-off the better option."
-      }
-    ],
-    internalServiceIds: ["paint-correction-l2", "system-x-pro-plus", "system-x-max-g-plus", "paint-enhancement-polish"]
+    "internalServiceIds": [
+      "paint-correction-l2",
+      "system-x-crystal-plus",
+      "system-x-pro-plus",
+      "showroom-package"
+    ]
   },
   "paint-correction-l2": {
-    headline: "Level 2 Paint Correction for heavy swirls, deeper scratches, and serious gloss recovery",
-    intro: "Level 2 Paint Correction is for paint that needs a more intensive restoration process. It combines a cutting step and a finishing step to reduce heavier defects while bringing back clarity, depth, and gloss.",
+    headline: "Two-Step Paint Correction for heavy swirls, deeper scratches, and serious gloss recovery",
+    intro: "Two-Step Paint Correction is for paint that needs a more intensive restoration process. It combines a cutting step and a finishing step to reduce heavier defects while bringing back clarity, depth, and gloss.",
     sections: [
       {
         title: "When this service makes sense",
@@ -340,14 +239,14 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         title: "Two stages for better finish",
-        body: "The first stage cuts defects; the second stage refines the paint so the finish is not left hazy. That extra step is why Level 2 is reserved for vehicles that need real restoration."
+        body: "The first stage cuts defects; the second stage refines the paint so the finish is not left hazy. That extra step is why Two-Step is reserved for vehicles that need real restoration."
       },
       {
         title: "When to book it",
-        body: "Book it for older vehicles, black paint with heavy swirls, pre-ceramic restoration, or any vehicle where Level 1 is not enough."
+        body: "Book it for older vehicles, black paint with heavy swirls, pre-ceramic restoration, or any vehicle where One-Step Paint Polish is not enough."
       }
     ],
-    processTitle: "Level 2 correction process",
+    processTitle: "Two-step correction process",
     process: [
       "Wash, decontaminate, clay, inspect, and test the paint before correction starts.",
       "Compound the paint with a controlled cutting step to reduce heavier defects.",
@@ -361,27 +260,27 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     ],
     faq: [
       {
-        question: "Is Level 2 correction worth it for black paint?",
+        question: "Is Two-step correction worth it for black paint?",
         answer: "Often yes. Dark paint shows swirls and haze more clearly, and the two-stage process can dramatically improve depth and reflection."
       },
       {
-        question: "Can Level 2 remove deep scratches?",
+        question: "Can Two-Step remove deep scratches?",
         answer: "It can reduce many deeper clear-coat scratches, but scratches through the clear or into base coat cannot be safely polished away."
       },
       {
-        question: "How long does Level 2 take?",
-        answer: "Most Level 2 jobs require one to two days depending on vehicle size, paint hardness, defect level, and protection choice."
+        question: "How long does Two-Step take?",
+        answer: "Most Two-Step jobs require one to two days depending on vehicle size, paint hardness, defect level, and protection choice."
       },
       {
         question: "Do I need a paint inspection first?",
-        answer: "Yes. I inspect the paint first and explain whether Level 1, Level 2, or a lighter service is the better choice."
+        answer: "Yes. I inspect the paint first and explain whether One-Step Paint Polish, Two-Step Paint Correction, or a lighter service is the better choice."
       },
       {
         question: "What should I do after correction?",
         answer: "Avoid automatic brush washes, use safe wash methods, and strongly consider ceramic coating to protect the corrected finish."
       }
     ],
-    internalServiceIds: ["system-x-crystal-plus", "system-x-pro-plus", "paint-correction-l1", "showroom-package"]
+    internalServiceIds: ["system-x-crystal-plus", "system-x-pro-plus", "paint-enhancement-polish", "showroom-package"]
   },
   "ceramic-3yr": {
     headline: "3-Year Ceramic Coating for easier washing, gloss, and long-term protection",
@@ -434,7 +333,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
         answer: "Yes, and new cars are often the best candidates because protection starts before road wear and wash damage build up."
       }
     ],
-    internalServiceIds: ["new-car-detail", "system-x-pro-plus", "paint-correction-l1", "maintenance-detail"]
+    internalServiceIds: ["paint-enhancement-polish", "system-x-pro-plus", "maintenance-detail"]
   },
   "protection-package": {
     headline: "Protection Package for corrected paint sealed under ceramic coating",
@@ -484,14 +383,14 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "How do I maintain it?",
-        answer: "Use safe wash methods, avoid brush washes, remove bugs and bird droppings quickly, and consider the Maintenance Plan for routine upkeep."
+        answer: "Use safe wash methods, avoid brush washes, remove bugs and bird droppings quickly, and consider the Returning Client Maintenance for routine upkeep."
       }
     ],
-    internalServiceIds: ["system-x-pro-plus", "paint-correction-l1", "paint-correction-l2", "new-car-detail"]
+    internalServiceIds: ["system-x-pro-plus", "paint-enhancement-polish", "paint-correction-l2"]
   },
   "full-detail-package": {
-    headline: "Signature Full Detail for a complete inside-and-out vehicle refresh",
-    intro: "Signature Full Detail is the practical full reset for most Bellevue and Omaha drivers. It combines the interior clean people notice when they sit down with the exterior wash, decontamination, and protection people notice from the curb.",
+    headline: "Full Detail for a complete inside-and-out vehicle refresh",
+    intro: "Full Detail is the practical full reset for most Bellevue and Omaha drivers. It combines the interior clean people notice when they sit down with the exterior wash, decontamination, and protection people notice from the curb.",
     sections: [
       {
         title: "When this service makes sense",
@@ -509,31 +408,31 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     processTitle: "Full detail process",
     process: [
       "Inspect vehicle size, interior condition, exterior contamination, wheels, glass, and paint feel.",
-      "Complete the Signature Interior Detail process for the cabin and trunk.",
+      "Complete the Interior Detail process for the cabin and trunk.",
       "Wash, decontaminate, and protect the exterior with a premium sealant.",
       "Finish trim, tires, glass, jambs, and final presentation details."
     ],
     buyerNotes: [
-      "Choose Showroom Package for deep interior extraction plus machine polishing.",
-      "Add Odor Elimination if the cabin has smoke, mildew, pet, or food smells.",
-      "Maintenance Plan is best after a full detail if you want to keep it clean."
+      "Choose Showroom Detail for deep interior extraction plus machine polishing.",
+      "Add Odor Removal if the cabin has smoke, mildew, pet, or food smells.",
+      "Returning Client Maintenance is best after a full detail if you want to keep it clean."
     ],
     faq: [
       {
-        question: "Is Signature Full Detail good for most vehicles?",
+        question: "Is Full Detail good for most vehicles?",
         answer: "Yes. It is the right choice for normal daily-driver buildup where both interior and exterior need attention."
       },
       {
         question: "Does it include paint correction?",
-        answer: "No. It includes exterior cleaning and protection. If the paint is dull or swirled, compare Paint Enhancement Polish or Showroom Package."
+        answer: "No. It includes exterior cleaning and protection. If the paint is dull or swirled, compare One-Step Paint Polish or Showroom Detail."
       },
       {
         question: "Does it include shampooing?",
-        answer: "It includes the Signature Interior Detail level of cleaning. Heavy fabric shampooing and extraction are part of Interior Restoration or Showroom Package."
+        answer: "It includes the Interior Detail level of cleaning. Heavy fabric shampooing and extraction are part of Deep Interior or Showroom Detail."
       },
       {
         question: "How often should I book it?",
-        answer: "Many customers book a full detail seasonally or twice per year, then use Maintenance Plan visits in between."
+        answer: "Many customers book a full detail seasonally or twice per year, then use Returning Client Maintenance visits in between."
       },
       {
         question: "Can this be mobile?",
@@ -543,110 +442,104 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     internalServiceIds: ["showroom-package", "maintenance-detail", "paint-enhancement-polish", "interior-reset"]
   },
   "showroom-package": {
-    headline: "Showroom Package for heavy interior cleaning and exterior machine polishing",
-    intro: "The Showroom Package is for a vehicle that is dirty and dull. It combines interior extraction with a one-step exterior polish and an engine-bay cleaning. Plan on a full day. A fairly clean vehicle that only needs to photograph well is the Pre-Sale Detail. Headlights are not included.",
-    sections: [
+    "headline": "Showroom Detail for dirty, dull vehicles and vehicles you are selling",
+    "intro": "Showroom Detail is the biggest inside-and-out improvement I offer. It combines Deep Interior with a one-step machine polish and an engine-bay cleaning, and it is also my pre-sale package for listing photos, trade-in, or a private showing. Plan on a full day.",
+    "sections": [
       {
-        title: "When this service makes sense",
-        body: "It combines deep interior restoration with machine paint enhancement, making it ideal for neglected daily drivers, used-car purchases, and vehicles being prepared for sale."
+        "title": "When this service makes sense",
+        "body": "Choose it when the cabin needs extraction and the paint looks dull, or when you want the vehicle to photograph and show well for a sale."
       },
       {
-        title: "What the package adds",
-        body: "The cabin gets deeper cleaning, the paint gets gloss correction, and the vehicle is prepared for a stronger overall presentation."
+        "title": "What is included",
+        "body": "Deep Interior with shampoo and hot-water extraction, a one-step machine polish and sealant, and an engine-bay cleaning."
       },
       {
-        title: "When to book it",
-        body: "Book it before selling, after buying used, after a rough season of family use, or when a regular full detail will not be enough."
+        "title": "What is extra",
+        "body": "Headlight restoration is a $100 add-on for the pair. Heavy smoke, urine, or mildew needs Odor Removal (Clean + Ozone). Deep scratches may need Two-Step Paint Correction."
       }
     ],
-    processTitle: "Showroom reset process",
-    process: [
-      "Inspect stains, odor, pet hair, paint haze, scratches, engine bay, and presentation concerns.",
-      "Deep clean and extract the interior with steam, shampoo, and fabric-focused treatment.",
-      "Wash, decontaminate, and machine polish the exterior to restore clarity and gloss.",
-      "Dress, protect, inspect, and finish the vehicle for strong in-person and photo presentation."
+    "processTitle": "Showroom detail process",
+    "process": [
+      "Walk around the vehicle and confirm priorities.",
+      "Deep Interior cleaning with shampoo and hot-water extraction.",
+      "Wash, decontaminate, and machine polish the paint, then seal it.",
+      "Clean the engine bay and finish the tires, trim, and glass."
     ],
-    buyerNotes: [
-      "This is the package to choose when resale value or visual transformation matters.",
-      "Severe odor may still need dedicated Odor Elimination Treatment.",
-      "Deep scratches may need Level 1 or Level 2 Paint Correction instead of enhancement."
+    "buyerNotes": [
+      "Plan on a full day; usually a Bellevue drop-off.",
+      "Replaces the old Pre-Sale Detail Package.",
+      "Headlight restoration is a $100 add-on."
     ],
-    faq: [
+    "faq": [
       {
-        question: "Is Showroom Package better than Signature Full Detail?",
-        answer: "Yes for vehicles with heavier interior contamination or dull paint. Signature Full Detail is the everyday reset; Showroom Package is the stronger transformation."
+        "question": "Is Showroom Detail better than Full Detail?",
+        "answer": "It is a bigger job. Full Detail is the everyday inside-and-out reset. Showroom Detail adds extraction, a machine polish, and the engine bay."
       },
       {
-        question: "Will this help me sell my car?",
-        answer: "Yes. Clean interiors, glossy paint, clear photos, and a better first impression can help a vehicle sell faster and with more confidence."
+        "question": "I am selling my car. Which service should I book?",
+        "answer": "Showroom Detail. It replaced the Pre-Sale Detail Package. If the vehicle is already clean inside, text me photos and I can tell you whether a Full Detail or One-Step Paint Polish is enough."
       },
       {
-        question: "Does it include engine bay cleaning?",
-        answer: "Yes. I check the engine bay and point out any sensitive areas before cleaning."
-      },
-      {
-        question: "Will it remove every scratch?",
-        answer: "No. It includes paint enhancement, not full multi-stage correction. Heavy defects may need Level 2 Paint Correction."
-      },
-      {
-        question: "How long does it take?",
-        answer: "Plan for a longer appointment because the package combines deep interior work and exterior machine polishing."
+        "question": "Does it remove deep scratches?",
+        "answer": "No. It includes a one-step polish, not two-step correction. Heavy defects may need Two-Step Paint Correction."
       }
     ],
-    internalServiceIds: ["pre-sale-detail", "paint-correction-l1", "odor-elimination", "full-detail-package"]
+    "internalServiceIds": [
+      "full-detail-package",
+      "paint-enhancement-polish",
+      "odor-elimination",
+      "interior-reset"
+    ]
   },
   "maintenance-detail": {
-    headline: "Maintenance Plan for vehicles I have already detailed",
-    intro: "A Maintenance Plan is ongoing care after I have already detailed, corrected, or coated the vehicle. It keeps the finish cleaner and prevents the interior from sliding backward.",
-    sections: [
+    "headline": "Returning Client Maintenance for vehicles I have already detailed",
+    "intro": "Returning Client Maintenance is upkeep after I have already detailed, corrected, or coated the vehicle. It keeps the finish cleaner and stops the interior from sliding backward. Nothing is billed automatically. Book the next visit when you want it.",
+    "sections": [
       {
-        title: "When this service makes sense",
-        body: "It prevents buildup from becoming a big expensive reset again. Regular safe washing, quick interior care, glass cleaning, and protection refreshes keep the vehicle presentable."
+        "title": "Who it is for",
+        "body": "Returning clients, ceramic-coated vehicles, and vehicles I have detailed recently."
       },
       {
-        title: "Why it is reserved",
-        body: "Maintenance pricing only works when the vehicle starts from a known clean baseline. That keeps visits efficient and fair."
+        "title": "What is included",
+        "body": "A safe hand wash, a maintenance vacuum and wipe-down, glass inside and out, tire dressing, and a spray sealant refresh."
       },
       {
-        title: "When to book it",
-        body: "Book it after a full detail, paint correction, ceramic coating, or new-car protection package."
+        "title": "When to book it",
+        "body": "Book it every few weeks or months after a full detail, paint polish, or ceramic coating."
       }
     ],
-    processTitle: "Maintenance visit process",
-    process: [
-      "Review the current condition and note any new problem areas since the last detail.",
-      "Perform a safe wash, tire dressing, glass cleaning, and exterior protection refresh.",
-      "Vacuum and wipe interior surfaces to maintain the previous detail.",
-      "Recommend deeper service only if the vehicle has moved beyond maintenance condition."
+    "processTitle": "Maintenance visit process",
+    "process": [
+      "Safe pre-rinse and hand wash.",
+      "Vacuum and quick interior wipe-down.",
+      "Glass inside and out and tire dressing.",
+      "Spray sealant refresh."
     ],
-    buyerNotes: [
-      "This is for existing clients or recently detailed vehicles.",
-      "Heavy stains, pet hair, and neglected interiors need a full detail first.",
-      "Great for ceramic-coated vehicles that need safe routine washing."
+    "buyerNotes": [
+      "Sedans start at $119, small SUVs $139, trucks $159, XL $179.",
+      "Nothing is billed automatically.",
+      "Bellevue drop-off, or mobile at 40°F and above using your water and power."
     ],
-    faq: [
+    "faq": [
       {
-        question: "Can I book Maintenance Plan as my first service?",
-        answer: "Usually no. Maintenance pricing is for vehicles I have already brought to a clean starting point."
+        "question": "Can this be my first service?",
+        "answer": "Usually not. A vehicle that has not been detailed recently starts with Interior Detail or Full Detail so the maintenance visit has a clean baseline."
       },
       {
-        question: "How often should I schedule maintenance?",
-        answer: "Monthly or every few weeks is ideal for busy daily drivers, coated vehicles, and customers who want the car to stay consistently clean."
+        "question": "Is this a subscription?",
+        "answer": "No. Nothing is billed automatically. Book the next visit when you want it."
       },
       {
-        question: "Does it include stain removal?",
-        answer: "It includes routine upkeep, not heavy stain removal. New spills or stains can be quoted separately."
-      },
-      {
-        question: "Is it safe for ceramic coatings?",
-        answer: "Yes. Safe washing and gentle protection refreshes help coated vehicles stay slick and easier to clean."
-      },
-      {
-        question: "What happens if my car gets too dirty?",
-        answer: "I may suggest a Signature Full Detail or Interior Restoration first so the vehicle starts from a clean baseline."
+        "question": "What happened to Maintenance Interior?",
+        "answer": "It was folded into this visit and Interior Detail to keep the menu simpler. Returning clients book this visit; everyone else starts with Interior Detail."
       }
     ],
-    internalServiceIds: ["full-detail-package", "system-x-crystal-plus", "system-x-pro-plus", "interior-detail"]
+    "internalServiceIds": [
+      "full-detail-package",
+      "interior-detail",
+      "system-x-pro-plus",
+      "exterior-enhancement"
+    ]
   },
   "rv-boat-wash-wax": {
     headline: "RV and Boat Wash and Wax for large-surface cleaning and UV protection",
@@ -805,117 +698,11 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
         answer: "Yes. Photos make it much easier to estimate labor accurately."
       }
     ],
-    internalServiceIds: ["rv-boat-wash-wax", "exterior-enhancement", "interior-detail", "pre-sale-detail"]
-  },
-  "new-car-detail": {
-    headline: "New Car Detail and Protection for a clean, protected start",
-    intro: "New vehicles often arrive with transport contamination, light dealer wash swirls, and unprotected paint. This service washes and decontaminates the paint, polishes light marks when needed, wipes down the interior, and applies a paint sealant. Ceramic coating starts at $699 and is booked separately.",
-    sections: [
-      {
-        title: "When this service makes sense",
-        body: "It removes bonded contamination and light defects that can be present even on brand-new cars. It also adds protection before Nebraska roads, bugs, salt, and sun start working on the paint."
-      },
-      {
-        title: "Why new does not mean perfect",
-        body: "Dealership washes, transport, lot storage, and quick prep can leave marks. I inspect and clean the paint before applying protection."
-      },
-      {
-        title: "When to book it",
-        body: "Book as soon as possible after purchase, ideally before repeated washes or long daily driving."
-      }
-    ],
-    processTitle: "New car protection process",
-    process: [
-      "Inspect paint, glass, trim, dealer prep marks, adhesives, and surface contamination.",
-      "Wash, decontaminate, clay where needed, and clean the exterior safely.",
-      "Perform light polishing or defect removal based on inspection.",
-        "Apply a paint sealant and finish the interior touch points and glass. Ceramic coating is booked separately."
-    ],
-    buyerNotes: [
-      "A new car can still benefit from polishing before protection.",
-      "Ceramic coating is the strongest upgrade if you plan to keep the vehicle.",
-      "Avoid dealership automatic washes after the detail."
-    ],
-    faq: [
-      {
-        question: "Why detail a brand-new car?",
-        answer: "Because new cars are often contaminated from transport and may have dealer wash marks. Detailing removes that contamination and protects the vehicle early."
-      },
-      {
-        question: "Should I choose ceramic coating with this?",
-        answer: "Yes if you want long-term protection and easier washing. Sealant is good, but ceramic is the stronger investment."
-      },
-      {
-        question: "Will this void any warranty?",
-        answer: "Exterior detailing and paint protection should not void a vehicle warranty. I use safe methods and avoid anything that could harm the finish."
-      },
-      {
-        question: "Does it remove dealer stickers or adhesive?",
-        answer: "Light adhesive and residue can often be removed safely. Mention it before booking so I can allow enough time."
-      },
-      {
-        question: "How soon after buying should I book?",
-        answer: "The sooner the better. Early protection helps prevent contamination and wash damage from building up."
-      }
-    ],
-    internalServiceIds: ["system-x-crystal-plus", "system-x-pro-plus", "paint-correction-l1", "maintenance-detail"]
-  },
-  "pre-sale-detail": {
-    headline: "Pre-Sale Detail Package to help your vehicle photograph and show better",
-    intro: "Pre-Sale Detail is for a vehicle that is already fairly clean and needs to photograph well for a listing, trade-in, or private showing. Headlight restoration is a $100 add-on, not included. A neglected cabin and dull paint belong in the Showroom Package.",
-    sections: [
-      {
-        title: "When this service makes sense",
-        body: "It reduces the visual reasons buyers hesitate: dirty interior, stained fabric, dull paint, odors, engine bay grime, cloudy headlights, and poor listing photos."
-      },
-      {
-        title: "Why presentation matters",
-        body: "A cleaner vehicle looks better cared for. Buyers make quick judgments, and a thorough detail can make the car easier to trust."
-      },
-      {
-        title: "When to book it",
-        body: "Book before taking listing photos, before trade-in appraisal, or before showing the vehicle to private buyers."
-      }
-    ],
-    processTitle: "Pre-sale presentation process",
-    process: [
-      "Inspect the vehicle for buyer-visible issues such as stains, odor, dull paint, engine bay grime, and glass film.",
-      "Deep clean the interior, mats, fabric, panels, trim, and high-touch areas.",
-      "Machine enhance the paint, clean the engine bay, dress tires, and improve exterior presentation.",
-      "Finish the vehicle so it is ready for photos and in-person showings."
-    ],
-    buyerNotes: [
-      "Book before you take photos, not after the listing is already live.",
-      "Severe odor may need dedicated Odor Elimination Treatment.",
-      "If paint is heavily scratched, Level 1 or Level 2 Paint Correction may be recommended."
-    ],
-    faq: [
-      {
-        question: "Can a pre-sale detail increase my selling price?",
-        answer: "It can improve buyer confidence and presentation, which often helps a vehicle sell faster and with fewer objections. Final sale price depends on the vehicle and market."
-      },
-      {
-        question: "Should I detail before trade-in?",
-        answer: "Yes if the vehicle is dirty enough to hurt perception. Clean presentation can help the appraisal conversation."
-      },
-      {
-        question: "Does this include odor removal?",
-        answer: "It includes odor-focused cleaning, but strong smoke, pet, mildew, or food odor may need Odor Elimination Treatment."
-      },
-      {
-        question: "Will it hide all scratches?",
-        answer: "No. It improves presentation and gloss. Deep scratches may still show and should be discussed before booking."
-      },
-      {
-        question: "Can you help me choose photos after the detail?",
-        answer: "The service gets the vehicle ready for better photos. I can also point out a few clean angles when you pick it up."
-      }
-    ],
-    internalServiceIds: ["showroom-package", "paint-enhancement-polish", "odor-elimination", "interior-reset"]
+    internalServiceIds: ["rv-boat-wash-wax", "exterior-enhancement", "interior-detail", "showroom-package"]
   },
   "odor-elimination": {
-    headline: "Odor Elimination Treatment for smoke, pet, mildew, and food smells",
-    intro: "Odor Elimination is Bellevue drop-off only. The price includes the interior clean, then ozone. The car stays empty during treatment and airs out before pickup. Plan on leaving it for the day.",
+    headline: "Odor Removal (Clean + Ozone) for smoke, pet, mildew, and food smells",
+    intro: "Odor Removal is Bellevue drop-off only. The price includes the interior clean, then ozone. The car stays empty during treatment and airs out before pickup. Plan on leaving it for the day.",
     sections: [
       {
         title: "When this service makes sense",
@@ -958,14 +745,14 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Does this price include the interior clean?",
-        answer: "Yes. Odor Elimination includes the interior clean, then ozone. The $125 ozone add-on is ozone only, after the cabin has already been cleaned."
+        answer: "Yes. Odor Removal includes the interior clean, then ozone. The $125 ozone add-on is ozone only, after the cabin has already been cleaned."
       },
       {
         question: "Can you treat pet odor?",
         answer: "Yes, pet odor can often be improved with cleaning, enzyme treatment, and ozone depending on severity and whether urine or moisture reached foam or carpet backing."
       }
     ],
-    internalServiceIds: ["interior-reset", "pre-sale-detail", "showroom-package", "interior-detail"]
+    internalServiceIds: ["interior-reset", "showroom-package", "interior-detail"]
   },
   "ppf-inquiry": {
     headline: "Paint Protection Film inquiry for rock-chip protection and high-impact areas",
@@ -1018,7 +805,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
         answer: "PPF should start with an inquiry because coverage, vehicle shape, and paint condition affect the quote."
       }
     ],
-    internalServiceIds: ["system-x-crystal-plus", "system-x-pro-plus", "paint-correction-l1", "new-car-detail"]
+    internalServiceIds: ["system-x-crystal-plus", "system-x-pro-plus", "paint-enhancement-polish"]
   }
 };
 

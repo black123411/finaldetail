@@ -34,9 +34,7 @@ const PROOF_BY_SERVICE: Record<string, number> = {
   'interior-reset': 2,
   'full-detail-package': 1,
   'showroom-package': 2,
-  'pre-sale-detail': 3,
   'paint-enhancement-polish': 6,
-  'paint-correction-l1': 6,
   'paint-correction-l2': 8,
   'system-x-crystal-plus': 8,
   'system-x-pro-plus': 8,
@@ -63,9 +61,9 @@ function getPriceRows(service: Service) {
 function getServiceAvailability(service: Service) {
   if (service.id === 'ppf-inquiry') return 'Consultation required';
   if (service.id === 'odor-elimination') return 'Bellevue drop-off';
-  if (service.isSpecialty) return 'Mobile service by quote';
+  if (service.isSpecialty) return 'On-site service by quote';
   if (service.categoryId === 'paint-correction' || service.categoryId === 'protection') return 'Bellevue drop-off recommended';
-  return 'Mobile or Bellevue drop-off';
+  return 'Bellevue drop-off or mobile (40°F+)';
 }
 
 export default function ServiceDetail() {
@@ -160,7 +158,7 @@ export default function ServiceDetail() {
         <div className="container mx-auto grid px-4 md:grid-cols-3">
           <div className="flex gap-3 border-b border-slate-800 py-5 md:border-b-0 md:border-r md:px-6 first:pl-0"><ShieldCheck className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Owner-operated</p><p className="mt-1 text-sm text-slate-400">I handle the recommendation, work and final check.</p></div></div>
           <div className="flex gap-3 border-b border-slate-800 py-5 md:border-b-0 md:border-r md:px-6"><Check className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Extra work is discussed first</p><p className="mt-1 text-sm text-slate-400">If the vehicle needs more than the service you booked, I contact you before adding it.</p></div></div>
-          <div className="flex gap-3 py-5 md:px-6"><MapPin className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Bellevue &amp; Omaha metro</p><p className="mt-1 text-sm text-slate-400">Mobile options plus Bellevue drop-off.</p></div></div>
+          <div className="flex gap-3 py-5 md:px-6"><MapPin className="h-5 w-5 shrink-0 text-blue-400" /><div><p className="font-black">Bellevue &amp; Omaha metro</p><p className="mt-1 text-sm text-slate-400">Bellevue drop-off first, mobile at 40°F+ using your water and power.</p></div></div>
         </div>
       </section>
 
@@ -177,10 +175,10 @@ export default function ServiceDetail() {
               <section className="mt-12 border-y border-slate-200">
                 <h3 className="py-5 text-2xl font-black">Compare interior services</h3>
                 <div className="hidden md:block">
-                  <div className="grid grid-cols-[.7fr_1fr_1fr] border-t border-slate-200 bg-slate-950 text-sm text-white"><div className="p-4 font-black">Comparison</div><div className="p-4 font-black">Signature Interior</div><div className="p-4 font-black">Interior Restoration</div></div>
+                  <div className="grid grid-cols-[.7fr_1fr_1fr] border-t border-slate-200 bg-slate-950 text-sm text-white"><div className="p-4 font-black">Comparison</div><div className="p-4 font-black">Interior Detail</div><div className="p-4 font-black">Deep Interior</div></div>
                   {INTERIOR_COMPARISON.map((row) => <div key={row.label} className="grid grid-cols-[.7fr_1fr_1fr] border-t border-slate-200 text-sm"><div className="bg-slate-50 p-4 font-bold">{row.label}</div><div className="p-4 leading-6 text-slate-700">{row.signature}</div><div className="p-4 leading-6 text-slate-700">{row.restoration}</div></div>)}
                 </div>
-                <div className="divide-y divide-slate-200 md:hidden">{INTERIOR_COMPARISON.map((row) => <div key={row.label} className="py-5"><p className="font-black">{row.label}</p><p className="mt-3 text-sm font-bold text-blue-700">Signature Interior</p><p className="mt-1 text-sm leading-6 text-slate-600">{row.signature}</p><p className="mt-3 text-sm font-bold text-blue-700">Interior Restoration</p><p className="mt-1 text-sm leading-6 text-slate-600">{row.restoration}</p></div>)}</div>
+                <div className="divide-y divide-slate-200 md:hidden">{INTERIOR_COMPARISON.map((row) => <div key={row.label} className="py-5"><p className="font-black">{row.label}</p><p className="mt-3 text-sm font-bold text-blue-700">Interior Detail</p><p className="mt-1 text-sm leading-6 text-slate-600">{row.signature}</p><p className="mt-3 text-sm font-bold text-blue-700">Deep Interior</p><p className="mt-1 text-sm leading-6 text-slate-600">{row.restoration}</p></div>)}</div>
               </section>
             )}
           </div>

@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="space-y-4 min-w-0">
           <h3 className="text-lg font-black leading-tight text-white">{BUSINESS.name}</h3>
           <p className="text-sm leading-relaxed">
-            Owner-operated auto detailing based in Bellevue, Nebraska. I handle interior detailing, full details, paint correction, ceramic coatings, and select mobile appointments throughout the Omaha metro.
+            Owner-operated auto detailing based in Bellevue, Nebraska. Most appointments are Bellevue drop-off at 1907 Arlington Cir, with mobile detailing available at 40°F and above throughout the Omaha metro.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function Footer() {
           <h4 className="text-zinc-100 font-medium tracking-wide uppercase text-sm">Company</h4>
           <ul className="space-y-2 text-sm">
             <li><Link to="/about" className="block py-1 hover:text-zinc-100 transition-colors">Meet Bryan</Link></li>
-            <li><Link to="/membership" className="block py-1 hover:text-zinc-100 transition-colors">Maintenance Visits</Link></li>
+            <li><Link to="/membership" className="block py-1 hover:text-zinc-100 transition-colors">Returning Client Maintenance</Link></li>
             <li><Link to="/blog" className="block py-1 hover:text-zinc-100 transition-colors">Blog & Tips</Link></li>
             <li><Link to="/gift-cards" className="block py-1 hover:text-zinc-100 transition-colors">Gift Cards</Link></li>
             <li><Link to="/faq" className="block py-1 hover:text-zinc-100 transition-colors">FAQ</Link></li>

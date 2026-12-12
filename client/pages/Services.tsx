@@ -21,13 +21,13 @@ const navigationGroups = [...groups, { id: 'specialty', label: 'Specialty' }];
 const photoTextLink = 'sms:+17123056313?body=Hi%20Bryan%2C%20I%20need%20help%20choosing%20a%20detail.%20Here%20are%20photos%20of%20my%20vehicle%3A';
 
 const needs = [
-  { need: 'Normal interior dirt and everyday buildup', answer: 'Signature Interior Detail', href: '/services/interior-detail' },
-  { need: 'Heavy stains, spills or embedded pet hair', answer: 'Interior Restoration', href: '/services/interior-reset' },
-  { need: 'Rough paint, road film, or dirty wheels', answer: 'Premium Wash & Wax', href: '#exterior' },
-  { need: 'Inside and outside cleaned together', answer: 'Full Detailing Packages', href: '#full-detail' },
-  { need: 'Dull paint, haze, or swirl marks', answer: 'Paint Enhancement, Level 1, or Level 2', href: '#paint' },
+  { need: 'Normal interior dirt and everyday buildup', answer: 'Interior Detail', href: '/services/interior-detail' },
+  { need: 'Heavy stains, spills or embedded pet hair', answer: 'Deep Interior', href: '/services/interior-reset' },
+  { need: 'Rough paint, road film, or dirty wheels', answer: 'Exterior Detail', href: '#exterior' },
+  { need: 'Inside and outside cleaned together', answer: 'Full Detail, or Showroom Detail if dirty, dull, or selling', href: '#full-detail' },
+  { need: 'Dull paint, swirls, or a new car to prep', answer: 'One-Step Paint Polish or Two-Step Paint Correction', href: '#paint' },
   { need: 'Ceramic coating', answer: 'System X packages from $699', href: '/ceramic-coating' },
-  { need: 'A vehicle I have already detailed', answer: 'Maintenance visit from $119', href: '#maintenance' },
+  { need: 'A vehicle I have already detailed', answer: 'Returning Client Maintenance from $119', href: '#maintenance' },
   { need: 'RV, boat, tractor, odor, or an unusual condition', answer: 'Photo review, with published starting prices', href: '#specialty' },
 ] as const;
 
@@ -75,7 +75,7 @@ export default function Services() {
         <div className="container mx-auto grid gap-10 px-4 py-14 lg:grid-cols-[1fr_.82fr] lg:items-center lg:py-20">
           <div className="max-w-3xl">
             <h1 className="text-5xl font-black leading-[.98] tracking-tight sm:text-6xl">Car Detailing Services &amp; Pricing</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Compare interior detailing, exterior wash and wax, full details, paint correction, maintenance visits, and System X ceramic coating. Start with the condition of your vehicle, then open the booking page for times and the price for your vehicle size.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">A simple menu: interior or exterior only, Full Detail, Showroom Detail, paint correction, and System X ceramic coating. Most appointments are Bellevue drop-off at 1907 Arlington Cir; mobile detailing is available at 40°F and above using your water and power.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#what-do-you-need" onClick={() => trackEvent('view_service_chooser', { location: 'services_hero' })} className="inline-flex min-h-14 items-center justify-center bg-blue-600 px-7 font-black text-white hover:bg-blue-700">Find the Right Service</a>
               <a href={photoTextLink} onClick={() => trackEvent('click_text_quote', { location: 'services_hero' })} className="inline-flex min-h-14 items-center justify-center gap-2 border border-slate-300 px-7 font-black text-slate-900 hover:border-blue-600 hover:text-blue-700"><MessageSquare className="h-5 w-5" /> Text Vehicle Photos</a>
@@ -86,6 +86,7 @@ export default function Services() {
             <h2 className="text-2xl font-black">Before you book</h2>
             <div className="mt-5 space-y-4 text-slate-700">
               {[
+                'Bellevue drop-off at 1907 Arlington Cir is the default. Mobile is available at 40°F and above with your outdoor water spigot and a standard electrical outlet.',
                 'The booking page shows open times and the price for your vehicle size.',
                 'Standard detailing appointments do not require a deposit.',
                 'Ceramic coating appointments require a deposit.',

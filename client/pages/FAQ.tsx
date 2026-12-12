@@ -11,7 +11,7 @@ const textPhotosLink = 'sms:+17123056313?body=Hi%20Bryan%2C%20I%20have%20a%20que
 const DEFAULT_FAQS = [
   {
     question: 'How much does car detailing cost?',
-    answer: 'Pricing depends on the service, vehicle size, and condition. Maintenance Interior starts at $139, Signature Interior Detail starts at $179, Interior Restoration starts at $249, and Signature Full Detail starts at $279. Premium Wash & Wax starts at $149. Paint correction and ceramic coating are priced separately.',
+    answer: 'Pricing depends on the service, vehicle size, and condition. Interior Detail starts at $179, Deep Interior starts at $249, Full Detail starts at $279, and Showroom Detail starts at $499. Exterior Detail starts at $149. Paint correction and ceramic coating are priced separately.',
     order: 1,
   },
   {
@@ -31,7 +31,7 @@ const DEFAULT_FAQS = [
   },
   {
     question: 'How do I know which interior detail to choose?',
-    answer: 'Maintenance Interior is for a cabin that is already in good shape. Signature Interior Detail is for normal daily mess and does not include full extraction. Interior Restoration is for stains, spills, embedded dirt, and heavy pet hair.',
+    answer: 'There are two interior levels. Interior Detail is for normal daily mess and does not include full extraction. Deep Interior adds shampoo and hot-water extraction for stains, spills, embedded dirt, and heavy pet hair. Returning clients can book Returning Client Maintenance.',
     order: 5,
   },
   {

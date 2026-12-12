@@ -212,7 +212,7 @@ export default function CityDetail() {
             <div className="mt-5 flex flex-wrap gap-2">
               {city.content.serviceAreas.map((area) => <span key={area} className="border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700">{area}</span>)}
             </div>
-            <p className="mt-6 text-sm leading-6 text-slate-600">Mobile service depends on the selected service, weather, access and a safe work area. Bellevue drop-off is available by appointment for longer or weather-sensitive work.</p>
+            <p className="mt-6 text-sm leading-6 text-slate-600">Bellevue drop-off at 1907 Arlington Cir is the main option. Mobile service is available at 40°F and above using your water spigot and a standard electrical outlet, with a safe work area.</p>
           </aside>
         </div>
       </section>
@@ -227,7 +227,7 @@ export default function CityDetail() {
             {[
               ['1', 'Choose the service', 'Compare the service description, starting price and the condition it is designed for.'],
               ['2', 'Check availability', 'Open the booking page, choose the vehicle size, and pick an open time. Payment is handled on Square.'],
-              ['3', 'Confirm mobile or drop-off', 'The service, work area and weather determine whether mobile service or Bellevue drop-off is the better fit.'],
+              ['3', 'Drop off in Bellevue or choose mobile', 'Most appointments are Bellevue drop-off. Mobile is available at 40°F and above using your water and power.'],
               ['4', 'Review condition-related work', 'If the vehicle needs work beyond the selected package, I discuss it with you before adding it.'],
             ].map(([number, title, body]) => (
               <div key={number} className="grid gap-3 py-5 sm:grid-cols-[44px_1fr]">
