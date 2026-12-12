@@ -27,7 +27,7 @@ const WeatherGuard: React.FC<WeatherGuardProps> = ({ date }) => {
         const lat = 41.15;
         const lon = -95.91;
         
-        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,precipitation_probability_max&timezone=auto&start_date=${date}&end_date=${date}`);
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&start_date=${date}&end_date=${date}`);
         const data = await response.json();
 
         if (data.daily) {
@@ -52,8 +52,13 @@ const WeatherGuard: React.FC<WeatherGuardProps> = ({ date }) => {
           }
 
           if (precip > 30 && recType === 'success') {
-            recType = 'success';
-            recText = "Rain is possible. Bellevue drop-off is an option for longer or weather-sensitive services; mobile availability depends on the location and weather.";
+            recType = 'warning';
+            recText = "Rain is possible. Mobile availability depends on the location. Bellevue drop-off remains available.";
+          }
+
+          if (typeof temp === 'number' && temp < 40) {
+            recType = 'warning';
+            recText = "Below 40°F, mobile detailing moves indoors to Bellevue drop-off at 1907 Arlington Cir.";
           }
 
           setWeather({

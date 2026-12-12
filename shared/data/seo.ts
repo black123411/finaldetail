@@ -77,11 +77,11 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
   },
   '/mobile-detailing': {
     title: 'Mobile Car Detailing Omaha & Bellevue | We Come to You',
-    description: 'Mobile car detailing in Omaha and Bellevue. Interior, exterior, and full details at your home or workplace, with Bellevue drop-off in cold weather.',
+    description: 'Mobile car detailing in Omaha and Bellevue at 40°F and above. Below 40°F, appointments move indoors to Bellevue drop-off.',
   },
   '/membership': {
-    title: 'Car Care Membership | Bellevue & Omaha, NE',
-    description: 'Keep a professionally detailed vehicle looking its best with scheduled maintenance detailing in Bellevue and Omaha, including safe washing and interior upkeep.',
+    title: 'Maintenance Visits | Bellevue & Omaha, NE',
+    description: 'Maintenance visits in Bellevue and Omaha for vehicles already detailed. Per-visit pricing from $119. Nothing is billed automatically.',
   },
   '/gift-cards': {
     title: 'Car Detailing Gift Cards | Bellevue & Omaha, NE',

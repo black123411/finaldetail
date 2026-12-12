@@ -16,7 +16,7 @@ const popular = [
   { id: 'interior-detail', label: 'Signature Interior Detail', fit: 'Normal daily use', fallback: 'Dust, crumbs, dirty mats, light stains and everyday interior buildup.' },
   { id: 'full-detail-package', label: 'Signature Full Detail', fit: 'Inside + outside', fallback: 'Professional interior detailing with exterior cleaning, decontamination and protection.' },
   { id: 'paint-enhancement-polish', label: 'Paint Enhancement Polish', fit: 'Dull or lightly swirled paint', fallback: 'Improve gloss, light swirls, wash haze and mild oxidation with machine polishing.' },
-  { id: 'system-x-crystal-plus', label: 'System X Crystal+ Essential', fit: 'Longer-term protection', fallback: 'Certified ceramic protection with the paint preparation appropriate for the vehicle.' },
+  { id: 'system-x-crystal-plus', label: 'System X Crystal+ Essential', fit: '2-year entry coating', fallback: 'Certified ceramic protection with the paint preparation appropriate for the vehicle.' },
 ].map((item) => ({ ...item, service: SERVICES.find((service) => service.id === item.id)! }));
 
 export default function Home() {

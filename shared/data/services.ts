@@ -20,6 +20,7 @@ export interface Service {
   image?: string;
   isSpecialty?: boolean;
   bestFor?: string;
+  priceNote?: string;
 }
 
 export interface Category {
@@ -135,11 +136,15 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const VEHICLE_SIZES = [
-  { id: 'car', name: 'Sedan / Coupe', icon: '🚗' },
-  { id: 'suv', name: 'Small SUV / Crossover', icon: '🚙' },
-  { id: 'truck', name: 'Truck / Large SUV', icon: '🛻' },
-  { id: 'largeSuv', name: 'XL Vehicle / Van', icon: '🚐' },
+  { id: 'car', name: 'Sedan / Coupe', examples: 'Civic, Camry, Mustang', icon: '🚗' },
+  { id: 'suv', name: 'Small SUV / Crossover', examples: 'RAV4, CR-V, Equinox', icon: '🚙' },
+  { id: 'truck', name: 'Truck / Large SUV', examples: 'F-150, Explorer, Pilot, Tahoe', icon: '🛻' },
+  { id: 'largeSuv', name: 'XL Vehicle / Van', examples: 'Suburban, Expedition, minivan, Sprinter', icon: '🚐' },
 ];
+
+export function formatVehicleSizeName(size: { name: string; examples?: string }) {
+  return size.examples ? `${size.name} (${size.examples})` : size.name;
+}
 
 export const SPECIALTY_SIZES = [
   { id: 'rv', name: 'RV / Boat / Trailer', icon: '🏠' },
@@ -147,12 +152,12 @@ export const SPECIALTY_SIZES = [
 ];
 
 export const ADD_ONS: AddOn[] = [
-  { id: 'pet-hair', name: 'Pet Hair Removal', price: 75, duration: '30 mins', description: '$75 for light to moderate pet hair. Embedded hair, large cargo areas, or heavily covered interiors are quoted after I see photos.' },
-  { id: 'smoke-odor', name: 'Odor Treatment', price: 75, duration: '1-3.5 hours', description: 'Starts at $75. Bellevue drop-off only. I clean the odor source first, then use the treatment that fits the problem. Smoke, urine, mildew, and severe odors can require more time.' },
+  { id: 'pet-hair', name: 'Pet Hair Removal', price: 75, duration: '30 mins', description: '$75 for light to moderate pet hair on Maintenance Interior or Signature Interior. Typical heavy pet hair is included in Interior Restoration. Embedded hair is quoted after photos.' },
+  { id: 'smoke-odor', name: 'Ozone Odor Elimination', price: 125, duration: '1-2 hours', description: '$125. Bellevue drop-off. Ozone only, after the odor source has already been cleaned. This does not include the interior detail. Smoke, pet, mildew, or food odors that still need the cabin cleaned are Odor Elimination, from $299, which includes that clean and the ozone treatment.' },
   { id: 'engine-bay', name: 'Engine Bay Detail', price: 50, duration: '45 mins', description: '$50. Low-pressure cleaning and degreasing with careful attention around sensitive components, followed by dressing where appropriate.' },
-  { id: 'headlight', name: 'Headlight Restoration', price: 100, duration: '60-90 mins', description: '$100 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure.' },
-  { id: 'targeted-extraction', name: 'Targeted Stain / Extraction', price: 35, duration: '30 mins', description: 'Starts at $35 for a small carpet or upholstery problem area. Larger spills, multiple seats, or heavily soiled fabric may need Interior Restoration instead.' },
-  { id: 'clay-decon', name: 'Clay & Decontamination Upgrade', price: 75, duration: '45-75 mins', description: 'Starts at $75. Adds iron removal and clay treatment when paint feels rough or has bonded contamination that a normal wash will not remove.' },
+  { id: 'headlight', name: 'Headlight Restoration', price: 100, duration: '60-90 mins', description: '$100 per pair. Wet sanding and polishing are used when needed, then the lenses are protected against UV exposure. This is not included in the Pre-Sale Detail.' },
+  { id: 'targeted-extraction', name: 'Shampoo & Hot Water Extraction', price: 60, duration: '45 mins', description: '$60 for a small carpet or upholstery area on a visit that does not already include extraction. Multiple seats, large spills, or a heavily soiled cabin need Interior Restoration instead.' },
+  { id: 'clay-decon', name: 'Clay & Decontamination Upgrade', price: 75, duration: '45-75 mins', description: '$75. Add this only to a visit that does not already include clay and iron removal, such as a maintenance wash. Premium Wash & Wax, Signature Full Detail, polish, correction, and ceramic packages already include it.' },
   {
     id: 'system-x-glass-plus',
     name: 'System X Glass+ Windshield Protection',
@@ -192,8 +197,8 @@ export const SERVICES: Service[] = [
     id: 'maintenance-interior',
     categoryId: 'interior-detailing',
     name: 'Maintenance Interior',
-    shortDescription: 'A thorough vacuum and interior wipe-down for regularly maintained vehicles that do not need full shampooing or extraction.',
-    longDescription: 'I recommend Maintenance Interior for a reasonably clean vehicle that needs a proper vacuum and wipe-down without full shampooing or extraction. I vacuum and blow out tight areas, clean the dash, console, doors, plastics, mats, and glass, and treat light spots. For heavy stains, excessive pet hair, strong odors, or full fabric extraction, I will recommend a deeper interior service.',
+    shortDescription: 'For a cabin that is already in good shape: vacuum, wipe-down, glass, and light spots. No shampoo and no extraction.',
+    longDescription: 'Maintenance Interior is for a cabin that is already in good shape. I vacuum, blow out tight areas, wipe the dash, console, doors, plastics, and mats, clean the glass, and treat light spots. There is no shampoo and no extraction. Normal daily mess belongs in Signature Interior. Stains, spills, embedded dirt, and heavy pet hair belong in Interior Restoration.',
     price: { car: 139, suv: 159, truck: 179, largeSuv: 199 },
     pricingType: 'fixed',
     squareName: 'Maintenance Interior',
@@ -218,8 +223,8 @@ export const SERVICES: Service[] = [
     id: 'interior-detail',
     categoryId: 'interior-detailing',
     name: 'Signature Interior Detail',
-    shortDescription: 'Interior car detailing for dust, crumbs, light stains, dirty mats, glass, plastics, cupholders, and everyday buildup.',
-    longDescription: 'This is the interior detail I recommend for most daily drivers. It is for normal dirt, crumbs, dusty surfaces, dirty mats, light stains, and everyday buildup. I thoroughly vacuum and blow out tight areas, then clean the plastics, vinyl, cupholders, door panels, mats, glass, and door jambs.',
+    shortDescription: 'For normal daily mess. More time on cupholders, doors, mats, and light stains. Still no full carpet extraction.',
+    longDescription: 'Signature Interior is the interior service I recommend for most daily drivers. It covers normal dust, crumbs, dirty mats, cupholders, door panels, and light stains, with more time than a maintenance wipe-down. It does not include full carpet extraction. If the cabin is already clean, Maintenance Interior is enough. Stains, spills, embedded dirt, and heavy pet hair need Interior Restoration.',
     price: { car: 179, suv: 199, truck: 209, largeSuv: 229 },
     pricingType: 'fixed',
     squareName: 'Signature Interior Detail',
@@ -249,7 +254,7 @@ export const SERVICES: Service[] = [
     categoryId: 'interior-detailing',
     name: 'Interior Restoration',
     shortDescription: 'Deep interior cleaning with hot water extraction for heavy dirt, fabric stains, pet hair, spills, and odor sources.',
-    longDescription: 'I recommend Interior Restoration when a normal interior detail is not enough. I work through heavy debris, pet hair, spills, fabric stains, and odor sources with shampooing, hot-water extraction, steam where safe, seat-track cleaning, mat cleaning, plastic cleaning, and interior glass cleaning.',
+    longDescription: 'Interior Restoration is for stains, spills, embedded dirt, and heavy pet hair. It includes the Signature Interior cleaning, plus shampoo and hot-water extraction. Typical heavy pet hair is included. The $75 pet-hair add-on is only for Maintenance or Signature when the hair is light to moderate. I clean a mild odor source. Heavy smoke, urine, and mildew need Odor Elimination, which includes the interior clean.',
     price: { car: 249, suv: 279, truck: 289, largeSuv: 309 },
     pricingType: 'fixed',
     squareName: 'Deep Interior Restoration',
@@ -265,7 +270,7 @@ export const SERVICES: Service[] = [
       'Pet hair removal',
       'Seat track and rail cleaning',
       'Headliner spot cleaning where safe',
-      'Odor source cleaning'
+      'Mild odor-source cleaning'
     ],
     duration: '4-6 hours',
     bestFor: 'Neglected interiors, heavy pet hair, spills, stains, used cars, and family vehicles.',
@@ -318,11 +323,11 @@ export const SERVICES: Service[] = [
     },
     features: [
       'Full decontamination wash included',
-      'Single-stage Rupes orbital machine polish',
-      'Removes 50–70% of light swirls & haze',
-      'Restores deep gloss & reflective clarity',
-      'Durable silica paint sealant (6-month)',
-      'Prep wash, clay bar & iron decon included'
+      'One machine-polish step for gloss',
+      'Reduces light swirls and wash haze',
+      'Deep scratches stay',
+      'Paint sealant after the polish',
+      'Prep wash, clay bar, and iron removal included'
     ],
     duration: '4-5 hours',
     bestFor: 'Vehicles with dull paint, light swirls, wash haze, oxidation, or paint that needs gloss before protection.',
@@ -335,8 +340,8 @@ export const SERVICES: Service[] = [
     id: 'paint-correction-l1',
     categoryId: 'paint-correction',
     name: 'Paint Correction (Level 1)',
-    shortDescription: 'Single-stage, targeted paint improvement based on paint thickness, a test spot, and the defects that can be corrected safely.',
-    longDescription: 'For Level 1 correction, I inspect the paint and perform a test spot before using a single-stage machine polish to reduce eligible swirl marks, wash scratches, towel marks, and haze. I decontaminate the paint, check thickness where needed, polish and inspect each panel, and protect the finish. Heavy oxidation or defects that need additional stages are discussed before I begin.',
+    shortDescription: 'A longer single polish step after a paint inspection and test spot, for moderate wash swirls on paint that is still in decent shape.',
+    longDescription: 'Level 1 is one polishing step, with more time than Paint Enhancement. I inspect the paint and do a test spot first, then polish moderate wash swirls, towel marks, and haze that can be improved safely. It is for paint that is still in decent shape, not for heavy neglect. Deep scratches may improve and still be there. Heavy swirls and neglected paint need Level 2.',
     price: { car: 499, suv: 549, truck: 599, largeSuv: 649 },
     pricingType: 'custom',
     squareName: 'Paint Correction (Level 1)',
@@ -346,15 +351,15 @@ export const SERVICES: Service[] = [
     },
     features: ['Single-stage machine polishing', 'Paint decontamination', 'Swirl mark reduction', 'Panel wipe inspection', 'Paint depth check where needed'],
     duration: '6-8 hours',
-    bestFor: 'Newer vehicles or well-maintained paint.',
+    bestFor: 'Moderate wash swirls on paint that is still in decent shape.',
     image: '/gallery/takeout/img_20210916_144041.webp'
   },
   {
     id: 'paint-correction-l2',
     categoryId: 'paint-correction',
     name: 'Paint Correction (Level 2)',
-    shortDescription: 'Advanced two-stage compounding and polishing to remove heavy swirls and scratches.',
-    longDescription: 'For Level 2 correction, I use a compounding step followed by a finishing polish to improve heavier swirl marks, deeper wash scratches, oxidation, and neglected paint. I inspect the paint throughout the process and stop where removing more material would be unsafe. Scratches through the clear coat may improve without disappearing completely.',
+    shortDescription: 'Two polishing steps, cut then refine, for heavy swirls and neglected paint. Most jobs take 1–2 days at Bellevue drop-off.',
+    longDescription: 'Level 2 uses two polishing steps: a cutting step, then a refining step. It is for heavy swirls, oxidation, and neglected paint, and it is done as Bellevue drop-off. On a sedan the price is close to Level 1. The real difference is the second polishing step and the extra day. Scratches through the clear coat may look better and still be there.',
     price: { car: 550, suv: 650, truck: 750, largeSuv: 850 },
     pricingType: 'custom',
     squareName: 'Paint Correction (Level 2)',
@@ -364,7 +369,7 @@ export const SERVICES: Service[] = [
     },
     features: ['Two-stage compounding and polishing', 'Heavy swirl mark reduction', 'Finishing polish for gloss', 'Ceramic coating prep available', 'Paint inspection under lighting'],
     duration: '1-2 Days',
-    bestFor: 'Older vehicles or paint with visible swirl marks.',
+    bestFor: 'Heavy swirls, oxidation, and neglected paint that need a second polishing step.',
     highlight: true,
     badge: 'Heavy Correction',
     image: '/gallery/takeout/20260502_192636.webp'
@@ -507,8 +512,8 @@ export const SERVICES: Service[] = [
     id: 'showroom-package',
     categoryId: 'full-detailing',
     name: 'Showroom Package',
-    shortDescription: 'Interior restoration and exterior machine polishing for neglected vehicles, used cars, and pre-sale prep.',
-    longDescription: 'I recommend the Showroom Package for a vehicle that needs a major improvement inside and out. I combine Interior Restoration with Paint Enhancement Polish, including extraction and stain work inside plus decontamination and single-stage machine polishing outside.',
+    shortDescription: 'For a vehicle that is dirty and dull. Deep interior extraction, a one-step exterior polish, and the engine bay. Plan on a full day.',
+    longDescription: 'The Showroom Package is for a vehicle that is actually dirty and dull, including one being sold that needs a real cleanup. I combine Interior Restoration with a one-step paint enhancement polish and clean the engine bay. It is not the lighter pre-sale photo package. Heavy smoke, urine, or mildew still needs Odor Elimination. Deep scratches may need Level 1 or Level 2 instead of the one-step polish. Plan on a full day.',
     price: { car: 499, suv: 549, truck: 599, largeSuv: 649 },
     pricingType: 'fixed',
     squareName: 'Showroom Package',
@@ -517,15 +522,15 @@ export const SERVICES: Service[] = [
       description: 'A major interior and exterior improvement package in Bellevue and Omaha with interior restoration, decontamination, and machine polishing.'
     },
     features: [
-      'Interior Restoration',
-      'Machine Paint Enhancement Polish',
-      'Improves paint gloss and clarity',
-      'Engine bay cleaning',
-      'Odor source cleaning and fabric protection',
-      'Pre-sale vehicle prep'
+      'Interior Restoration with shampoo and extraction',
+      'One-step paint enhancement polish',
+      'Engine bay cleaning included',
+      'Mild odor-source cleaning only',
+      'Headlights are not included',
+      'Plan on a full day'
     ],
-    duration: '6-8 hours',
-    bestFor: 'Pre-sale prep, used car purchases, neglected interiors, and dull paint.',
+    duration: '1 day',
+    bestFor: 'Neglected interiors and dull paint, including a vehicle being sold that needs a real cleanup.',
     highlight: true,
     image: '/gallery/takeout/20220520_195826.webp'
   },
@@ -562,8 +567,9 @@ export const SERVICES: Service[] = [
     id: 'rv-boat-wash-wax',
     categoryId: 'rv-boat-detailing',
     name: 'RV / Boat Wash & Wax',
-    shortDescription: 'RV and boat wash and wax with bug removal, exterior wash, and UV sealant protection.',
-    longDescription: 'I price RV / Boat Wash & Wax at $22 per foot with a $250 minimum. I wash the exterior, remove bugs, clean the wheels and arches, wash the roof where it is safely accessible, and apply sealant protection. I review photos, length, height, access, and condition before confirming the job; heavy oxidation, black streaks, mold, or excessive buildup is quoted separately.',
+    shortDescription: '$22 per foot, $250 minimum. A 25-foot camper is about $550. Heavy oxidation is a different service.',
+    longDescription: 'RV / Boat Wash & Wax is $22 per foot with a $250 minimum. A 25-foot camper is about $550. I wash the exterior, remove bugs, clean the wheels and arches, wash the roof where it is safely accessible, and apply sealant. A normal wash is often half a day. A long RV can take a full day or more. You need water on site, and I confirm power before the job is booked. Heavy oxidation, black streaks, mold, or excessive buildup is the oxidation service, not this wash.',
+    priceNote: '$22 per foot, $250 minimum. A 25-foot camper is about $550. Heavy oxidation is a different service. Time follows the length: often half a day, and a long RV can take a full day or more.',
     price: { rv: 22 },
     pricingType: 'variable',
     squareName: 'RV / Boat Wash & Wax',
@@ -587,8 +593,9 @@ export const SERVICES: Service[] = [
     id: 'rv-boat-oxidation',
     categoryId: 'rv-boat-detailing',
     name: 'Oxidation Removal (RV/Boat)',
-    shortDescription: 'Machine compounding and polishing for chalky, faded, oxidized RV and boat gel coat.',
-    longDescription: 'I price RV and boat Oxidation Removal at $40 per foot with a $500 minimum. After reviewing photos and inspecting the surface, I wash, machine compound, polish, and protect the gel coat. Severe oxidation can improve significantly, but I will be honest when the surface cannot safely return to new condition.',
+    shortDescription: '$40 per foot, $500 minimum, for chalky gel coat. Photos required. Bad gel coat can improve and still not look new.',
+    longDescription: 'Oxidation Removal is $40 per foot with a $500 minimum, for chalky RV and boat gel coat. Send photos before I quote it. After I inspect the surface, I wash, machine compound, polish, and protect the gel coat. Bad gel coat can improve and still not look new. You need water on site, and I confirm power before the job is booked.',
+    priceNote: '$40 per foot, $500 minimum. Photos required. Bad gel coat can improve and still not look new.',
     price: { rv: 40 },
     pricingType: 'variable',
     squareName: 'Oxidation Removal (RV/Boat)',
@@ -615,8 +622,9 @@ export const SERVICES: Service[] = [
     id: 'tractor-detailing-service',
     categoryId: 'tractor-detailing',
     name: 'Tractor / Equipment Cleanup',
-    shortDescription: 'Tractor and equipment cleaning for mud, grease, dust, cab interiors, glass, and exterior buildup.',
-    longDescription: 'I perform Tractor / Equipment Cleanup at the customer\'s location. The $250 minimum covers the first two hours, followed by $150 for each additional hour. Send photos of the equipment, buildup, and work area so I can review heavy mud, grease, access, and disposal needs before quoting the job. A safe work area with water and standard electrical access is required.',
+    shortDescription: '$250 for the first two hours, then $150 per hour. Photos required. You need a safe work area with water on site.',
+    longDescription: 'Tractor / Equipment Cleanup is done at your location. The $250 minimum covers the first two hours, then $150 for each additional hour. Send photos of the equipment, the buildup, and the work area before I confirm the job. You need a safe work area with water on site. I confirm power before the job is booked. For a car, SUV, or truck, I bring water and power. That does not apply to tractors and equipment.',
+    priceNote: '$250 covers the first two hours, then $150 per hour. Photos required. You need a safe work area with water on site.',
     price: { tractor: 250 },
     pricingType: 'custom',
     squareName: 'Tractor / Equipment Cleanup',
@@ -643,8 +651,8 @@ export const SERVICES: Service[] = [
     id: 'new-car-detail',
     categoryId: 'full-detailing',
     name: 'New Car Detail & Protection',
-    shortDescription: 'New vehicle detail with paint decontamination, light polishing, and sealant or ceramic coating protection.',
-    longDescription: 'New does not always mean perfect. Dealer prep, transport scratches, and time on the lot can leave light marks and bonded dirt on a new vehicle. I wash and decontaminate the paint, polish it when needed, and finish with sealant or ceramic coating for added protection.',
+    shortDescription: 'Decontamination wash, a light polish when the paint needs it, an interior wipe-down, and a paint sealant. Ceramic coating is separate.',
+    longDescription: 'New does not always mean perfect. Dealer prep, transport, and time on the lot can leave light marks and bonded dirt. I wash and decontaminate the paint, polish light dealer-prep marks when needed, wipe down the interior, and apply a paint sealant. Ceramic coating is a separate package and starts at $699. Heavier swirls are quoted as paint correction.',
     price: { car: 349, suv: 399, truck: 449, largeSuv: 499 },
     pricingType: 'custom',
     squareName: 'New Car Detail & Protection',
@@ -656,7 +664,7 @@ export const SERVICES: Service[] = [
       'Full decontamination wash & clay bar',
       'Dealer prep swirl & scratch removal',
       'Paint depth & defect inspection',
-      'Paint sealant or ceramic coating',
+      'Paint sealant. Ceramic coating is a separate package',
       'Interior wipe-down & glass detail',
       'Protect the finish and maintain the vehicle\'s appearance'
     ],
@@ -670,8 +678,8 @@ export const SERVICES: Service[] = [
     id: 'pre-sale-detail',
     categoryId: 'full-detailing',
     name: 'Pre-Sale Detail Package',
-    shortDescription: 'Pre-sale car detailing with interior shampoo, odor source cleaning, exterior machine polish, and photo-ready finishing.',
-    longDescription: 'I built the Pre-Sale Detail Package for customers preparing a vehicle for listing photos, trade-in, or private showings. I clean and shampoo the interior, extract fabric where needed, address odor sources, wash and polish the exterior, clean the engine bay and glass, and finish the tires for a cleaner presentation.',
+    shortDescription: 'For a vehicle that is already fairly clean and needs to photograph well. Shampoo where needed, a one-step polish, engine bay, and tire dress.',
+    longDescription: 'Pre-Sale Detail is for a vehicle that is already fairly clean and needs to look right in listing photos, at trade-in, or at a private showing. I shampoo where the cabin needs it, do a one-step exterior polish, clean the engine bay, and dress the tires. Headlight restoration is a $100 add-on for the pair, not included. A neglected interior and dull paint belong in the Showroom Package. Heavy odors need Odor Elimination. Plan on a full day.',
     price: { car: 399, suv: 449, truck: 499, largeSuv: 549 },
     pricingType: 'fixed',
     squareName: 'Pre-Sale Detail Package',
@@ -680,24 +688,24 @@ export const SERVICES: Service[] = [
       description: 'Pre-sale detailing in Bellevue and Omaha with interior shampoo, extraction, exterior machine polishing, engine-bay cleaning, and photo-ready finishing.'
     },
     features: [
-      'Deep interior shampoo & steam clean',
-      'Odor neutralization treatment',
-      'Machine paint enhancement polish',
-      'Engine bay clean & degrease',
-      'Headlight restoration (if needed)',
-      'Full exterior dress & tire shine'
+      'Interior shampoo where the cabin needs it',
+      'One-step paint enhancement polish',
+      'Engine bay clean',
+      'Tire dress and a photo-ready finish',
+      'Headlight restoration is $100 extra, not included',
+      'Plan on a full day'
     ],
-    duration: '6-8 hours',
-    bestFor: 'Vehicles being prepared for private sale, trade-in, or listing photos where presentation matters.',
-    badge: 'Boost Resale Value',
+    duration: '1 day',
+    bestFor: 'A fairly clean vehicle being prepared for listing photos, trade-in, or a private showing.',
+    badge: 'For selling',
     image: '/gallery/takeout/20250823_084022.webp'
   },
   {
     id: 'odor-elimination',
     categoryId: 'interior-detailing',
     name: 'Odor Elimination Treatment',
-    shortDescription: 'Bellevue drop-off odor treatment for smoke, pet odor, mildew smell, food spills, and used-car interior odors.',
-    longDescription: 'I perform standalone Odor Elimination as a Bellevue drop-off service because the vehicle must remain unoccupied during the controlled ozone process and air out before pickup. I first clean the interior and odor source, then use targeted cleaning, enzyme treatment when appropriate, HVAC deodorizing, and controlled ozone treatment. Water leaks, mold, biohazards, or active contamination must be corrected or quoted separately because the odor can return.',
+    shortDescription: 'Bellevue drop-off. Includes the interior clean, then ozone. Leave the car for the day. The car stays empty during treatment and airs out before pickup.',
+    longDescription: 'Odor Elimination is Bellevue drop-off only. The price includes the interior clean, enzyme treatment where it helps, and ozone. It is for smoke, pet, mildew, and food odors that a normal detail will not clear. The car stays empty during ozone and airs out before pickup. Plan on leaving it for the day. The $125 Ozone Odor Elimination add-on is ozone only, after the cabin has already been cleaned. Water leaks, mold, or active contamination must be corrected separately or the odor can return.',
     price: { car: 299, suv: 329, truck: 359, largeSuv: 389 },
     pricingType: 'fixed',
     squareName: 'Odor Elimination Treatment',
@@ -707,12 +715,11 @@ export const SERVICES: Service[] = [
     },
     features: [
       'Bellevue drop-off only',
-      'Full interior detail & vacuum first',
-      'Enzyme pre-treatment on problem areas',
-      'Controlled ozone treatment',
-      'HVAC & vent system deodorization',
-      'Headliner & carpet odor penetration',
-      'Odor treatment instead of air freshener'
+      'Interior clean included, then ozone',
+      'Enzyme treatment where it helps',
+      'HVAC and vent deodorizing',
+      'Car stays empty during ozone and airs out before pickup',
+      'Not an air freshener'
     ],
     duration: '4-5 hours',
     bestFor: 'Vehicles with smoke damage, pet accidents, mildew/flood history, or strong food odors that won\'t go away.',
@@ -723,8 +730,8 @@ export const SERVICES: Service[] = [
     id: 'ppf-inquiry',
     categoryId: 'protection',
     name: 'Paint Protection Film (PPF)',
-    shortDescription: 'Paint Protection Film inquiry for rock chip protection on bumpers, hoods, mirrors, fenders, and high-impact areas.',
-    longDescription: 'I use Paint Protection Film to protect high-impact areas such as the front bumper, hood, fenders, mirrors, and door cups from rock chips and road debris. Coverage is planned around the vehicle and the areas you want protected, and ceramic coating can be added over the film for easier cleaning. Send photos for coverage options and a custom quote.',
+    shortDescription: 'Not on the schedule yet. Send the vehicle and the panels you want covered for a later quote. This cannot be booked online today.',
+    longDescription: 'Paint protection film is not on the schedule yet. If you want a later quote, send the vehicle and the panels you want covered, such as the bumper, hood, or full front. I will say when I can install it. You cannot book this online today. Film and ceramic coating do different jobs: film is a physical layer for rock chips, and ceramic coating is for gloss and easier washing.',
     price: { car: 0 },
     pricingType: 'custom',
     squareName: 'Paint Protection Film (PPF)',
@@ -733,16 +740,15 @@ export const SERVICES: Service[] = [
       description: 'Ask about paint protection film for bumpers, hoods, mirrors, fenders, and other high-impact areas in Bellevue and Omaha. Custom quote required.'
     },
     features: [
-      'Self-healing urethane film technology',
-      'Helps reduce exposure to rock chips and road debris',
-      'Clear film designed to remain discreet when properly installed',
-      'Self-healing behavior depends on the film and conditions',
-      'Can be paired with ceramic coating for easier maintenance',
-      'Custom quote based on coverage area'
+      'Not available to book online today',
+      'Later quotes for a bumper, hood, full front, or other panels',
+      'Film is a physical layer for rock chips',
+      'Ceramic coating is a separate service',
+      'Send the vehicle and the panels you want covered'
     ],
     duration: '1-3 Days',
-    bestFor: 'New vehicles, high-end cars, or anyone driving on highways where rock chips are a constant concern.',
-    badge: 'Coming Soon — Inquire',
+    bestFor: 'Drivers who want a later quote for rock-chip film. This is not a service you can book online today.',
+    badge: 'Not on the schedule yet',
     image: '/gallery/takeout/20260502_192711.webp'
   }
 ];

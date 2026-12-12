@@ -23,7 +23,8 @@ export default function Footer() {
             <li><Link to="/ceramic-coating" className="block py-1 hover:text-zinc-100 transition-colors">Ceramic Coating</Link></li>
             <li><Link to="/mobile-detailing" className="block py-1 hover:text-zinc-100 transition-colors">Mobile Detailing</Link></li>
             <li><Link to="/services/category/full-detailing" className="block py-1 hover:text-zinc-100 transition-colors">Full Detailing Packages</Link></li>
-            <li><Link to="/services/category/rv-boat-detailing" className="block py-1 hover:text-zinc-100 transition-colors">RV, Boat & Equipment Detailing</Link></li>
+            <li><Link to="/services/category/rv-boat-detailing" className="block py-1 hover:text-zinc-100 transition-colors">RV & Boat Detailing</Link></li>
+            <li><Link to="/services/category/tractor-farm-equipment" className="block py-1 hover:text-zinc-100 transition-colors">Tractor & Farm Equipment</Link></li>
           </ul>
         </div>
 
@@ -59,7 +60,7 @@ export default function Footer() {
           <h4 className="text-zinc-100 font-medium tracking-wide uppercase text-sm">Company</h4>
           <ul className="space-y-2 text-sm">
             <li><Link to="/about" className="block py-1 hover:text-zinc-100 transition-colors">Meet Bryan</Link></li>
-            <li><Link to="/membership" className="block py-1 hover:text-zinc-100 transition-colors">Membership Plans</Link></li>
+            <li><Link to="/membership" className="block py-1 hover:text-zinc-100 transition-colors">Maintenance Visits</Link></li>
             <li><Link to="/blog" className="block py-1 hover:text-zinc-100 transition-colors">Blog & Tips</Link></li>
             <li><Link to="/gift-cards" className="block py-1 hover:text-zinc-100 transition-colors">Gift Cards</Link></li>
             <li><Link to="/faq" className="block py-1 hover:text-zinc-100 transition-colors">FAQ</Link></li>

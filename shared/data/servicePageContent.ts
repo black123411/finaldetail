@@ -26,7 +26,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     sections: [
       {
         title: "When this service makes sense",
-        body: "It handles normal dust, crumbs, fingerprints, light floor-mat soil, and everyday interior buildup before they turn into a larger reset."
+        body: "Choose it when the cabin is already cared for and needs a proper vacuum and wipe-down. Normal daily mess belongs in Signature Interior Detail."
       },
       {
         title: "What it does not cover",
@@ -544,7 +544,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
   },
   "showroom-package": {
     headline: "Showroom Package for heavy interior cleaning and exterior machine polishing",
-    intro: "The Showroom Package is for vehicles that need the bigger transformation: stained interior, tired paint, dull gloss, engine bay grime, odor-prone fabric, or pre-sale presentation where first impressions matter.",
+    intro: "The Showroom Package is for a vehicle that is dirty and dull. It combines interior extraction with a one-step exterior polish and an engine-bay cleaning. Plan on a full day. A fairly clean vehicle that only needs to photograph well is the Pre-Sale Detail. Headlights are not included.",
     sections: [
       {
         title: "When this service makes sense",
@@ -809,7 +809,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
   },
   "new-car-detail": {
     headline: "New Car Detail and Protection for a clean, protected start",
-    intro: "New vehicles often arrive with transport contamination, light dealer wash swirls, adhesive residue, and unprotected paint. New Car Detail and Protection gives the vehicle a cleaner start before daily driving adds wear.",
+    intro: "New vehicles often arrive with transport contamination, light dealer wash swirls, and unprotected paint. This service washes and decontaminates the paint, polishes light marks when needed, wipes down the interior, and applies a paint sealant. Ceramic coating starts at $699 and is booked separately.",
     sections: [
       {
         title: "When this service makes sense",
@@ -829,7 +829,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       "Inspect paint, glass, trim, dealer prep marks, adhesives, and surface contamination.",
       "Wash, decontaminate, clay where needed, and clean the exterior safely.",
       "Perform light polishing or defect removal based on inspection.",
-      "Apply sealant or ceramic protection and finish the interior touch points and glass."
+        "Apply a paint sealant and finish the interior touch points and glass. Ceramic coating is booked separately."
     ],
     buyerNotes: [
       "A new car can still benefit from polishing before protection.",
@@ -862,7 +862,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
   },
   "pre-sale-detail": {
     headline: "Pre-Sale Detail Package to help your vehicle photograph and show better",
-    intro: "Pre-Sale Detail Package is built for sellers who want stronger first impressions. It focuses on the details buyers notice immediately: clean seats, fresh cabin, glossy paint, engine bay presentation, clear glass, tires, and photos.",
+    intro: "Pre-Sale Detail is for a vehicle that is already fairly clean and needs to photograph well for a listing, trade-in, or private showing. Headlight restoration is a $100 add-on, not included. A neglected cabin and dull paint belong in the Showroom Package.",
     sections: [
       {
         title: "When this service makes sense",
@@ -915,7 +915,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
   },
   "odor-elimination": {
     headline: "Odor Elimination Treatment for smoke, pet, mildew, and food smells",
-    intro: "Odor Elimination Treatment is a Bellevue drop-off-only service for vehicles where air fresheners have failed. I clean the odor source first, then treat the cabin and ventilation areas so smells are neutralized instead of covered up.",
+    intro: "Odor Elimination is Bellevue drop-off only. The price includes the interior clean, then ozone. The car stays empty during treatment and airs out before pickup. Plan on leaving it for the day.",
     sections: [
       {
         title: "When this service makes sense",
@@ -939,7 +939,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     ],
     buyerNotes: [
       "This service is Bellevue drop-off only because the vehicle must remain unoccupied during ozone treatment and be aired out before pickup.",
-      "Odor treatment is strongest when paired with interior cleaning.",
+      "The listed price includes the interior clean, then ozone.",
       "Water leaks, mold, or active contamination must be corrected or smells can return.",
       "Ozone treatment requires the vehicle to be empty of people, pets, and sensitive items during the process."
     ],
@@ -957,8 +957,8 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
         answer: "Odor can return if the source remains, such as a water leak, mold, or ongoing smoking. I will point out anything I find that could make the smell return."
       },
       {
-        question: "Do I need an interior detail too?",
-        answer: "Usually yes. Odor treatment works best when odor-causing dirt, residue, and spills are cleaned first."
+        question: "Does this price include the interior clean?",
+        answer: "Yes. Odor Elimination includes the interior clean, then ozone. The $125 ozone add-on is ozone only, after the cabin has already been cleaned."
       },
       {
         question: "Can you treat pet odor?",
@@ -969,7 +969,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
   },
   "ppf-inquiry": {
     headline: "Paint Protection Film inquiry for rock-chip protection and high-impact areas",
-    intro: "Paint Protection Film, or PPF, is for drivers who want physical paint protection in high-impact areas. It is different from ceramic coating because the film absorbs road debris and rock-chip abuse.",
+    intro: "Paint protection film is not on the schedule yet. Send the vehicle and the panels you want covered, such as the bumper, hood, or full front, for a later quote. You cannot book this online today.",
     sections: [
       {
         title: "When this service makes sense",

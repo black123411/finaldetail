@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, MessageSquare, ShieldCheck } from 'lucide-react';
 import { PHOTOS } from '@/shared/data/photos';
-import { SERVICES, type Service } from '@/shared/data/services';
+import { ADD_ONS, SERVICES, type Service } from '@/shared/data/services';
 import { formatCurrency } from '../lib/utils';
 import RelatedGuides from '../components/RelatedGuides';
 import { getSquareBookingLink } from '../lib/constants';
@@ -14,10 +14,12 @@ const textPhotosLink = 'sms:+17123056313?body=Hi%20Bryan%2C%20I%27m%20interested
 
 const warrantyLabels: Record<string, string> = {
   'system-x-crystal-plus': '2-year System X warranty',
-  'system-x-pro-plus': '6-year System X warranty',
-  'system-x-max-g-plus': 'Lifetime-warranty eligibility',
+  'system-x-pro-plus': 'Up to 6 years of System X protection',
+  'system-x-max-g-plus': 'Lifetime warranty only with required maintenance',
   'system-x-phantom-2k': 'Flagship two-part System X coating',
 };
+
+const optionalAddOnIds = ['system-x-glass-plus', 'system-x-wheel-plus', 'system-x-interior-protection', 'system-x-revive-trim'] as const;
 
 const faqs = [
   {
@@ -127,7 +129,7 @@ export default function CeramicCoating() {
         <div className="container mx-auto px-4">
           <div className="grid gap-7 border-b-2 border-slate-950 pb-7 lg:grid-cols-[.72fr_1.28fr]">
             <h2 className="text-4xl font-black tracking-tight">System X Ceramic Coating Packages</h2>
-            <p className="max-w-2xl text-lg leading-8 text-slate-600">The main difference between these packages is how much paint prep is included, how long the coating is covered, and whether glass and wheel protection are part of the job.</p>
+            <p className="max-w-2xl text-lg leading-8 text-slate-600">Crystal+ is the 2-year coating for paint that is already in good shape. Pro+ adds a one-step polish and the windshield. MAX G+ adds wheel faces. Phantom starts with an inspection that decides one polish step or two.</p>
           </div>
 
           <div className="divide-y divide-slate-300 border-b border-slate-300">
@@ -148,6 +150,21 @@ export default function CeramicCoating() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-10 grid gap-px bg-slate-200 sm:grid-cols-2">
+            {optionalAddOnIds.map((id) => {
+              const addon = ADD_ONS.find((item) => item.id === id);
+              if (!addon) return null;
+              const start = Math.min(addon.price, ...Object.values(addon.priceBySize || {}));
+              return (
+                <article key={addon.id} className="bg-white p-6">
+                  <h3 className="text-xl font-black">{addon.name}</h3>
+                  <p className="mt-2 font-black text-blue-700">{addon.priceBySize ? `From ${formatCurrency(start)}` : formatCurrency(start)}</p>
+                  <p className="mt-3 leading-7 text-slate-600">{addon.description}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -656,27 +656,51 @@ function appointmentSegment(segment: any): Record<string, unknown> {
 const PUBLIC_FAQS = [
   {
     id: "1",
-    question: "How long does a full detail take?",
-    answer: "A full interior and exterior detail typically takes 4 to 6 hours depending on the vehicle size and condition.",
+    question: "How much does car detailing cost?",
+    answer: "Pricing depends on the service, vehicle size, and condition. Maintenance Interior starts at $139, Signature Interior Detail starts at $179, Interior Restoration starts at $249, and Signature Full Detail starts at $279. Premium Wash & Wax starts at $149. Paint correction and ceramic coating are priced separately.",
     order: 1,
   },
   {
     id: "2",
-    question: "Do you need access to water and power?",
-    answer: "No. The mobile detailing setup is self-contained with water and power for suitable mobile appointments.",
+    question: "Do you offer mobile car detailing?",
+    answer: "Yes. Mobile detailing is available at 40°F and above throughout Bellevue, Omaha, and surrounding communities when there is a safe place to work. Below 40°F, appointments move indoors to Bellevue drop-off at 1907 Arlington Cir. Paint correction and ceramic coating are drop-off year-round.",
     order: 2,
   },
   {
     id: "3",
-    question: "What is a ceramic coating?",
-    answer: "A ceramic coating bonds to prepared paint to add gloss, water beading, UV resistance, and easier maintenance than traditional wax.",
+    question: "Do you need access to water and power?",
+    answer: "For a car, SUV, or truck, I bring my own water and power. You need a legal parking spot with enough room to work. RVs, boats, and tractors need water on site, and I confirm power before those jobs are booked.",
     order: 3,
   },
   {
     id: "4",
-    question: "Do I need to be present while you detail my car?",
-    answer: "Not for the entire appointment. Bryan needs access to the vehicle and will confirm the handoff and completion details with you.",
+    question: "What happens below 40°F?",
+    answer: "Mobile detailing is available at 40°F and above. Below 40°F, appointments move indoors to Bellevue drop-off at 1907 Arlington Cir.",
     order: 4,
+  },
+  {
+    id: "5",
+    question: "How do I know which interior detail to choose?",
+    answer: "Maintenance Interior is for a cabin that is already in good shape. Signature Interior Detail is for normal daily mess and does not include full extraction. Interior Restoration is for stains, spills, embedded dirt, and heavy pet hair.",
+    order: 5,
+  },
+  {
+    id: "6",
+    question: "Do I need to be present while you detail my car?",
+    answer: "You do not have to stay while I work. If you are there at the end, we look the vehicle over together. If you are not, I text you when it is done.",
+    order: 6,
+  },
+  {
+    id: "7",
+    question: "What is a ceramic coating?",
+    answer: "A ceramic coating is a liquid protection product applied to prepared paint. It adds gloss, water behavior, and resistance to routine contamination and UV exposure. It does not make paint scratch-proof, and the result depends on preparation and maintenance.",
+    order: 7,
+  },
+  {
+    id: "8",
+    question: "Can every stain or scratch be removed?",
+    answer: "No. Stain results depend on the material, the substance, and how long it has been there. Paint correction can reduce many clear-coat defects. Scratches through the clear coat may only improve.",
+    order: 8,
   },
 ];
 

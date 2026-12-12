@@ -27,12 +27,12 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
     id: 'interior',
     label: 'Interior',
     title: 'Interior Detailing',
-    description: 'If the interior is already pretty clean, Maintenance is enough. Signature is for normal daily mess. Restoration is for the jobs with stains, extraction, pet hair, spills, or heavier buildup.',
+    description: 'Maintenance is for a cabin that is already in good shape. Signature is for normal daily mess. Restoration is for stains, extraction, spills, and heavy pet hair.',
     services: [
       {
         serviceId: 'maintenance-interior',
-        fitLabel: 'Already clean — upkeep only',
-        customerDescription: 'This is for an interior that is already in good shape and just needs upkeep. I vacuum thoroughly, blow out tight areas, and clean the main surfaces and glass. Shampoo, extraction, heavy stains, odors, and major pet hair are not part of this service.',
+        fitLabel: 'Already clean',
+        customerDescription: 'The cabin is already in good shape. Vacuum, wipe-down, glass, and light spots. No shampoo and no extraction.',
         customerHighlights: [
           'Thorough vacuum and compressed-air blowout',
           'Dash, console, doors, plastics, mats, and glass wiped clean',
@@ -41,8 +41,8 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
       },
       {
         serviceId: 'interior-detail',
-        fitLabel: 'Normal daily use — recommended',
-        customerDescription: 'This is the interior service I recommend most often. It handles the normal dust, crumbs, dirty mats, cupholders, door panels, pockets, and light spots that build up in a daily driver.',
+        fitLabel: 'Normal daily mess',
+        customerDescription: 'More time on cupholders, doors, mats, and light stains than a maintenance wipe-down. Still no full carpet extraction.',
         customerHighlights: [
           'Everything needed for normal dust, crumbs, dirty mats, and buildup',
           'Detailed cupholders, console, door panels, pockets, and jambs',
@@ -52,8 +52,8 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
       },
       {
         serviceId: 'interior-reset',
-        fitLabel: 'Neglected or heavily soiled',
-        customerDescription: 'This is for the interiors that need more time. I add shampoo and hot-water extraction for fabric stains, spills, embedded dirt, and heavier pet hair.',
+        fitLabel: 'Stains, spills, heavy pet hair',
+        customerDescription: 'Shampoo and hot-water extraction for stains, spills, embedded dirt, and heavy pet hair. Typical heavy pet hair is included. A mild odor source is cleaned. Heavy smoke, urine, and mildew need Odor Elimination.',
         customerHighlights: [
           'Includes the Signature Interior Detail cleaning steps',
           'Carpet and upholstery shampoo with hot-water extraction',
@@ -63,21 +63,45 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
     ],
   },
   {
+    id: 'exterior',
+    label: 'Exterior',
+    title: 'Exterior Detailing',
+    description: 'Premium Wash & Wax is the exterior clean and sealant for rough paint, road film, bugs, and dirty wheels. It does not remove swirl marks.',
+    services: [
+      {
+        serviceId: 'exterior-enhancement',
+        fitLabel: 'Wash, decontamination, and sealant',
+        customerDescription: 'Foam wash, wheels, iron removal, clay, and a paint sealant. Choose Paint Enhancement if the paint looks dull or lightly swirled in the sun.',
+        recommended: true,
+      },
+    ],
+  },
+  {
     id: 'full-detail',
     label: 'Full Details',
     title: 'Full Details',
-    description: 'Two inside-and-out options: one for a normal full detail and one for vehicles that need a much bigger cleanup plus paint improvement.',
+    description: 'Signature Full Detail is a normal inside-and-out visit. Showroom is for a dirty, dull vehicle. Pre-Sale is for a fairly clean vehicle that needs to photograph well. New Car Detail adds a sealant, not a ceramic coating.',
     services: [
       {
         serviceId: 'full-detail-package',
-        fitLabel: 'Complete inside and out',
-        customerDescription: 'Signature interior cleaning plus exterior decontamination and protection in one appointment.',
+        fitLabel: 'Inside and outside',
+        customerDescription: 'Signature interior cleaning plus Premium Wash & Wax in one appointment.',
         recommended: true,
       },
       {
         serviceId: 'showroom-package',
-        fitLabel: 'Bigger transformation',
-        customerDescription: 'Interior restoration plus machine paint enhancement for a vehicle that needs a major improvement.',
+        fitLabel: 'Dirty and dull',
+        customerDescription: 'Deep interior extraction, a one-step exterior polish, and the engine bay. Plan on a full day. Headlights are not included.',
+      },
+      {
+        serviceId: 'pre-sale-detail',
+        fitLabel: 'Already fairly clean',
+        customerDescription: 'For listing photos, trade-in, or a showing. Shampoo where needed, a one-step polish, engine bay, and tire dress. Headlight restoration is $100 extra.',
+      },
+      {
+        serviceId: 'new-car-detail',
+        fitLabel: 'Just purchased',
+        customerDescription: 'Decontamination wash, a light polish when the paint needs it, an interior wipe-down, and a paint sealant. Ceramic coating starts at $699 and is booked separately.',
       },
     ],
   },
@@ -85,19 +109,36 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
     id: 'paint',
     label: 'Paint',
     title: 'Paint Correction',
-    description: 'Paint Enhancement is for gloss, haze, and light swirls. Paint Correction is for more visible defects and starts with checking what can be improved safely.',
+    description: 'Paint Enhancement is one polish step for light swirls and haze. Level 1 is a longer single step for moderate wash swirls. Level 2 is two steps for heavy swirls and neglected paint.',
     services: [
       {
         serviceId: 'paint-enhancement-polish',
-        displayName: 'Paint Enhancement',
-        fitLabel: 'Gloss and light-defect improvement',
-        customerDescription: 'For dull paint, wash haze, light swirl marks, and oxidation that needs a single-stage polish.',
+        fitLabel: 'Light swirls and haze',
+        customerDescription: 'One polishing step for dull paint, wash haze, and light swirls. It improves gloss. Deep scratches stay.',
       },
       {
         serviceId: 'paint-correction-l1',
-        displayName: 'Paint Correction',
-        fitLabel: 'More visible paint defects',
-        customerDescription: 'For moderate swirl marks, wash scratches, haze, and defects that can be corrected safely.',
+        fitLabel: 'Moderate wash swirls',
+        customerDescription: 'A longer single step after a paint inspection and test spot. For moderate wash swirls on paint that is still in decent shape.',
+        recommended: true,
+      },
+      {
+        serviceId: 'paint-correction-l2',
+        fitLabel: 'Heavy swirls, 1–2 days',
+        customerDescription: 'Two steps, cut then refine, for heavy swirls and neglected paint. Bellevue drop-off. On a sedan the price is close to Level 1. The real difference is the second step and the extra day.',
+      },
+    ],
+  },
+  {
+    id: 'maintenance',
+    label: 'Maintenance',
+    title: 'Maintenance Visits',
+    description: 'For vehicles I have already detailed, corrected, or ceramic coated. Nothing is billed automatically. Book the next visit when you want it.',
+    services: [
+      {
+        serviceId: 'maintenance-detail',
+        fitLabel: 'Already detailed',
+        customerDescription: 'A safe wash, quick interior wipe-down, glass, tires, and a protection refresh. Sedans start at $119. This is not a first detail for a neglected vehicle.',
         recommended: true,
       },
     ],
@@ -106,28 +147,28 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
     id: 'ceramic',
     label: 'Ceramic',
     title: 'Ceramic Coating',
-    description: 'Four System X options, starting with a straightforward 2-year coating and moving up to longer-term packages with more correction and exterior coverage.',
+    description: 'Crystal+ is the 2-year entry coating on paint that is already in good shape. Pro+ adds a one-step polish and windshield coating. MAX G+ adds wheel faces. Phantom starts with an inspection and does not publish a warranty length here.',
     services: [
       {
         serviceId: 'system-x-crystal-plus',
-        fitLabel: 'Entry System X protection',
-        customerDescription: 'A straightforward certified coating package with paint preparation and registered protection.',
+        fitLabel: '2-year entry coating',
+        customerDescription: 'Wash, decontamination, light polish, and Crystal+ on the paint. Glass and wheels are not included. Windshield Glass+ can be added for $149. Wheel-face protection starts at $299.',
       },
       {
         serviceId: 'system-x-pro-plus',
-        fitLabel: 'Most popular System X package',
-        customerDescription: 'A popular middle option with paint enhancement, longer-term coating protection, and Glass+ on the windshield.',
+        fitLabel: 'Up to 6 years, most daily drivers',
+        customerDescription: 'One-step machine polish, Pro+ on the paint, and Glass+ on the windshield. The package I recommend for most daily drivers.',
         recommended: true,
       },
       {
         serviceId: 'system-x-max-g-plus',
-        fitLabel: 'Complete exterior protection',
-        customerDescription: 'A long-term paint, wheel-face, and windshield protection package with correction included.',
+        fitLabel: 'Paint, wheels, and windshield',
+        customerDescription: 'One correction step, not two. MAX G+ on the paint, Wheel+ on the wheel faces, and Glass+ on the windshield. Lifetime warranty only if the required maintenance is kept up.',
       },
       {
         serviceId: 'system-x-phantom-2k',
-        fitLabel: 'Flagship coating package',
-        customerDescription: 'A vehicle-specific two-part coating package for specialty finishes, black paint, and higher-end vehicles.',
+        fitLabel: 'Flagship two-part coating',
+        customerDescription: 'Inspection decides one polish step or two, then Phantom 2K, wheel faces, and the windshield. From $1,999.',
       },
     ],
   },
@@ -136,8 +177,8 @@ export const CUSTOMER_SERVICE_GROUPS: CustomerServiceGroup[] = [
 export const SPECIALTY_SERVICE_OPTIONS: readonly SpecialtyServiceOption[] = [
   {
     id: 'odor-treatment',
-    title: 'Odor treatment',
-    description: 'Smoke, pet, food, mildew, or used-car odors after the source is reviewed.',
+    title: 'Odor Elimination',
+    description: 'From $299, Bellevue drop-off. Includes the interior clean, then ozone. The $125 ozone add-on is ozone only, after the cabin is already clean.',
     serviceId: 'odor-elimination',
   },
   {
@@ -157,20 +198,20 @@ export const SPECIALTY_SERVICE_OPTIONS: readonly SpecialtyServiceOption[] = [
   },
   {
     id: 'rv-boat',
-    title: 'RV / boat',
-    description: 'Length, height, access, material, oxidation, and current condition determine the correct service and labor.',
+    title: 'RV / boat wash and wax',
+    description: '$22 per foot, $250 minimum. A 25-foot camper is about $550. A normal wash is often half a day. A long RV can take a full day or more. Water on site is required.',
     serviceId: 'rv-boat-wash-wax',
   },
   {
     id: 'tractor-equipment',
     title: 'Tractor / equipment',
-    description: 'Photos help confirm equipment size, buildup, access, surface condition, and the result you want.',
+    description: '$250 for the first two hours, then $150 per hour. Photos required. You need a safe work area with water on site.',
     serviceId: 'tractor-detailing-service',
   },
   {
     id: 'unusual-restoration',
-    title: 'Severe oxidation / unusual restoration work',
-    description: 'A condition review is needed before choosing a safe correction process or setting expectations.',
+    title: 'RV / boat oxidation removal',
+    description: '$40 per foot, $500 minimum, for chalky gel coat. Photos required. Bad gel coat can improve and still not look new.',
     serviceId: 'rv-boat-oxidation',
   },
 ] as const;

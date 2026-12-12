@@ -11,33 +11,38 @@ const textPhotosLink = 'sms:+17123056313?body=Hi%20Bryan%2C%20I%20have%20a%20que
 const DEFAULT_FAQS = [
   {
     question: 'How much does car detailing cost?',
-    answer: 'Pricing depends on the service, vehicle size and condition. Maintenance Interior starts at $139, Signature Interior Detail starts at $179, Interior Restoration starts at $249 and Signature Full Detail starts at $279. Paint correction and ceramic coating are priced separately because the paint condition and preparation required can vary.',
+    answer: 'Pricing depends on the service, vehicle size, and condition. Maintenance Interior starts at $139, Signature Interior Detail starts at $179, Interior Restoration starts at $249, and Signature Full Detail starts at $279. Premium Wash & Wax starts at $149. Paint correction and ceramic coating are priced separately.',
     order: 1,
   },
   {
     question: 'Do you offer mobile car detailing?',
-    answer: 'Yes. Mobile detailing is available throughout Bellevue, Omaha and surrounding communities when the selected service, weather, access and work area are suitable. Appointment-only Bellevue drop-off is available for longer or weather-sensitive services.',
+    answer: 'Yes. Mobile detailing is available at 40°F and above throughout Bellevue, Omaha, and surrounding communities when there is a safe place to work. Below 40°F, appointments move indoors to Bellevue drop-off at 1907 Arlington Cir. Paint correction and ceramic coating are drop-off year-round.',
     order: 2,
   },
   {
-    question: 'How long does auto detailing take?',
-    answer: 'Timing depends on the service, vehicle size and condition. Interior services commonly take about 2 to 6 hours, full details commonly take 4 to 6 hours, and paint correction or ceramic coating may require the vehicle for one to three days when preparation and curing time are needed.',
+    question: 'Do you need access to water and power?',
+    answer: 'For a car, SUV, or truck, I bring my own water and power. You need a legal parking spot with enough room to work. RVs, boats, and tractors need water on site, and I confirm power before those jobs are booked.',
     order: 3,
   },
   {
-    question: 'How do I know which interior detail to choose?',
-    answer: 'Maintenance Interior is for an already well-kept vehicle. Signature Interior Detail is intended for normal daily use. Interior Restoration is designed for heavier buildup, stains, pet hair and interiors that need shampooing or extraction. Send photos if you are unsure.',
+    question: 'What happens below 40°F?',
+    answer: 'Mobile detailing is available at 40°F and above. Below 40°F, appointments move indoors to Bellevue drop-off at 1907 Arlington Cir.',
     order: 4,
   },
   {
-    question: 'Can every stain or scratch be removed?',
-    answer: 'No. Stain results depend on the material, substance, age of the stain and previous cleaning attempts. Paint correction can reduce many clear-coat defects, but scratches that are too deep may only improve rather than disappear completely.',
+    question: 'How do I know which interior detail to choose?',
+    answer: 'Maintenance Interior is for a cabin that is already in good shape. Signature Interior Detail is for normal daily mess and does not include full extraction. Interior Restoration is for stains, spills, embedded dirt, and heavy pet hair.',
     order: 5,
   },
   {
-    question: 'What is your weather policy for mobile detailing?',
-    answer: 'Mobile appointments depend on weather and a safe place to work. If rain, snow or extreme temperatures make the service impractical, the appointment may need to move or be rescheduled. Bellevue drop-off is available for longer or weather-sensitive work.',
+    question: 'Do I need to be present while you detail my car?',
+    answer: 'You do not have to stay while I work. If you are there at the end, we look the vehicle over together. If you are not, I text you when it is done.',
     order: 6,
+  },
+  {
+    question: 'Can every stain or scratch be removed?',
+    answer: 'No. Stain results depend on the material, the substance, and how long it has been there. Paint correction can reduce many clear-coat defects. Scratches through the clear coat may only improve.',
+    order: 7,
   },
 ];
 

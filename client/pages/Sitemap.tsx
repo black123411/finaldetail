@@ -20,7 +20,7 @@ const STATIC_SECTIONS = [
       { name: 'Gallery', path: '/gallery' },
       { name: 'Blog', path: '/blog' },
       { name: 'FAQ', path: '/faq' },
-      { name: 'Membership', path: '/membership' },
+      { name: 'Maintenance Visits', path: '/membership' },
       { name: 'Gift Cards', path: '/gift-cards' },
       { name: 'Ceramic Coating', path: '/ceramic-coating' },
       { name: 'Mobile Detailing', path: '/mobile-detailing' },

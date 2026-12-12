@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
                 Information Usage
               </h2>
               <p className="text-zinc-600 font-medium">
-                Your data is used strictly for scheduling, service reminders, and follow-up communications related to your vehicle restoration. I do not sell or share your personal information with third-party marketing agencies.
+                Your data is used for scheduling, service reminders, and follow-up about your detail. I do not sell or share your personal information with third-party marketing agencies.
               </p>
             </section>
 
@@ -59,7 +59,7 @@ export default function PrivacyPolicy() {
                 Photos & Social Media
               </h2>
               <p className="text-zinc-600 font-medium">
-                I may take "before and after" photos of your vehicle for quality control and marketing purposes. Licenses plates are always blurred or cropped out of shared marketing materials unless explicit permission is granted by the vehicle owner.
+                I may take before-and-after photos of your vehicle for quality control and for showing the work. License plates are blurred or cropped in shared photos unless you say otherwise.
               </p>
             </section>
 

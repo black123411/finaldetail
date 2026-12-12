@@ -10,9 +10,9 @@ export default function Membership() {
     <div className="min-h-screen bg-zinc-50 py-16">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900">Maintenance Detailing</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900">Maintenance Visits</h1>
           <p className="text-lg text-zinc-600">
-            These visits are for vehicles I have already detailed, or vehicles that are still in good condition. A maintenance visit starts at $119. I confirm the price and whether you want it repeated before anything is scheduled again.
+            These visits are for vehicles I have already detailed. Nothing is billed automatically. Sedans start at $119, small SUVs at $139, trucks at $159, and XL vehicles at $179. Book the next visit when you want it.
           </p>
         </div>
 
@@ -24,27 +24,27 @@ export default function Membership() {
                 <Star className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-zinc-900">Standard</h2>
-                <p className="text-xs text-zinc-500 uppercase tracking-widest font-bold">Maintenance</p>
+                <h2 className="text-xl font-bold text-zinc-900">One visit</h2>
+                <p className="text-xs text-zinc-500 uppercase tracking-widest font-bold">When you want it</p>
               </div>
             </div>
             
-            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">For a daily driver that needs one solid upkeep visit each month.</p>
+            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">One maintenance visit for a vehicle that is already in good shape. Book the next one when you want it.</p>
             
             <div className="mb-8 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <div className="flex items-baseline gap-1">
                 <span className="text-3xl font-black text-zinc-900">$119</span>
-                <span className="text-zinc-500 text-sm font-medium">starting price</span>
+                <span className="text-zinc-500 text-sm font-medium">sedan</span>
               </div>
-              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Per visit, not a subscription</p>
+              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Per visit. SUV $139, truck $159, XL $179</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
               {[
-                "1 Maintenance Detail / mo",
-                "Repeat-service scheduling",
+                "One maintenance visit",
+                "Book the next visit when you want it",
                 "Add-ons discussed before work",
-                "Text-based appointment updates"
+                "Nothing is charged automatically"
               ].map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-zinc-700">
                   <CheckCircle2 className="h-4 w-4 text-zinc-900" />
@@ -54,41 +54,42 @@ export default function Membership() {
             </div>
 
             <Button className="w-full h-12 rounded-xl" asChild>
-              <a href={membershipTextLink('Standard monthly')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About Monthly</a>
+              <a href={membershipTextLink('a single maintenance visit')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About a Visit</a>
             </Button>
           </div>
 
           {/* Bi-Weekly Plan */}
           <div className="bg-zinc-900 text-white rounded-[2rem] p-8 shadow-2xl border border-zinc-800 flex flex-col relative scale-105 z-10">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-[10px] font-black tracking-[0.2em] uppercase">
-              Showroom Club
+              Every two weeks
             </div>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 bg-white text-zinc-950 rounded-2xl flex items-center justify-center">
                 <Crown className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-xl font-bold">Bi-Weekly</h2>
-                <p className="text-xs text-blue-400 uppercase tracking-widest font-bold">Bi-Weekly Care</p>
+                <h2 className="text-xl font-bold">Every two weeks</h2>
+                <p className="text-xs text-blue-400 uppercase tracking-widest font-bold">Same per-visit price</p>
               </div>
             </div>
             
-            <p className="text-sm text-zinc-400 mb-8 leading-relaxed">For vehicles that get used hard enough to need attention about every two weeks. I set the plan around the vehicle instead of pretending every car needs the exact same checklist.</p>
+            <p className="text-sm text-zinc-400 mb-8 leading-relaxed">Two maintenance visits a month, at the same per-visit prices. I confirm the dates before each visit. There is no club fee.</p>
             
             <div className="mb-8 p-4 bg-zinc-800/50 rounded-2xl border border-zinc-700">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-black text-white">Custom plan</span>
+                <span className="text-3xl font-black text-white">$119</span>
+                <span className="text-zinc-400 text-sm font-medium">per sedan visit</span>
               </div>
-              <p className="text-[10px] text-zinc-500 mt-1 uppercase font-bold tracking-tighter">Quoted before it repeats</p>
+              <p className="text-[10px] text-zinc-500 mt-1 uppercase font-bold tracking-tighter">Twice a month. Dates confirmed first</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
               {[
-                "2 Maintenance Details / mo (Bi-Weekly)",
-                "Repeat-service scheduling",
-                "A plan we agree on before enrollment",
-                "Add-ons discussed before work",
-                "Mobile or Bellevue drop-off, depending on the service and weather"
+                "Two maintenance visits a month",
+                "Same prices as a single visit",
+                "Dates confirmed before each visit",
+                "No club fee and nothing billed automatically",
+                "Mobile at 40°F and above, or Bellevue drop-off"
               ].map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-zinc-300">
                   <CheckCircle2 className="h-4 w-4 text-blue-600" />
@@ -98,7 +99,7 @@ export default function Membership() {
             </div>
 
             <Button className="w-full h-12 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 shadow-xl shadow-zinc-950/50" asChild>
-              <a href={membershipTextLink('Bi-Weekly Showroom Club')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About The Club</a>
+              <a href={membershipTextLink('visits every two weeks')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About Every Two Weeks</a>
             </Button>
           </div>
 
@@ -109,26 +110,27 @@ export default function Membership() {
                 <Shield className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-zinc-900">Protector</h2>
-                <p className="text-xs text-zinc-500 uppercase tracking-widest font-bold">Seasonal</p>
+                <h2 className="text-xl font-bold text-zinc-900">Seasonal</h2>
+                <p className="text-xs text-zinc-500 uppercase tracking-widest font-bold">About four times a year</p>
               </div>
             </div>
             
-            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">For vehicles that stay fairly clean but need a bigger cleanup and protection refresh a few times a year.</p>
+            <p className="text-sm text-zinc-600 mb-8 leading-relaxed">About four times a year. This is a full detail, not the $119 maintenance visit. Signature Full Detail starts at $279.</p>
             
             <div className="mb-8 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-black text-zinc-900">Custom plan</span>
+                <span className="text-3xl font-black text-zinc-900">$279</span>
+                <span className="text-zinc-500 text-sm font-medium">full detail, sedan</span>
               </div>
-              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Quoted before it repeats</p>
+              <p className="text-[10px] text-zinc-400 mt-1 uppercase font-bold tracking-tighter">Quoted before the first visit</p>
             </div>
 
             <div className="space-y-4 mb-8 flex-grow">
               {[
-                "1 Full Detail Refresh / Quarter",
-                "Seasonal Sealant Refresh",
-                "A plan we agree on before enrollment",
-                "Protection refresh when needed"
+                "About four full details a year",
+                "Signature Full Detail starts at $279",
+                "Not the $119 maintenance visit",
+                "I quote the vehicle before the first visit"
               ].map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm text-zinc-700">
                   <CheckCircle2 className="h-4 w-4 text-zinc-900" />
@@ -138,7 +140,7 @@ export default function Membership() {
             </div>
 
             <Button className="w-full h-12 rounded-xl" asChild>
-              <a href={membershipTextLink('Seasonal Protector')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About Seasonal</a>
+              <a href={membershipTextLink('a seasonal full detail')}><MessageSquare className="mr-2 h-4 w-4" /> Ask About Seasonal</a>
             </Button>
           </div>
         </div>
@@ -150,10 +152,10 @@ export default function Membership() {
             <h3 className="text-xl font-bold text-zinc-900">Before starting a maintenance plan</h3>
           </div>
           <p className="text-zinc-600 mb-4">
-            Maintenance only works when the vehicle starts clean. If it needs a full detail first, I will tell you before putting it on a plan.
+            Maintenance pricing is for a vehicle I have already detailed. If it needs a full detail first, I will say so before scheduling a maintenance visit.
           </p>
           <p className="text-zinc-600">
-            Nothing here is billed automatically. Before a visit repeats, I go over the price, the schedule, what is included, and how to stop.
+            Nothing is billed automatically. Before a visit repeats, I confirm the price, the date, and what is included.
           </p>
         </div>
         {/* SEO Content Block */}
@@ -163,7 +165,7 @@ export default function Membership() {
             A little upkeep keeps salt, spills, pet hair, road film, and everyday mess from turning into another restoration job.
           </p>
           <p className="text-zinc-600 leading-relaxed">
-            Monthly or bi-weekly visits are for staying ahead of the mess. What I do each visit depends on the plan we agreed on and what the vehicle actually needs that day.
+            One visit, or a visit every two weeks, keeps salt, spills, and road film from turning into another restoration. What I do each visit depends on the vehicle that day.
           </p>
         </div>
       </div>

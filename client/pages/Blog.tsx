@@ -31,7 +31,7 @@ export default function Blog() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'Maintenance', 'Detailing Tips', 'Ceramic Coating', 'Industry News', 'Paint Correction', 'New Car Tips', 'Tips & Guides'];
+  const categories = ['All', ...Array.from(new Set(posts.map((post) => post.category).filter(Boolean))).sort()];
 
   useEffect(() => {
     async function fetchPosts() {
@@ -69,10 +69,10 @@ export default function Blog() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-5xl md:text-7xl font-black text-zinc-900 tracking-tighter italic mb-6">
-              The Detailer's <span className="text-emerald-500">Journal</span>
+              Detailing <span className="text-emerald-500">guides</span>
             </h1>
             <p className="text-xl text-zinc-600 max-w-2xl leading-relaxed font-medium">
-              Pro tips, maintenance guides, and inside looks at the world of showroom-quality detailing.
+              Notes on interiors, paint, coatings, and Nebraska weather from Bryan's Showroom Quality Mobile Detailing.
             </p>
           </motion.div>
         </div>
