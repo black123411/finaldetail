@@ -22,7 +22,7 @@ Mobile service is valuable when the vehicle is at a suitable location and the re
 - The site has enough legal, level, and safe working space
 - Weather is appropriate for the products and process
 - Keys and the vehicle can remain accessible
-- Any required water or power arrangement has been discussed
+- The location has a standard electrical outlet and an outdoor water spigot or hose for the mobile appointment
 
 Convenience is the major benefit. The customer does not need to drive elsewhere, arrange a ride, or wait in a lobby. For many routine interior and exterior services, that can make professional care much easier to schedule.
 
@@ -36,7 +36,7 @@ Before booking, consider:
 - Is there safe clearance around doors and panels?
 - Does the property allow commercial work or vehicle washing?
 - Will sprinklers, landscaping crews, traffic, or construction interfere?
-- Are water and electrical arrangements clear if the service needs them?
+- Is there a standard electrical outlet and an outdoor water spigot or hose available?
 - Can the vehicle stay in place for the full appointment?
 
 Apartment garages, street parking, busy office lots, and parking structures can have restrictions. Share the location honestly so a different setup can be recommended before appointment day.
@@ -97,7 +97,7 @@ Do not assume mobile service makes a severe job cheaper. A neglected interior st
 - Check property or workplace rules
 - Remove valuables and loose personal items
 - Keep keys available for the appointment
-- Explain water and power access if discussed
+- Confirm that a standard electrical outlet and an outdoor water spigot or hose are available
 - Leave enough clear space around the vehicle
 - Point out known damage, leaks, stains, or sensitive areas
 - Have a backup plan if weather changes
@@ -117,7 +117,7 @@ Do not assume mobile service makes a severe job cheaper. A neglected interior st
 2. Does the vehicle need extraction, polishing, coating, or extended drying?
 3. Is the location legal and safe for the work?
 4. What happens if weather changes?
-5. Are water or electrical connections needed?
+5. Is there a standard electrical outlet and an outdoor water spigot or hose at the location?
 6. How long should the vehicle remain available?
 7. Could the estimate change after inspection?
 

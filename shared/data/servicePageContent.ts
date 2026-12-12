@@ -113,7 +113,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Can this be done mobile?",
-        answer: "Many interior details can be done mobile around Bellevue, Omaha, Papillion, La Vista, and nearby areas when weather, power, space, and vehicle condition allow it."
+        answer: "Many interior details can be done mobile around Bellevue, Omaha, Papillion, La Vista, and nearby areas when weather, space, and vehicle condition allow it and the location has a standard electrical outlet and water access."
       }
     ],
     internalServiceIds: ["maintenance-interior", "interior-reset", "odor-elimination", "full-detail-package"]
@@ -537,7 +537,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Can this be mobile?",
-        answer: "Often yes, depending on weather, space, water or power needs, and vehicle condition."
+        answer: "Often yes, depending on weather, space, vehicle condition, and whether the location has a standard electrical outlet and an outdoor water spigot or hose."
       }
     ],
     internalServiceIds: ["showroom-package", "maintenance-detail", "paint-enhancement-polish", "interior-reset"]
@@ -667,7 +667,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     ],
     processTitle: "RV and boat exterior process",
     process: [
-      "Confirm size, access, water availability, height, surface condition, and safety requirements.",
+      "Confirm size, access, water and power access, height, surface condition, and safety requirements.",
       "Wash accessible exterior surfaces, wheels, arches, roof areas where safe, and bug-heavy zones.",
       "Address road film, water spots, grime, and surface contamination according to condition.",
       "Apply wax or sealant protection and review any oxidation concerns for future restoration."
@@ -692,7 +692,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Do I need to provide water or power?",
-        answer: "I will confirm access, water, power, and workspace before booking a large vehicle."
+        answer: "Yes. Like every mobile appointment, RV and boat work needs access to a standard electrical outlet and an outdoor water spigot or hose at the service location. If water and power are not available there, the Bellevue drop-off location at 1907 Arlington Cir, Bellevue, NE 68123 may be an option."
       },
       {
         question: "Should I send photos?",
@@ -749,7 +749,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
       },
       {
         question: "Can you work on boats and RVs mobile?",
-        answer: "Often yes, but safe access, water, power, space, and weather must be confirmed first."
+        answer: "Often yes, as long as there is safe access and space, suitable weather, and access to a standard electrical outlet and an outdoor water spigot or hose at the location."
       }
     ],
     internalServiceIds: ["rv-boat-wash-wax", "paint-enhancement-polish", "system-x-pro-plus", "exterior-enhancement"]
@@ -786,7 +786,7 @@ export const SERVICE_PAGE_CONTENT: Record<string, ServicePageContent> = {
     faq: [
       {
         question: "Can you clean farm equipment on site?",
-        answer: "Often yes, depending on location, access, water, power, weather, and the type of equipment."
+        answer: "Often yes, depending on location, access, weather, the type of equipment, and whether there is access to a standard electrical outlet and an outdoor water spigot or hose."
       },
       {
         question: "Does this include engine degreasing?",
