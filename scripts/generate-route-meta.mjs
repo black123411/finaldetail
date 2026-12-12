@@ -100,7 +100,7 @@ function staticHeading(path, title) {
     '/gallery': 'Auto Detailing Before & After Gallery',
     '/ceramic-coating': 'System X Ceramic Coating in Bellevue & Omaha',
     '/mobile-detailing': 'Mobile Car Detailing in Omaha & Bellevue',
-    '/membership': 'Car Care Membership Plans',
+    '/membership': 'Returning Client Maintenance',
     '/gift-cards': 'Auto Detailing Gift Cards',
     '/faq': 'Auto Detailing Frequently Asked Questions',
     '/quote': 'Tell Me About Your Vehicle',
