@@ -29,7 +29,7 @@ export default function TermsOfService() {
                 1. Service Agreement
               </h2>
               <p className="text-zinc-600 font-medium">
-                By booking a service with Bryan's Showroom Quality Detailing, you agree to my standard operating procedures. Please ensure all personal belongings are removed from the vehicle prior to your appointment time.
+                By booking a service with Bryan's Showroom Quality Mobile Detailing, you agree to my standard operating procedures. Please ensure all personal belongings are removed from the vehicle prior to your appointment time.
               </p>
             </section>
 
@@ -49,7 +49,7 @@ export default function TermsOfService() {
                 3. Liability & Inspection
               </h2>
               <p className="text-zinc-600 font-medium">
-                I perform a pre-service inspection of each vehicle. Any pre-existing damage (mechanical or cosmetic) will be documented. Bryan's Showroom Quality Detailing is not responsible for damage resulting from pre-existing conditions, such as oxidized clear coat failure, loose trim pieces, or electrical issues unrelated to the detailing process.
+                I perform a pre-service inspection of each vehicle. Any pre-existing damage (mechanical or cosmetic) will be documented. Bryan's Showroom Quality Mobile Detailing is not responsible for damage resulting from pre-existing conditions, such as oxidized clear coat failure, loose trim pieces, or electrical issues unrelated to the detailing process.
               </p>
             </section>
 

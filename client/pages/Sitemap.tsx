@@ -56,7 +56,7 @@ export default function Sitemap() {
           </div>
           <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-900 italic">Sitemap</h1>
           <p className="text-lg text-zinc-500 font-medium">
-            Every page on Bryan's Showroom Quality Detailing — Bellevue & Omaha, NE.
+            Every page on Bryan's Showroom Quality Mobile Detailing — Bellevue & Omaha, NE.
           </p>
         </div>
 

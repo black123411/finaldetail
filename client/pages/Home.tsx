@@ -113,7 +113,7 @@ export default function Home() {
 
       <section className="py-16 lg:py-24">
         <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-          <img src="/bryan-professional-headshot.webp" alt="Bryan, owner of Bryan's Showroom Quality Detailing in Bellevue Nebraska" className="aspect-[4/3] w-full object-cover object-[center_22%]" />
+          <img src="/bryan-professional-headshot.webp" alt="Bryan, owner of Bryan's Showroom Quality Mobile Detailing in Bellevue Nebraska" className="aspect-[4/3] w-full object-cover object-[center_22%]" />
           <div>
             <h2 className="text-4xl font-black tracking-tight sm:text-5xl">The person you contact does the work</h2>
             <p className="mt-6 text-lg leading-8 text-slate-600">I handle the job from the first message to the final walk-around. I started the business in 2017, and I still do the detailing myself, including the paint work, interior work, and final inspection.</p>

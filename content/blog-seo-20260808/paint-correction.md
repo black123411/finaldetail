@@ -137,4 +137,4 @@ No. Wet sanding is a more aggressive and specialized process used only for suita
 
 That depends mainly on washing, drying, storage, and environmental contact. Protection helps maintenance, but no wax or coating prevents scratches from poor wash methods.
 
-Bryan’s Showroom Quality Detailing provides paint evaluation and correction for Bellevue, Omaha, Papillion, La Vista, and Council Bluffs. If you are unsure which level fits the defects, [request a paint-correction quote](/quote) and send clear photos in direct sun or bright garage lighting.
+Bryan’s Showroom Quality Mobile Detailing provides paint evaluation and correction for Bellevue, Omaha, Papillion, La Vista, and Council Bluffs. If you are unsure which level fits the defects, [request a paint-correction quote](/quote) and send clear photos in direct sun or bright garage lighting.

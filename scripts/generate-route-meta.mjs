@@ -230,7 +230,7 @@ function buildStaticRoutes(blogRoutes = []) {
     } else if (path === '/about') {
       details = [
         '<h2>Owner-operated since 2017</h2>',
-        '<p>I’m Bryan, the owner and detailer behind Bryan’s Showroom Quality Detailing. Before starting the business, I worked in a collision center doing detailing, vehicle preparation, and paint prep. That experience taught me how differently paint, trim, fabric, and other surfaces need to be handled.</p>',
+        '<p>I’m Bryan, the owner and detailer behind Bryan’s Showroom Quality Mobile Detailing. Before starting the business, I worked in a collision center doing detailing, vehicle preparation, and paint prep. That experience taught me how differently paint, trim, fabric, and other surfaces need to be handled.</p>',
         '<h2>Why I started the business</h2>',
         '<p>After my mother passed away, I took guardianship of my two younger siblings. I needed a way to support my family, so in 2017 I turned the detailing work I already knew and cared about into my own business.</p>',
         '<h2>How I approach the work</h2>',
@@ -293,7 +293,7 @@ function buildStaticRoutes(blogRoutes = []) {
     routes.set(path, {
       path,
       canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : path,
-      title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
+      title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
       description: category.seo?.description || category.description,
       imagePath: category.image || DEFAULT_IMAGE,
       fallback: fallbackMarkup({
@@ -464,7 +464,7 @@ function routeSchema(route) {
     provider: {
       '@type': ['LocalBusiness', 'AutomotiveBusiness'],
       '@id': `${SITE_ORIGIN}/#business`,
-      name: "Bryan's Showroom Quality Detailing",
+      name: "Bryan's Showroom Quality Mobile Detailing",
     },
     areaServed: {
       '@type': 'City',
@@ -544,7 +544,7 @@ function renderNotFoundHtml(template) {
     ],
   });
   let html = template
-    .replace(/<title>[^<]*<\/title>/i, `<title>Page Not Found | Bryan's Showroom Quality Detailing</title>`)
+    .replace(/<title>[^<]*<\/title>/i, `<title>Page Not Found | Bryan's Showroom Quality Mobile Detailing</title>`)
     .replace(/<meta(?=[^>]*data-rh="true")(?=[^>]*name="description")[^>]*>/i, '<meta data-rh="true" name="description" content="The requested page could not be found." />')
     .replace(/<link(?=[^>]*data-rh="true")(?=[^>]*rel="canonical")[^>]*>\s*/i, '')
     .replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);

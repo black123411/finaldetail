@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
+import { BUSINESS } from '@/shared/data/seo';
 
 export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-400 py-14 border-t border-slate-800 pb-28 md:pb-14">
       <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10">
         <div className="space-y-4 min-w-0">
-          <h3 className="text-lg font-black text-white">Bryan's Showroom Quality Detailing</h3>
+          <h3 className="text-lg font-black leading-tight text-white">{BUSINESS.name}</h3>
           <p className="text-sm leading-relaxed">
             Owner-operated auto detailing based in Bellevue, Nebraska. I handle interior detailing, full details, paint correction, ceramic coatings, and select mobile appointments throughout the Omaha metro.
           </p>
@@ -103,7 +104,7 @@ export default function Footer() {
           <Link to="/sitemap" className="hover:text-zinc-100 transition-colors">Sitemap</Link>
         </div>
         
-        <p>&copy; {new Date().getFullYear()} Bryan's Showroom Quality Detailing. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
         
       </div>
     </footer>

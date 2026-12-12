@@ -2,7 +2,7 @@ export const SITE_ORIGIN = 'https://bryansdetailingomaha.com';
 export const DEFAULT_SOCIAL_IMAGE = '/20211009_025807-COLLAGE.jpg';
 
 export const BUSINESS = {
-  name: "Bryan's Showroom Quality Detailing",
+  name: "Bryan's Showroom Quality Mobile Detailing",
   url: SITE_ORIGIN,
   telephone: '+1-712-305-6313',
   email: 'bryansmobiledetailing@gmail.com',
@@ -50,7 +50,7 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
   },
   '/about': {
     title: "About Bryan's Detailing | Bellevue, NE Detailer",
-    description: "Meet Bryan, the owner and detailer behind Bryan's Showroom Quality Detailing in Bellevue, NE, with owner-operated service and paint-prep experience.",
+    description: "Meet Bryan, the owner and detailer behind Bryan's Showroom Quality Mobile Detailing in Bellevue, NE, with owner-operated service and paint-prep experience.",
   },
   '/book': {
     title: "Book Car Detailing Bellevue & Omaha, NE | Bryan's",
@@ -96,62 +96,62 @@ export const STATIC_PAGE_SEO: Record<string, SeoRoute> = {
     description: 'Practical Bellevue and Omaha car detailing guides covering interior care, paint correction, ceramic coating, Nebraska weather and vehicle maintenance.',
   },
   '/review': {
-    title: "Leave a Review | Bryan's Showroom Quality Detailing",
+    title: "Leave a Review | Bryan's Showroom Quality Mobile Detailing",
     description: 'Share your experience after an auto detailing, paint correction, or ceramic coating appointment with Bryan.',
     robots: 'noindex,follow',
   },
   '/sitemap': {
-    title: "Website Sitemap | Bryan's Showroom Quality Detailing",
+    title: "Website Sitemap | Bryan's Showroom Quality Mobile Detailing",
     description: 'Browse detailing services, service areas, pricing, booking information, the before-and-after gallery, and customer resources.',
   },
   '/terms': {
-    title: "Terms of Service | Bryan's Showroom Quality Detailing",
+    title: "Terms of Service | Bryan's Showroom Quality Mobile Detailing",
     description: "Read policies for estimates, vehicle condition, appointments, payments, cancellations, weather, and use of Bryan's detailing website.",
   },
   '/privacy': {
-    title: "Privacy Policy | Bryan's Showroom Quality Detailing",
+    title: "Privacy Policy | Bryan's Showroom Quality Mobile Detailing",
     description: "Learn how website, quote, booking, and customer information is collected, used, protected, and retained.",
   },
   '/login': {
-    title: "Admin Login | Bryan's Showroom Quality Detailing",
+    title: "Admin Login | Bryan's Showroom Quality Mobile Detailing",
     description: 'Private staff login.',
     robots: 'noindex,nofollow',
   },
   '/admin': {
-    title: "Admin | Bryan's Showroom Quality Detailing",
+    title: "Admin | Bryan's Showroom Quality Mobile Detailing",
     description: 'Private staff administration area.',
     robots: 'noindex,nofollow',
   },
   '/admin/services': {
-    title: "Service Admin | Bryan's Showroom Quality Detailing",
+    title: "Service Admin | Bryan's Showroom Quality Mobile Detailing",
     description: 'Private service administration area.',
     robots: 'noindex,nofollow',
   },
   '/admin/blog': {
-    title: "Blog Admin | Bryan's Showroom Quality Detailing",
+    title: "Blog Admin | Bryan's Showroom Quality Mobile Detailing",
     description: 'Private blog administration area.',
     robots: 'noindex,nofollow',
   },
   '/admin/faq': {
-    title: "FAQ Admin | Bryan's Showroom Quality Detailing",
+    title: "FAQ Admin | Bryan's Showroom Quality Mobile Detailing",
     description: 'Private FAQ administration area.',
     robots: 'noindex,nofollow',
   },
 };
 
 export const NOT_FOUND_SEO: SeoRoute = {
-  title: "Page Not Found | Bryan's Showroom Quality Detailing",
+  title: "Page Not Found | Bryan's Showroom Quality Mobile Detailing",
   description: "The requested page could not be found. Browse Bryan's detailing services or return to the homepage.",
   robots: 'noindex,follow',
 };
 
 const BLOG_SEO_TITLES: Record<string, string> = {
   'car-detailing-cost-omaha-2026': "Car Detailing Cost in Omaha (2026) | Bryan's",
-  'ceramic-coating-cost-omaha': "Ceramic Coating Cost in Omaha NE | Bryan's Showroom Quality Detailing",
-  'paint-correction-vs-ceramic-coating': "Paint Correction vs Ceramic Coating | Bryan's Showroom Quality Detailing",
-  'best-car-detailing-bellevue-ne': "Choosing a Bellevue Auto Detailer | Bryan's Showroom Quality Detailing",
-  'pre-sale-detail-omaha': "Detailing a Car Before Selling in Omaha | Bryan's Showroom Quality Detailing",
-  'how-to-protect-new-car-paint': "How to Protect New Car Paint in Nebraska | Bryan's Showroom Quality Detailing",
+  'ceramic-coating-cost-omaha': "Coating Cost | Bryan's Showroom Quality Mobile Detailing",
+  'paint-correction-vs-ceramic-coating': "Paint vs Coating | Bryan's Showroom Quality Mobile Detailing",
+  'best-car-detailing-bellevue-ne': "Bellevue Guide | Bryan's Showroom Quality Mobile Detailing",
+  'pre-sale-detail-omaha': "Pre-Sale Detail | Bryan's Showroom Quality Mobile Detailing",
+  'how-to-protect-new-car-paint': "New Car Paint | Bryan's Showroom Quality Mobile Detailing",
 };
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
@@ -166,7 +166,7 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
 export function getBlogSeoTitle(slug: string, articleTitle: string) {
   const curatedTitle = BLOG_SEO_TITLES[slug];
   if (curatedTitle) return curatedTitle;
-  const suffix = " | Bryan's Showroom Quality Detailing";
+  const suffix = " | Bryan's Showroom Quality Mobile Detailing";
   const availableLength = 60 - suffix.length;
   if (articleTitle.length <= availableLength) return `${articleTitle}${suffix}`;
   const shortened = articleTitle.slice(0, availableLength - 1).replace(/\s+\S*$/, '').trim();

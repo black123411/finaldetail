@@ -78,7 +78,7 @@ const normalizePagePath = (pathName: string) => {
 const businessSchema = () => ({
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "AutomotiveBusiness"],
-  "name": "Bryan's Showroom Quality Detailing",
+  "name": "Bryan's Showroom Quality Mobile Detailing",
   "image": SOCIAL_IMAGE,
   "@id": `${APP_URL}/#business`,
   "url": `${APP_URL}/`,
@@ -186,7 +186,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
     const category = CATEGORIES.find(item => item.slug === categoryMatch[1]);
     if (category) {
       return {
-        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
+        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
         description: category.seo?.description || category.description,
         canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : `/services/category/${category.slug}`,
         schema: businessSchema()
@@ -228,7 +228,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
             },
             "publisher": {
               "@type": "Organization",
-              "name": "Bryan's Showroom Quality Detailing",
+              "name": "Bryan's Showroom Quality Mobile Detailing",
               "url": APP_URL
             },
             "mainEntityOfPage": `${APP_URL}/blog/${post.slug}`
@@ -250,7 +250,7 @@ const getRouteSeo = async (requestPath: string): Promise<RouteSeo> => {
   }
 
   return {
-    title: "Page Not Found | Bryan's Showroom Quality Detailing",
+    title: "Page Not Found | Bryan's Showroom Quality Mobile Detailing",
     description: "The requested page could not be found. Browse Bryan's auto detailing services or return to the homepage.",
     canonicalPath: pathName,
     schema: businessSchema(),
@@ -1078,12 +1078,12 @@ ${allUrls.map(path => {
       await transporter.sendMail({
         from: `Bryan's Detailing <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: `How did I do? — Bryan's Showroom Quality Detailing`,
+        subject: `How did I do? — Bryan's Showroom Quality Mobile Detailing`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; background: #0a0a0a; color: #fff; border-radius: 16px; overflow: hidden;">
             <div style="background: #18c972; padding: 32px 40px;">
               <h1 style="margin: 0; font-size: 28px; font-weight: 900; color: #000; letter-spacing: -0.04em;">How did I do?</h1>
-              <p style="margin: 8px 0 0; color: #000; opacity: 0.7; font-weight: 600;">Bryan's Showroom Quality Detailing</p>
+              <p style="margin: 8px 0 0; color: #000; opacity: 0.7; font-weight: 600;">Bryan's Showroom Quality Mobile Detailing</p>
             </div>
             <div style="padding: 40px;">
               <p style="font-size: 16px; color: #e4e4e7; margin: 0 0 16px; line-height: 1.6;">
@@ -1101,7 +1101,7 @@ ${allUrls.map(path => {
               </p>
               <hr style="border: none; border-top: 1px solid #27272a; margin: 32px 0;" />
               <p style="font-size: 11px; color: #52525b; margin: 0;">
-                Bryan's Showroom Quality Detailing · 1907 Arlington Cir, Bellevue NE 68123 · (712) 305-6313
+                Bryan's Showroom Quality Mobile Detailing · 1907 Arlington Cir, Bellevue NE 68123 · (712) 305-6313
               </p>
             </div>
           </div>
@@ -1130,7 +1130,7 @@ ${allUrls.map(path => {
       await transporter.sendMail({
         from: `Bryan's Detailing <${process.env.EMAIL_USER}>`,
         to: email,
-        subject: `Still thinking about your detail? — Bryan's Showroom Quality Detailing`,
+        subject: `Still thinking about your detail? — Bryan's Showroom Quality Mobile Detailing`,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; background: #0a0a0a; color: #fff; border-radius: 16px; overflow: hidden;">
             <div style="background: #111; padding: 32px 40px; border-bottom: 1px solid #1a1a1a;">
@@ -1153,7 +1153,7 @@ ${allUrls.map(path => {
               </p>
               <hr style="border: none; border-top: 1px solid #27272a; margin: 32px 0;" />
               <p style="font-size: 11px; color: #52525b; margin: 0;">
-                Bryan's Showroom Quality Detailing · Bellevue, NE · <a href="https://bryansdetailingomaha.com/unsubscribe" style="color: #52525b;">Unsubscribe</a>
+                Bryan's Showroom Quality Mobile Detailing · Bellevue, NE · <a href="https://bryansdetailingomaha.com/unsubscribe" style="color: #52525b;">Unsubscribe</a>
               </p>
             </div>
           </div>
@@ -1613,7 +1613,7 @@ ${allUrls.map(path => {
       if (placeId) {
          placeId = placeId.trim();
       } else {
-         placeId = 'ChIJVVU5ibSJk4cRCK2ex-dRYIg'; // Fallback to Bryan's Showroom Quality Detailing
+         placeId = 'ChIJVVU5ibSJk4cRCK2ex-dRYIg'; // Fallback to Bryan's Showroom Quality Mobile Detailing
       }
 
       if (!apiKey || !placeId || placeId === 'undefined' || apiKey === 'undefined' || placeId === 'null' || apiKey === 'null') {

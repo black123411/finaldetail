@@ -160,4 +160,4 @@ It can make washing easier and reduce how often protection is reapplied, but the
 
 Inspect first. A new car may need only careful washing and protection, or it may have transport contamination and dealership wash marks. Do not assume it needs aggressive polishing.
 
-Bryan’s Showroom Quality Detailing provides mobile and Bellevue drop-off options across the Omaha metro. If you know the service you need, [view current availability](/book). If condition, stains, pet hair, paint defects, or protection needs are unclear, [send photos for a recommendation](/quote).
+Bryan’s Showroom Quality Mobile Detailing provides mobile and Bellevue drop-off options across the Omaha metro. If you know the service you need, [view current availability](/book). If condition, stains, pet hair, paint defects, or protection needs are unclear, [send photos for a recommendation](/quote).

@@ -88,7 +88,7 @@ function SEO() {
     const category = CATEGORIES.find(c => c.slug === slug);
     if (category) {
       pageSeo = {
-        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Detailing`,
+        title: category.seo?.title || `${category.name} | Bryan's Showroom Quality Mobile Detailing`,
         description: category.seo?.description || category.description,
         canonicalPath: category.slug === 'ceramic-coating' ? '/ceramic-coating' : `/services/category/${category.slug}`,
         imagePath: category.image,

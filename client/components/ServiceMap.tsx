@@ -15,7 +15,7 @@ export default function ServiceMap() {
           </div>
           
           <p className="text-zinc-400 text-sm mb-8 leading-relaxed">
-            Bryan's Showroom Quality Detailing is based in Bellevue and serves the Omaha metro with mobile appointments plus Bellevue drop-off and pickup options.
+            Bryan's Showroom Quality Mobile Detailing is based in Bellevue and serves the Omaha metro with mobile appointments plus Bellevue drop-off and pickup options.
           </p>
 
           <div className="space-y-6">

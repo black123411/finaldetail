@@ -1,6 +1,6 @@
 Mobile detailing and drop-off detailing can both produce excellent results. The better option depends on the service, vehicle condition, weather, available workspace, water and power access, drying needs, and how much convenience matters to the customer.
 
-Bryan’s Showroom Quality Detailing offers mobile service across the Omaha metro and a Bellevue drop-off option. This guide explains how to choose between them without assuming that one format is always better.
+Bryan’s Showroom Quality Mobile Detailing offers mobile service across the Omaha metro and a Bellevue drop-off option. This guide explains how to choose between them without assuming that one format is always better.
 
 ## The quick comparison
 

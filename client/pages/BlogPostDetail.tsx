@@ -168,7 +168,7 @@ export default function BlogPostDetail() {
             },
             "publisher": {
               "@type": "Organization",
-              "name": "Bryan's Showroom Quality Detailing",
+              "name": "Bryan's Showroom Quality Mobile Detailing",
               "logo": {
                 "@type": "ImageObject",
                 "url": "https://bryansdetailingomaha.com/20211009_025807-COLLAGE.jpg"

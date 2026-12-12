@@ -105,7 +105,7 @@ export default function ServiceDetail() {
     url: `https://bryansdetailingomaha.com/services/${service.id}`,
     provider: {
       '@type': 'AutomotiveBusiness',
-      name: "Bryan's Showroom Quality Detailing",
+      name: "Bryan's Showroom Quality Mobile Detailing",
       telephone: '+17123056313',
       address: { '@type': 'PostalAddress', addressLocality: 'Bellevue', addressRegion: 'NE' },
     },
