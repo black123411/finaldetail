@@ -29,7 +29,7 @@ The tradeoff is maintenance. Heat, detergents, weather, and frequent washing gra
 
 A professional ceramic coating bonds to properly prepared paint. Its main advantages are longer-lasting water behavior, added gloss, resistance to environmental contamination, and easier routine cleaning.
 
-On a daily-driven vehicle, easier washing is often the most noticeable benefit. Dirt still lands on the paint, but it is less likely to cling as stubbornly to a well-maintained coated surface. Explore Bryan’s current [ceramic-coating and paint-protection options](/services/category/ceramic-coating) for preparation and package details.
+On a daily-driven vehicle, easier washing is often the most noticeable benefit. Dirt still lands on the paint, but it is less likely to cling as stubbornly to a well-maintained coated surface. Explore Bryan’s current [ceramic-coating and paint-protection options](/ceramic-coating) for preparation and package details.
 
 ## What ceramic coating does not do
 

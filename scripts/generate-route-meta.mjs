@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
@@ -16,6 +17,20 @@ const DIST_DIR = join(process.cwd(), 'dist');
 const BLOG_API_URL = 'https://bryans-detailing-api.bryansmobiledetailing.workers.dev/api/blog/posts';
 const BLOG_FALLBACK_MANIFEST = join(process.cwd(), 'content', 'blog-seo-20260808', 'manifest.json');
 const DEFAULT_IMAGE = '/20211009_025807-COLLAGE.jpg';
+const HOME_HERO_PRELOAD = '<link rel="preload" as="image" href="/hero-detailing-optimized.webp" type="image/webp" fetchpriority="high" />';
+
+const isoDate = (value) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : null);
+
+// Date of the last commit that touched site content; falls back to today when git is unavailable.
+function siteLastmod() {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'client', 'shared', 'public', 'scripts', 'index.html'], { encoding: 'utf8' }).trim();
+    if (isoDate(date)) return date;
+  } catch {
+    // not a git checkout
+  }
+  return new Date().toISOString().slice(0, 10);
+}
 
 const EXTRA_FALLBACK_BLOG_POSTS = [
   {
@@ -357,12 +372,12 @@ function buildStaticRoutes(blogRoutes = []) {
     const processDetails = [
       'Choose the service that matches the vehicle condition and desired result.',
       'Confirm an available appointment online or request help choosing a package.',
-      'Prepare the vehicle and work area when mobile service is selected.',
+      'Drop off at 1907 Arlington Cir in Bellevue, or choose mobile service at 40°F and above with a water spigot and standard electrical outlet.',
       'Review the completed work and maintenance recommendations.',
     ];
 
     const faqQuestions = [
-      `Do you offer mobile car detailing in ${city.name}?`,
+      `Should I choose Bellevue drop-off or mobile detailing in ${city.name}?`,
       `What detailing service should I choose in ${city.name}?`,
       `Can I get paint correction or ceramic coating near ${city.name}?`,
     ];
@@ -404,6 +419,7 @@ function mapBlogRoutes(posts) {
         const path = `/blog/${post.slug}`;
         return {
           path,
+          lastmod: isoDate(post.updatedAt) || isoDate(post.createdAt),
           title: getBlogSeoTitle(post.slug, title),
           description: getBlogSeoDescription(post.slug, excerpt),
           imagePath: typeof post.featuredImage === 'string' && post.featuredImage ? post.featuredImage : DEFAULT_IMAGE,
@@ -519,6 +535,11 @@ function renderRouteHtml(template, route) {
       : html.replace('</head>', `    ${robotsTag}\n  </head>`);
   }
 
+  // Only the homepage renders the hero image above the fold; other routes must not preload it.
+  if (route.path === '/') {
+    html = html.replace('</head>', `    ${HOME_HERO_PRELOAD}\n  </head>`);
+  }
+
   const schema = routeSchema(route);
   if (schema) {
     html = html.replace(
@@ -558,15 +579,23 @@ const sitemapPath = join(DIST_DIR, 'sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
 const blogRoutes = await loadBlogRoutes();
 
+const defaultLastmod = siteLastmod();
+const blogLastmods = new Map(blogRoutes.map((route) => [routeUrl(route.path), route.lastmod || defaultLastmod]));
+
 const blogEntries = blogRoutes
   .filter((route) => !sitemap.includes(`<loc>${routeUrl(route.path)}</loc>`))
-  .map((route) => `  <url><loc>${routeUrl(route.path)}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
+  .map((route) => `  <url><loc>${routeUrl(route.path)}</loc><lastmod>${route.lastmod || defaultLastmod}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
   .join('\n');
 
 if (blogEntries) {
   sitemap = sitemap.replace('</urlset>', `${blogEntries}\n</urlset>`);
-  await writeFile(sitemapPath, sitemap, 'utf8');
 }
+
+// Every <url> gets a <lastmod>: blog posts use their own updated date, everything else the last site-content commit.
+sitemap = sitemap.replace(/<url><loc>([^<]+)<\/loc>(?!<lastmod>)/g, (_match, loc) => (
+  `<url><loc>${loc}</loc><lastmod>${blogLastmods.get(loc) || defaultLastmod}</lastmod>`
+));
+await writeFile(sitemapPath, sitemap, 'utf8');
 
 const routes = buildStaticRoutes(blogRoutes);
 for (const route of blogRoutes) routes.set(route.path, route);

@@ -81,7 +81,7 @@ That is why condition photos and an inspection are more reliable than a one-pric
 
 Correction and coating solve different problems. Correction improves the paint that already exists. Coating helps protect the corrected finish and makes routine cleaning easier.
 
-A coating is not mandatory after correction, but some type of protection should be applied. The choice depends on budget, maintenance habits, storage, and how long the owner plans to keep the vehicle. A wax or sealant can fit a seasonal or lower-cost plan. A [ceramic-coating package](/services/category/ceramic-coating) may fit an owner who wants longer-lasting protection and is prepared to wash it properly.
+A coating is not mandatory after correction, but some type of protection should be applied. The choice depends on budget, maintenance habits, storage, and how long the owner plans to keep the vehicle. A wax or sealant can fit a seasonal or lower-cost plan. A [ceramic-coating package](/ceramic-coating) may fit an owner who wants longer-lasting protection and is prepared to wash it properly.
 
 ## What paint correction cannot fix
 

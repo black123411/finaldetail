@@ -81,7 +81,7 @@ That is why condition photos and an inspection are more reliable than a one-pric
 
 Correction and coating solve different problems. Correction improves the paint that already exists. Coating helps protect the corrected finish and makes routine cleaning easier.
 
-A coating is not mandatory after correction, but some type of protection should be applied. The choice depends on budget, maintenance habits, storage, and how long the owner plans to keep the vehicle. A wax or sealant can fit a seasonal or lower-cost plan. A [ceramic-coating package](/services/category/ceramic-coating) may fit an owner who wants longer-lasting protection and is prepared to wash it properly.
+A coating is not mandatory after correction, but some type of protection should be applied. The choice depends on budget, maintenance habits, storage, and how long the owner plans to keep the vehicle. A wax or sealant can fit a seasonal or lower-cost plan. A [ceramic-coating package](/ceramic-coating) may fit an owner who wants longer-lasting protection and is prepared to wash it properly.
 
 ## What paint correction cannot fix
 
@@ -137,7 +137,7 @@ No. Wet sanding is a more aggressive and specialized process used only for suita
 
 That depends mainly on washing, drying, storage, and environmental contact. Protection helps maintenance, but no wax or coating prevents scratches from poor wash methods.
 
-Bryan’s Showroom Quality Detailing provides paint evaluation and correction for Bellevue, Omaha, Papillion, La Vista, and Council Bluffs. If you are unsure which level fits the defects, [request a paint-correction quote](/quote) and send clear photos in direct sun or bright garage lighting.','Bryan','Paint Correction','/exterior-polish.png','1','2026-07-15T13:26:42.968Z','2026-08-08T09:45:00.000Z') ON CONFLICT(id) DO UPDATE SET title=excluded.title,slug=excluded.slug,excerpt=excluded.excerpt,content=excluded.content,author=excluded.author,category=excluded.category,featured_image=excluded.featured_image,published=excluded.published,updated_at=excluded.updated_at;
+Bryan’s Showroom Quality Detailing provides paint evaluation and correction for Bellevue, Omaha, Papillion, La Vista, and Council Bluffs. If you are unsure which level fits the defects, [request a paint-correction quote](/quote) and send clear photos in direct sun or bright garage lighting.','Bryan','Paint Correction','/exterior-polish.webp','1','2026-07-15T13:26:42.968Z','2026-08-08T09:45:00.000Z') ON CONFLICT(id) DO UPDATE SET title=excluded.title,slug=excluded.slug,excerpt=excluded.excerpt,content=excluded.content,author=excluded.author,category=excluded.category,featured_image=excluded.featured_image,published=excluded.published,updated_at=excluded.updated_at;
 INSERT INTO blog_posts (id,title,slug,excerpt,content,author,category,featured_image,published,created_at,updated_at) VALUES ('1b6d3f4c-1603-4b06-881f-d201b73d5e51','Ceramic Coating vs. Wax in Nebraska: Which Protection Is Right for You?','ceramic-coating-vs-wax-nebraska','Compare ceramic coating and traditional wax for Nebraska sun, winter grime, road salt, maintenance, gloss, durability, and realistic protection expectations.','Wax and ceramic coating can both make paint look glossier and easier to clean, but they are not interchangeable products. The better choice depends on how long you plan to keep the vehicle, how often you wash it, where it is parked, and how much preparation the paint needs.
 
 Nebraska vehicles regularly face summer sun, insects, bird droppings, winter grime, road-treatment residue, and large temperature swings. Understanding what each form of protection can and cannot do makes the decision much easier.
@@ -169,7 +169,7 @@ The tradeoff is maintenance. Heat, detergents, weather, and frequent washing gra
 
 A professional ceramic coating bonds to properly prepared paint. Its main advantages are longer-lasting water behavior, added gloss, resistance to environmental contamination, and easier routine cleaning.
 
-On a daily-driven vehicle, easier washing is often the most noticeable benefit. Dirt still lands on the paint, but it is less likely to cling as stubbornly to a well-maintained coated surface. Explore Bryan’s current [ceramic-coating and paint-protection options](/services/category/ceramic-coating) for preparation and package details.
+On a daily-driven vehicle, easier washing is often the most noticeable benefit. Dirt still lands on the paint, but it is less likely to cling as stubbornly to a well-maintained coated surface. Explore Bryan’s current [ceramic-coating and paint-protection options](/ceramic-coating) for preparation and package details.
 
 ## What ceramic coating does not do
 
@@ -404,7 +404,7 @@ Drying varies. The detailer should minimize excess moisture and explain any rema
 
 Cleaning can improve appearance, but it does not replace missing dye, repair cracks, reverse sun damage, or fix broken trim. Repair and refinishing are separate services.
 
-If you already know which package fits, [check current availability](/book). If you are unsure, request a quote first so enough time is reserved for the actual condition of the vehicle.','Bryan','Detailing Tips','/interior-detailing.png','1','2026-07-15T13:26:42.621Z','2026-08-08T09:45:00.000Z') ON CONFLICT(id) DO UPDATE SET title=excluded.title,slug=excluded.slug,excerpt=excluded.excerpt,content=excluded.content,author=excluded.author,category=excluded.category,featured_image=excluded.featured_image,published=excluded.published,updated_at=excluded.updated_at;
+If you already know which package fits, [check current availability](/book). If you are unsure, request a quote first so enough time is reserved for the actual condition of the vehicle.','Bryan','Detailing Tips','/interior-detailing.webp','1','2026-07-15T13:26:42.621Z','2026-08-08T09:45:00.000Z') ON CONFLICT(id) DO UPDATE SET title=excluded.title,slug=excluded.slug,excerpt=excluded.excerpt,content=excluded.content,author=excluded.author,category=excluded.category,featured_image=excluded.featured_image,published=excluded.published,updated_at=excluded.updated_at;
 INSERT INTO blog_posts (id,title,slug,excerpt,content,author,category,featured_image,published,created_at,updated_at) VALUES ('a303bb74-2235-493b-b4e6-454c428c4678','Winter Road Salt and Grime: A Practical Omaha Car-Care Guide','winter-road-salt-car-care-omaha-nebraska','Learn how to remove winter road film safely, protect paint and interior surfaces, and decide when your Omaha-area vehicle needs washing, decontamination, or detailing.','Winter driving around Omaha, Bellevue, Papillion, La Vista, and Council Bluffs can leave a vehicle covered in gray road film long after the snow is gone. That film may contain dirt, moisture, and road-treatment residue. The practical goal is not to keep a daily driver spotless through every storm. It is to remove buildup safely, protect vulnerable surfaces, and avoid turning winter grit into wash scratches.
 
 This guide separates useful winter care from unrealistic promises. No wash or coating makes a vehicle immune to salt, chips, corrosion, or repeated contamination. Consistent cleaning and inspection are what reduce avoidable damage.
@@ -615,7 +615,7 @@ Paint correction requires clean paint, useful lighting, test spots, and time to 
 
 That does not mean every exterior service must be drop-off. A wash, sealant, or maintenance service may work well on location. The question is whether the environment supports the actual process.
 
-For swirl marks or paint defects, read the [paint-correction guide](/blog/paint-correction-swirl-marks-scratches-omaha). For long-term protection, compare [ceramic-coating options](/services/category/ceramic-coating).
+For swirl marks or paint defects, read the [paint-correction guide](/blog/paint-correction-swirl-marks-scratches-omaha). For long-term protection, compare [ceramic-coating options](/ceramic-coating).
 
 ## How pricing is affected
 

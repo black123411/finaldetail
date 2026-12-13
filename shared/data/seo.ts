@@ -1,12 +1,16 @@
 export const SITE_ORIGIN = 'https://bryansdetailingomaha.com';
 export const DEFAULT_SOCIAL_IMAGE = '/20211009_025807-COLLAGE.jpg';
 
+// Official Google Business Profile link (same URL the homepage uses for the review button).
+export const GOOGLE_BUSINESS_PROFILE_URL = 'https://www.google.com/maps/search/?api=1&query=Bryan%27s%20Showroom%20Quality%20Detailing&query_place_id=ChIJVVU5ibSJk4cRCK2ex-dRYIg';
+
 export const BUSINESS = {
   name: "Bryan's Showroom Quality Mobile Detailing",
   url: SITE_ORIGIN,
   telephone: '+1-712-305-6313',
   email: 'bryansmobiledetailing@gmail.com',
   priceRange: '$$',
+  sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
   address: {
     streetAddress: '1907 Arlington Cir',
     addressLocality: 'Bellevue',
@@ -145,32 +149,31 @@ export const NOT_FOUND_SEO: SeoRoute = {
   robots: 'noindex,follow',
 };
 
+const BLOG_TITLE_SUFFIX = " | Bryan's Detailing";
+const BLOG_TITLE_MAX = 60;
+
+// Curated, keyword-first titles (all <= 60 characters including the suffix).
 const BLOG_SEO_TITLES: Record<string, string> = {
-  'car-detailing-cost-omaha-2026': "Car Detailing Cost in Omaha (2026) | Bryan's",
-  'ceramic-coating-cost-omaha': "Coating Cost | Bryan's Showroom Quality Mobile Detailing",
-  'paint-correction-vs-ceramic-coating': "Paint vs Coating | Bryan's Showroom Quality Mobile Detailing",
-  'best-car-detailing-bellevue-ne': "Bellevue Guide | Bryan's Showroom Quality Mobile Detailing",
-  'pre-sale-detail-omaha': "Pre-Sale Detail | Bryan's Showroom Quality Mobile Detailing",
-  'how-to-protect-new-car-paint': "New Car Paint | Bryan's Showroom Quality Mobile Detailing",
+  'car-detailing-cost-omaha-2026': 'Car Detailing Cost in Omaha (2026)',
+  'how-often-detail-car-omaha-nebraska': 'How Often to Detail Your Car in Nebraska',
+  'mobile-vs-drop-off-car-detailing-omaha-bellevue': 'Mobile vs. Drop-Off Detailing in Omaha',
+  'winter-road-salt-car-care-omaha-nebraska': 'Winter Road Salt Car Care in Omaha',
+  'paint-correction-swirl-marks-scratches-omaha': 'Paint Correction for Swirls & Scratches',
+  'ceramic-coating-vs-wax-nebraska': 'Ceramic Coating vs. Wax in Nebraska',
+  'what-does-interior-car-detailing-include-omaha-bellevue': 'What Interior Car Detailing Includes',
 };
 
 const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'car-detailing-cost-omaha-2026': 'See current Omaha car detailing prices for interior cleaning, full details, paint correction, and ceramic coating, plus what can change the final price.',
-  'ceramic-coating-cost-omaha': 'Omaha ceramic coating pricing guide covering paint preparation, vehicle condition, coating terms, maintenance, and questions to ask an installer.',
-  'paint-correction-vs-ceramic-coating': 'Learn how paint correction improves visible defects, how ceramic coating protects prepared paint, and when combining both services makes sense.',
-  'best-car-detailing-bellevue-ne': 'A practical checklist for comparing Bellevue auto detailers, evaluating quotes, understanding what each service includes, and knowing what results to expect.',
-  'pre-sale-detail-omaha': 'Learn which detailing steps can help an Omaha-area vehicle photograph better for sale, what to prioritize, and when paint correction is unnecessary.',
-  'how-to-protect-new-car-paint': 'A practical guide to protecting new-car paint in Nebraska, including safe washing, contamination removal, polishing, and coatings.',
 };
 
 export function getBlogSeoTitle(slug: string, articleTitle: string) {
-  const curatedTitle = BLOG_SEO_TITLES[slug];
-  if (curatedTitle) return curatedTitle;
-  const suffix = " | Bryan's Showroom Quality Mobile Detailing";
-  const availableLength = 60 - suffix.length;
-  if (articleTitle.length <= availableLength) return `${articleTitle}${suffix}`;
-  const shortened = articleTitle.slice(0, availableLength - 1).replace(/\s+\S*$/, '').trim();
-  return `${shortened || articleTitle.slice(0, availableLength - 1)}…${suffix}`;
+  const baseTitle = BLOG_SEO_TITLES[slug] ?? articleTitle;
+  const availableLength = BLOG_TITLE_MAX - BLOG_TITLE_SUFFIX.length;
+  if (baseTitle.length <= availableLength) return `${baseTitle}${BLOG_TITLE_SUFFIX}`;
+  // Cut at a word boundary so the brand suffix is never the part that gets truncated.
+  const shortened = baseTitle.slice(0, availableLength - 1).replace(/\s+\S*$/, '').trim();
+  return `${shortened || baseTitle.slice(0, availableLength - 1)}…${BLOG_TITLE_SUFFIX}`;
 }
 
 export function getBlogSeoDescription(slug: string, excerpt: string) {

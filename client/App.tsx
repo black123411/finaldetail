@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
+import { Suspense, useEffect, useLayoutEffect } from 'react';
+import { lazyRoute } from './lib/lazyRoute';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -20,32 +21,71 @@ import {
 } from '@/shared/data/seo';
 import { trackPageView } from './lib/analytics';
 
-const Services = lazy(() => import('./pages/Services'));
-const Membership = lazy(() => import('./pages/Membership'));
-const GiftCards = lazy(() => import('./pages/GiftCards'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Quote = lazy(() => import('./pages/Quote'));
-const FAQ = lazy(() => import('./pages/FAQ'));
-const FAQManager = lazy(() => import('./pages/FAQManager'));
-const Booking = lazy(() => import('./pages/SquareBookingRedirect'));
-const Admin = lazy(() => import('./pages/Admin'));
-const AdminServiceManager = lazy(() => import('./pages/AdminServiceManager'));
-const AdminReviewRequests = lazy(() => import('./pages/AdminReviewRequests'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'));
-const BlogManager = lazy(() => import('./pages/BlogManager'));
-const Login = lazy(() => import('./pages/Login'));
-const Sitemap = lazy(() => import('./pages/Sitemap'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-const TermsOfService = lazy(() => import('./pages/TermsOfService'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const CategoryDetail = lazy(() => import('./pages/CategoryDetail'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-const CityDetail = lazy(() => import('./pages/CityDetail'));
-const CeramicCoating = lazy(() => import('./pages/CeramicCoating'));
-const MobileDetailing = lazy(() => import('./pages/MobileDetailing'));
-const ReviewPage = lazy(() => import('./pages/ReviewPage'));
-const About = lazy(() => import('./pages/About'));
+const Services = lazyRoute(() => import('./pages/Services'));
+const Membership = lazyRoute(() => import('./pages/Membership'));
+const GiftCards = lazyRoute(() => import('./pages/GiftCards'));
+const Gallery = lazyRoute(() => import('./pages/Gallery'));
+const Quote = lazyRoute(() => import('./pages/Quote'));
+const FAQ = lazyRoute(() => import('./pages/FAQ'));
+const FAQManager = lazyRoute(() => import('./pages/FAQManager'));
+const Booking = lazyRoute(() => import('./pages/SquareBookingRedirect'));
+const Admin = lazyRoute(() => import('./pages/Admin'));
+const AdminServiceManager = lazyRoute(() => import('./pages/AdminServiceManager'));
+const AdminReviewRequests = lazyRoute(() => import('./pages/AdminReviewRequests'));
+const Blog = lazyRoute(() => import('./pages/Blog'));
+const BlogPostDetail = lazyRoute(() => import('./pages/BlogPostDetail'));
+const BlogManager = lazyRoute(() => import('./pages/BlogManager'));
+const Login = lazyRoute(() => import('./pages/Login'));
+const Sitemap = lazyRoute(() => import('./pages/Sitemap'));
+const NotFound = lazyRoute(() => import('./pages/NotFound'));
+const TermsOfService = lazyRoute(() => import('./pages/TermsOfService'));
+const PrivacyPolicy = lazyRoute(() => import('./pages/PrivacyPolicy'));
+const CategoryDetail = lazyRoute(() => import('./pages/CategoryDetail'));
+const ServiceDetail = lazyRoute(() => import('./pages/ServiceDetail'));
+const CityDetail = lazyRoute(() => import('./pages/CityDetail'));
+const CeramicCoating = lazyRoute(() => import('./pages/CeramicCoating'));
+const MobileDetailing = lazyRoute(() => import('./pages/MobileDetailing'));
+const ReviewPage = lazyRoute(() => import('./pages/ReviewPage'));
+const About = lazyRoute(() => import('./pages/About'));
+
+/**
+ * Resolve the lazy page chunk(s) the current URL will render, so main.tsx can
+ * download them before React mounts. The pre-rendered HTML stays on screen
+ * until the real page is ready instead of being replaced by a spinner.
+ */
+export function preloadRouteForPath(pathname: string): Promise<unknown> {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const staticRoutes: Record<string, { preload: () => Promise<unknown> }> = {
+    '/services': Services,
+    '/about': About,
+    '/membership': Membership,
+    '/gift-cards': GiftCards,
+    '/gallery': Gallery,
+    '/ceramic-coating': CeramicCoating,
+    '/mobile-detailing': MobileDetailing,
+    '/quote': Quote,
+    '/faq': FAQ,
+    '/book': Booking,
+    '/booking': Booking,
+    '/blog': Blog,
+    '/login': Login,
+    '/sitemap': Sitemap,
+    '/terms': TermsOfService,
+    '/privacy': PrivacyPolicy,
+    '/review': ReviewPage,
+  };
+  if (path === '/') return Promise.resolve();
+  const staticRoute = staticRoutes[path];
+  if (staticRoute) return staticRoute.preload();
+  if (path === '/services/category/ceramic-coating') return CeramicCoating.preload();
+  if (/^\/services\/category\/[^/]+$/.test(path)) return CategoryDetail.preload();
+  if (/^\/services\/(ceramic-3yr|protection-package)$/.test(path)) return Services.preload();
+  if (/^\/services\/[^/]+$/.test(path)) return ServiceDetail.preload();
+  if (/^\/areas\/[^/]+$/.test(path)) return CityDetail.preload();
+  if (/^\/blog\/[^/]+$/.test(path)) return BlogPostDetail.preload();
+  if (path === '/admin' || path.startsWith('/admin/')) return Promise.resolve();
+  return NotFound.preload();
+}
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -139,6 +179,7 @@ function SEO() {
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     priceRange: BUSINESS.priceRange,
+    sameAs: BUSINESS.sameAs,
     image,
     address: {
       '@type': 'PostalAddress',

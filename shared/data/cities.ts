@@ -51,21 +51,21 @@ export const CITIES: CityPage[] = [
     name: 'Omaha, NE',
     type: 'primary',
     seo: {
-      title: 'Car Detailing Omaha, NE | Mobile Auto Detailing',
-      description: 'Mobile car detailing in Omaha, NE for interiors, full details, paint correction and ceramic coatings, with Bellevue drop-off available for longer services.'
+      title: 'Car Detailing Omaha, NE | Bellevue Drop-Off & Mobile',
+      description: 'Omaha car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior, full detail and ceramic.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-enhancement-polish', 'system-x-crystal-plus', 'showroom-package'],
-      title: 'Mobile Car Detailing in Omaha, NE',
-      intro: 'I provide professional car detailing throughout Omaha for cars, trucks and SUVs, with mobile appointments available when the service, weather and work area are suitable. Services range from interior detailing and complete inside-and-out details to paint enhancement, paint correction and System X ceramic coatings. For longer paint-correction, ceramic-coating or weather-sensitive appointments, Bellevue drop-off is also available by appointment.',
+      title: 'Bellevue Drop-Off Car Detailing for Omaha, NE',
+      intro: 'Most Omaha customers bring their car, truck or SUV to my Bellevue drop-off location at 1907 Arlington Cir, a short drive from across the metro. Drop-off is my preferred option for every service and the best fit for longer paint-correction, ceramic-coating and weather-sensitive work. Mobile detailing is also available in Omaha at 40°F and above using your outdoor water spigot and a standard electrical outlet. Services range from interior detailing and complete inside-and-out details to paint enhancement, paint correction and System X ceramic coatings.',
       servicesLabel: 'Popular Car Detailing Services in Omaha',
       whyLabel: 'Why Omaha customers choose Bryan',
       whyPoints: [
+        'Bellevue drop-off at 1907 Arlington Cir with controlled working conditions for every service',
         'Owner-operated detailing with direct communication from the person doing the work',
-        'Mobile appointments throughout Omaha when the service and work area are suitable',
+        'Mobile detailing available in Omaha at 40°F and above using your water spigot and a standard electrical outlet',
         'Clear starting prices with condition-related work discussed before it is added',
-        'Paint correction based on inspection and a test spot rather than a one-size-fits-all promise',
-        'Certified System X ceramic coating with Bellevue drop-off available for longer services'
+        'Paint correction based on inspection and a test spot, and certified System X ceramic coating prepared indoors at drop-off'
       ],
       serviceAreas: ['West Omaha', 'Midtown Omaha', 'South Omaha', 'Bellevue', 'Papillion', 'La Vista'],
       cta: 'Check Omaha Availability',
@@ -89,8 +89,8 @@ export const CITIES: CityPage[] = [
           linkLabel: 'Compare Ceramic Coating in Omaha'
         },
         {
-          title: 'Mobile Detailing in Omaha or Bellevue Drop-Off',
-          body: 'Many interior and general detailing services can be completed at your Omaha location when there is suitable access, weather and a safe place to work. Longer paint-correction, ceramic-coating and weather-sensitive services may be better suited to my appointment-only Bellevue drop-off location.',
+          title: 'Bellevue Drop-Off or Mobile Detailing for Omaha',
+          body: 'Bellevue drop-off at 1907 Arlington Cir is my main option for Omaha customers and the best fit for paint correction, ceramic coating and weather-sensitive work. Mobile detailing is also available at your Omaha location at 40°F and above when I can use your outdoor water spigot and a standard electrical outlet, with a safe place to work.',
           href: '/services',
           linkLabel: 'View all detailing services'
         }
@@ -168,12 +168,12 @@ export const CITIES: CityPage[] = [
         }
       ],
       faqs: [
-        { question: 'Do you offer mobile car detailing in Omaha?', answer: 'Yes. Mobile appointments are available throughout Omaha when the service, weather, access and work area are suitable. Some longer or weather-sensitive services may be better completed through Bellevue drop-off.' },
+        { question: 'Do you offer mobile car detailing in Omaha?', answer: 'Yes, mobile detailing is available in Omaha at 40°F and above. I use your outdoor water spigot and a standard electrical outlet, and I need a safe work area. Bellevue drop-off at 1907 Arlington Cir is my main option and is better for longer or weather-sensitive services.' },
         { question: 'How much does car detailing cost in Omaha?', answer: 'Pricing depends on the service, vehicle size and condition. Current starting prices are shown on each service page, with additional restoration work discussed before it is performed.' },
         { question: 'Do you offer interior detailing in Omaha?', answer: 'Yes. Interior services range from maintenance cleaning for regularly maintained vehicles to deeper restoration for stains, pet hair, spills and heavily soiled interiors.' },
         { question: 'Do you offer paint correction in Omaha?', answer: 'Yes. Paint correction is available for eligible swirl marks, wash haze, oxidation and light scratches. I inspect the paint and perform a test spot before determining the appropriate correction process.' },
         { question: 'Do you install ceramic coatings for Omaha customers?', answer: 'Yes. I am a System X certified installer and offer several ceramic-coating packages. Paint preparation is determined by the vehicle’s condition before coating installation.' },
-        { question: 'Should I choose mobile detailing or Bellevue drop-off?', answer: 'Mobile service works well for many detailing appointments when conditions are suitable. Bellevue drop-off is often better for longer paint-correction, ceramic-coating and weather-sensitive work.' }
+        { question: 'Should I choose Bellevue drop-off or mobile detailing?', answer: 'Bellevue drop-off is my main option and the best choice for paint correction, ceramic coating and cold-weather work. Mobile service works well for interior and general detailing at 40°F and above when you have a water spigot and standard electrical outlet available.' }
       ]
     }
   },
@@ -182,18 +182,18 @@ export const CITIES: CityPage[] = [
     name: 'Bellevue, NE',
     type: 'primary',
     seo: {
-      title: 'Car Detailing Bellevue, NE | Mobile & Drop-Off',
-      description: 'Car detailing in Bellevue, NE with mobile and appointment-only drop-off options. Interior detailing, full details, paint correction and ceramic coatings.'
+      title: 'Car Detailing Bellevue, NE | Drop-Off & Mobile',
+      description: 'Car detailing in Bellevue, NE with drop-off at 1907 Arlington Cir and mobile available. Interior detailing, full details, paint correction and ceramic coatings.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-enhancement-polish', 'system-x-crystal-plus', 'maintenance-detail'],
       title: 'Car Detailing in Bellevue, NE',
-      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. Drop-off is at 1907 Arlington Cir. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Bellevue customers can choose mobile service for qualifying appointments or appointment-only drop-off for longer, weather-sensitive and paint-protection services.',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue and has served Bellevue and the Omaha metro since 2017. Drop-off is at 1907 Arlington Cir. I provide interior detailing, full details, exterior detailing, paint correction and certified System X ceramic coatings. Drop-off at my Bellevue location is the main option, and mobile service is also available for qualifying appointments at 40°F and above using your water spigot and a standard electrical outlet.',
       servicesLabel: 'Car Detailing Services in Bellevue',
       whyLabel: 'Why Bellevue drivers choose Bryan',
       whyPoints: [
         'Based in Bellevue and owner-operated since 2017',
-        'Mobile service and appointment-only Bellevue drop-off options',
+        'Appointment-only Bellevue drop-off at 1907 Arlington Cir, with mobile service also available',
         'Interior detailing for normal daily use through heavier restoration work',
         'Professional paint correction and certified System X ceramic coating installation',
         'Clear recommendations based on the actual condition of the vehicle'
@@ -207,21 +207,21 @@ export const CITIES: CityPage[] = [
     name: 'Papillion, NE',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Papillion, NE | Mobile Detailing',
-      description: 'Mobile car detailing in Papillion, NE for interior details, full details, paint correction and ceramic coating, with Bellevue drop-off options available.'
+      title: 'Car Detailing Papillion, NE | Bellevue Drop-Off & Mobile',
+      description: 'Papillion car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior, full detail and ceramic.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-enhancement-polish', 'maintenance-detail'],
-      title: 'Car Detailing in Papillion, NE',
-      intro: 'Papillion is a short mobile trip from Bellevue. I provide interior cleaning, complete detailing, and paint care at a qualifying home or workplace. Paint correction and ceramic coating are usually Bellevue drop-off appointments.',
+      title: 'Bellevue Drop-Off Car Detailing for Papillion, NE',
+      intro: 'Papillion is a short drive from my Bellevue drop-off location at 1907 Arlington Cir, where I handle interior cleaning, complete details, paint correction and ceramic coating. Mobile detailing is also available at a qualifying Papillion home or workplace at 40°F and above using your outdoor water spigot and a standard electrical outlet. Paint correction and ceramic coating are best done at drop-off.',
       servicesLabel: 'Detailing Services for Papillion Vehicles',
       whyLabel: 'What Papillion customers can expect',
       whyPoints: [
-        'Mobile detailing at qualifying Papillion homes and workplaces',
+        'Bellevue drop-off at 1907 Arlington Cir, a short drive from Papillion',
         'Interior services matched to the actual condition of the vehicle',
         'Full-detail options for customers who want the inside and outside handled together',
         'New-car paint preparation, correction and coating options',
-        'Bellevue drop-off available when controlled working conditions are a better fit'
+        'Mobile detailing available in Papillion at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['Papillion', 'Shadow Lake area', 'La Vista', 'Bellevue', 'Sarpy County'],
       cta: 'Check Papillion Availability'
@@ -232,21 +232,21 @@ export const CITIES: CityPage[] = [
     name: 'La Vista, NE',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing La Vista, NE | Mobile Detailing',
-      description: 'Mobile car detailing in La Vista, NE for interior cleaning, full details, exterior paint care and odor treatment, with Bellevue drop-off when needed.'
+      title: 'Car Detailing La Vista, NE | Bellevue Drop-Off & Mobile',
+      description: 'La Vista car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior, odor and exterior care.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'maintenance-detail', 'odor-elimination'],
-      title: 'Car Detailing in La Vista, NE',
-      intro: 'La Vista is a short mobile trip from Bellevue. I provide interior cleaning, complete detailing, and exterior paint care at a qualifying location. Odor treatment, paint correction, and ceramic coating are usually Bellevue drop-off appointments.',
+      title: 'Bellevue Drop-Off Car Detailing for La Vista, NE',
+      intro: 'La Vista is a few minutes from my Bellevue drop-off location at 1907 Arlington Cir, where I provide interior cleaning, complete details, exterior paint care, odor treatment, paint correction and ceramic coating. Mobile detailing is also available at a qualifying La Vista location at 40°F and above using your outdoor water spigot and a standard electrical outlet. Odor treatment, paint correction and ceramic coating are best done at drop-off.',
       servicesLabel: 'Interior, Full and Exterior Detailing in La Vista',
       whyLabel: 'Why La Vista customers choose Bryan',
       whyPoints: [
-        'Mobile service for qualifying appointments at your La Vista location',
+        'Bellevue drop-off at 1907 Arlington Cir, minutes from La Vista',
         'Interior detailing for family vehicles, pet hair, stains and everyday buildup',
         'Complete full-detail packages for interior and exterior work together',
         'Odor-source cleaning and treatment when a normal detail is not enough',
-        'Bellevue drop-off available for longer or weather-sensitive services'
+        'Mobile detailing available in La Vista at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['La Vista', 'Papillion', 'Ralston', 'Bellevue', 'South Omaha'],
       cta: 'Check La Vista Availability'
@@ -257,21 +257,21 @@ export const CITIES: CityPage[] = [
     name: 'Ralston, NE',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Ralston, NE | Mobile Auto Detailing',
-      description: 'Mobile car detailing in Ralston, NE for interior detailing, full details and exterior paint care, with Bellevue drop-off available for longer services.'
+      title: 'Car Detailing Ralston, NE | Bellevue Drop-Off & Mobile',
+      description: 'Ralston car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior, full detail and paint care.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'interior-reset', 'full-detail-package', 'paint-enhancement-polish'],
-      title: 'Car Detailing in Ralston, NE',
-      intro: 'Ralston is a short mobile trip from Bellevue. Interior services range from a maintenance wipe-down to restoration, and paint work is chosen after I look at the finish. Paint correction and ceramic coating are usually Bellevue drop-off appointments.',
+      title: 'Bellevue Drop-Off Car Detailing for Ralston, NE',
+      intro: 'Ralston is a short drive from my Bellevue drop-off location at 1907 Arlington Cir, where interior services range from a maintenance wipe-down to restoration and paint work is chosen after I look at the finish. Mobile detailing is also available at a qualifying Ralston location at 40°F and above using your outdoor water spigot and a standard electrical outlet. Paint correction and ceramic coating are best done at drop-off.',
       servicesLabel: 'Car Detailing Services for Ralston Drivers',
       whyLabel: 'What Ralston customers get',
       whyPoints: [
-        'Mobile appointments for qualifying Ralston locations',
+        'Bellevue drop-off at 1907 Arlington Cir, a short drive from Ralston',
         'Interior detailing from routine cleaning through heavier restoration',
         'Full-detail packages for inside-and-out vehicle care',
         'Paint correction based on inspection, defect depth and a test spot',
-        'Bellevue drop-off available for longer paint and protection services'
+        'Mobile detailing available in Ralston at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['Ralston', 'Bellevue', 'La Vista', 'South Omaha'],
       cta: 'Check Ralston Availability'
@@ -282,21 +282,21 @@ export const CITIES: CityPage[] = [
     name: 'Gretna, NE',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Gretna, NE | Mobile Auto Detailing',
-      description: 'Mobile car detailing in Gretna, NE for interior detailing, full details, paint polishing and ceramic coating, with Bellevue drop-off first.'
+      title: 'Car Detailing Gretna, NE | Bellevue Drop-Off & Mobile',
+      description: 'Gretna car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior, polish and ceramic coating.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'paint-enhancement-polish', 'system-x-crystal-plus'],
-      title: 'Car Detailing in Gretna, NE',
-      intro: 'Gretna is a short mobile trip from Bellevue for interior detailing and full details. New-car protection, paint correction, and ceramic coating are usually Bellevue drop-off appointments.',
+      title: 'Bellevue Drop-Off Car Detailing for Gretna, NE',
+      intro: 'Gretna customers usually bring their vehicle to my Bellevue drop-off location at 1907 Arlington Cir for interior detailing, full details, new-car protection, paint correction and ceramic coating. Mobile detailing is also available at a qualifying Gretna home or workplace at 40°F and above using your outdoor water spigot and a standard electrical outlet, mainly for interior detailing and full details.',
       servicesLabel: 'Detailing Services for Gretna and Sarpy County',
       whyLabel: 'Why Gretna customers choose Bryan',
       whyPoints: [
-        'Mobile service at qualifying Gretna homes and workplaces',
+        'Bellevue drop-off at 1907 Arlington Cir with indoor, controlled working conditions',
         'Interior and full-detail options for family vehicles, SUVs and trucks',
         'New-car paint preparation before sealant or ceramic coating',
         'System X ceramic coating with preparation based on the paint condition',
-        'Clear recommendations before additional condition-related work is performed'
+        'Mobile detailing available in Gretna at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['Gretna', 'Springfield', 'Papillion', 'Bellevue', 'Sarpy County'],
       cta: 'Check Gretna Availability'
@@ -307,21 +307,21 @@ export const CITIES: CityPage[] = [
     name: 'Elkhorn, NE',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Elkhorn, NE | Paint Correction & Ceramic',
-      description: 'Car detailing in Elkhorn, NE with mobile service for interior details plus paint correction, new-car protection and certified System X ceramic coatings.'
+      title: 'Car Detailing Elkhorn, NE | Bellevue Drop-Off & Mobile',
+      description: 'Elkhorn car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Paint correction and ceramic.'
     },
     content: {
       featuredServiceIds: ['paint-enhancement-polish', 'paint-correction-l2', 'system-x-pro-plus', 'interior-detail'],
-      title: 'Car Detailing in Elkhorn, NE',
-      intro: 'I provide mobile interior detailing in Elkhorn and West Omaha. Paint correction and ceramic coating for Elkhorn vehicles are usually Bellevue drop-off appointments, after I inspect the finish.',
+      title: 'Bellevue Drop-Off Car Detailing for Elkhorn, NE',
+      intro: 'Elkhorn and West Omaha customers bring their vehicles to my Bellevue drop-off location at 1907 Arlington Cir for paint correction, ceramic coating, new-car protection and full details after I inspect the finish. Mobile interior detailing is also available at qualifying Elkhorn locations at 40°F and above using your outdoor water spigot and a standard electrical outlet.',
       servicesLabel: 'Paint Care, Protection and Detailing in Elkhorn',
       whyLabel: 'Why Elkhorn customers choose Bryan',
       whyPoints: [
+        'Bellevue drop-off at 1907 Arlington Cir for correction and coating appointments',
         'Certified System X ceramic coating with vehicle-specific paint preparation',
         'Paint correction selected after inspection and a test spot',
         'New-car detailing for bonded contamination and dealer-prep defects',
-        'Mobile interior detailing available at qualifying Elkhorn locations',
-        'Bellevue drop-off for longer correction and coating appointments'
+        'Mobile interior detailing available in Elkhorn at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['Elkhorn', 'West Omaha', 'Waterloo', 'Valley', 'Douglas County'],
       cta: 'Request Elkhorn Availability'
@@ -332,21 +332,21 @@ export const CITIES: CityPage[] = [
     name: 'Council Bluffs, IA',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Council Bluffs, IA | Mobile Service',
-      description: 'Mobile car detailing in Council Bluffs, IA for interior detailing, full details, exterior decontamination and paint care, with Bellevue drop-off available.'
+      title: 'Car Detailing Council Bluffs, IA | Bellevue Drop-Off',
+      description: 'Council Bluffs car detailing with Bellevue drop-off at 1907 Arlington Cir. Mobile available at 40°F+ with your water and power. Interior and exterior care.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'exterior-enhancement', 'paint-enhancement-polish'],
-      title: 'Car Detailing in Council Bluffs, IA',
-      intro: 'I provide mobile interior and exterior detailing in Council Bluffs. Paint correction and ceramic coating for Council Bluffs vehicles are usually Bellevue drop-off appointments.',
+      title: 'Bellevue Drop-Off Car Detailing for Council Bluffs, IA',
+      intro: 'Council Bluffs customers can bring their vehicle across the river to my Bellevue drop-off location at 1907 Arlington Cir for interior and exterior detailing, paint correction and ceramic coating. Mobile detailing is also available in Council Bluffs at 40°F and above using your outdoor water spigot and a standard electrical outlet, with enough safe working space for the vehicle.',
       servicesLabel: 'Car Detailing Services in Council Bluffs',
       whyLabel: 'What Council Bluffs customers can expect',
       whyPoints: [
-        'Mobile service in Council Bluffs when there is enough safe working space',
+        'Bellevue drop-off at 1907 Arlington Cir, the main option for paint and protection services',
         'Interior detailing for daily buildup, stains, spills and pet hair',
         'Exterior decontamination for road film, bonded contamination and winter residue',
         'Paint correction for eligible swirls, haze and wash damage',
-        'Bellevue drop-off available for longer paint and protection services'
+        'Mobile detailing available in Council Bluffs at 40°F and above using your water spigot and a standard electrical outlet'
       ],
       serviceAreas: ['Council Bluffs', 'Carter Lake', 'Omaha border area', 'Bellevue'],
       cta: 'Check Council Bluffs Availability'
@@ -357,21 +357,21 @@ export const CITIES: CityPage[] = [
     name: 'Offutt AFB',
     type: 'secondary',
     seo: {
-      title: 'Car Detailing Offutt AFB, NE | Mobile Detailing',
-      description: 'Mobile car detailing near Offutt AFB in Bellevue, NE. Interior detailing, full details, paint care and convenient appointment options for local vehicles.'
+      title: 'Car Detailing Offutt AFB, NE | Bellevue Drop-Off & Mobile',
+      description: 'Car detailing for Offutt AFB drivers with Bellevue drop-off at 1907 Arlington Cir minutes away. Mobile available where allowed with your water and power.'
     },
     content: {
       featuredServiceIds: ['interior-detail', 'full-detail-package', 'showroom-package', 'paint-enhancement-polish'],
-      title: 'Car Detailing Near Offutt AFB, NE',
-      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue near Offutt AFB. Mobile work near Offutt happens only where base rules allow a safe work area. Interior details, full details, Showroom Detail for selling, and new-car protection are available, and longer paint jobs are Bellevue drop-off.',
+      title: 'Bellevue Drop-Off Car Detailing Near Offutt AFB, NE',
+      intro: 'Bryan\'s Showroom Quality Mobile Detailing is based in Bellevue near Offutt AFB, and drop-off at 1907 Arlington Cir is the simplest option for base personnel. Interior details, full details, Showroom Detail for selling, new-car protection and longer paint jobs are all available at drop-off. Mobile detailing is also available at 40°F and above using your outdoor water spigot and a standard electrical outlet, but only where base rules allow a safe work area.',
       servicesLabel: 'Detailing Services Near Offutt AFB',
       whyLabel: 'Why Offutt-area customers choose Bryan',
       whyPoints: [
-        'Bellevue-based owner-operated detailing close to Offutt AFB',
-        'Mobile appointments when there is a suitable work area and service conditions allow',
+        'Bellevue drop-off at 1907 Arlington Cir, minutes from Offutt AFB',
+        'Bellevue-based owner-operated detailing close to the base',
         'Interior and full-detail packages for daily drivers and family vehicles',
         'Showroom Detail and One-Step Paint Polish for vehicles being sold, traded or recently purchased',
-        'Bellevue drop-off available for longer or weather-sensitive work'
+        'Mobile detailing available at 40°F and above using your water spigot and a standard electrical outlet where base rules allow'
       ],
       serviceAreas: ['Offutt AFB', 'Bellevue', 'Papillion', 'La Vista'],
       cta: 'Check Offutt-Area Availability'

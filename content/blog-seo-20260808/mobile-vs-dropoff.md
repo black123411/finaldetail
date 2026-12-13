@@ -83,7 +83,7 @@ Paint correction requires clean paint, useful lighting, test spots, and time to 
 
 That does not mean every exterior service must be drop-off. A wash, sealant, or maintenance service may work well on location. The question is whether the environment supports the actual process.
 
-For swirl marks or paint defects, read the [paint-correction guide](/blog/paint-correction-swirl-marks-scratches-omaha). For long-term protection, compare [ceramic-coating options](/services/category/ceramic-coating).
+For swirl marks or paint defects, read the [paint-correction guide](/blog/paint-correction-swirl-marks-scratches-omaha). For long-term protection, compare [ceramic-coating options](/ceramic-coating).
 
 ## How pricing is affected
 

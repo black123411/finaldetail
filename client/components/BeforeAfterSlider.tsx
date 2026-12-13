@@ -72,6 +72,8 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         src={afterImage} 
         alt="After detailing" 
         className="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
       />
       <div className="absolute top-4 right-4 bg-zinc-900/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider z-10">
@@ -87,7 +89,9 @@ const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           src={beforeImage} 
           alt="Before detailing" 
           className="absolute inset-0 w-full h-full object-cover"
-          referrerPolicy="no-referrer"
+          loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
         />
         <div className="absolute top-4 left-4 bg-white/80 backdrop-blur-md text-zinc-900 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider z-10">
           {beforeLabel}

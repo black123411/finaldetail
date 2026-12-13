@@ -7,7 +7,7 @@
     "dev": "npx tsx server/index.ts",
     "seo:check": "node scripts/check-seo.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/generate-route-meta.mjs",
+    "postbuild": "node scripts/apply-optimized-assets.mjs && node scripts/generate-route-meta.mjs",
     "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
     "start": "npx tsx --tsconfig tsconfig.server.json server/index.ts",
     "worker:dev": "npx --yes wrangler dev --config worker/wrangler.jsonc",

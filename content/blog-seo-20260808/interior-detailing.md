@@ -28,9 +28,9 @@ This is best for vehicles that are cleaned regularly and mainly have dust, crumb
 
 Maintenance service is not a shortcut for a neglected vehicle. If the condition requires repeated extraction, heavy pet-hair removal, or odor-source treatment, the job has moved beyond routine upkeep.
 
-### Signature interior detailing
+### Interior detailing
 
-Signature Interior Detail is the middle option for normal daily mess: dust, crumbs, dirty mats, cupholders, door panels, and light stains. It takes more time than a maintenance wipe-down. It does not include full carpet extraction. Stains, spills, embedded dirt, and heavy pet hair belong in restoration.
+Interior Detail is the middle option for normal daily mess: dust, crumbs, dirty mats, cupholders, door panels, and light stains. It takes more time than a maintenance wipe-down. It does not include full carpet extraction. Stains, spills, embedded dirt, and heavy pet hair belong in restoration.
 
 ### Deep interior restoration
 
