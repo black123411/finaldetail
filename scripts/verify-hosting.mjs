@@ -6,7 +6,7 @@ const cases = [
   { path: '/', status: 200, canonical: 'https://bryansdetailingomaha.com/', h1: 'Car Detailing in Bellevue &amp; Omaha, NE' },
   { path: '/book', status: 200, canonical: 'https://bryansdetailingomaha.com/book', h1: 'Book Your Auto Detail' },
   { path: '/about', status: 200, canonical: 'https://bryansdetailingomaha.com/about', h1: 'Meet Bryan' },
-  { path: '/areas/omaha-ne', status: 200, canonical: 'https://bryansdetailingomaha.com/areas/omaha-ne', h1: 'Mobile Car Detailing in Omaha, NE' },
+  { path: '/areas/omaha-ne', status: 200, canonical: 'https://bryansdetailingomaha.com/areas/omaha-ne', h1: 'Bellevue Drop-Off Car Detailing for Omaha, NE' },
   { path: '/services/interior-detail', status: 200, canonical: 'https://bryansdetailingomaha.com/services/interior-detail', h1: 'Interior Detail' },
   { path: '/blog/how-to-protect-new-car-paint', status: 301, location: '/services/paint-enhancement-polish' },
   { path: '/services/pre-sale-detail', status: 301, location: '/services/showroom-package' },
